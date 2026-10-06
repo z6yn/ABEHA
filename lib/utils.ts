@@ -81,3 +81,23 @@ export const RECORD_TYPE_LABELS: Record<RecordType, string> = {
   vaccination: 'Vaccination Record',
   other: 'Other',
 }
+
+export const CONSENT_STATUSES = ['pending', 'approved', 'rejected', 'revoked', 'expired'] as const
+export type ConsentStatusType = (typeof CONSENT_STATUSES)[number]
+
+export const CONSENT_STATUS_LABELS: Record<ConsentStatusType, string> = {
+  pending: 'Pending Approval',
+  approved: 'Approved / Active',
+  rejected: 'Rejected',
+  revoked: 'Revoked',
+  expired: 'Expired',
+}
+
+export const ACCESS_TYPES = ['view', 'download'] as const
+export type AccessType = (typeof ACCESS_TYPES)[number]
+
+export const ACCESS_TYPE_LABELS: Record<AccessType, string> = {
+  view: 'View Only',
+  download: 'View & Download',
+}
+
