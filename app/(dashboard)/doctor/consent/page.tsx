@@ -1,5 +1,6 @@
 import { requireRole } from '@/services/auth/session'
 import { createServiceClient } from '@/services/supabase/server'
+import { enrichConsentRequests } from '@/services/consent/consent-service'
 import { Header } from '@/components/layout/Header'
 import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
 import { ConsentList } from '@/components/consent/ConsentList'
@@ -37,16 +38,10 @@ export default async function DoctorConsentPage() {
   let consentRequests: EnrichedConsentRequest[] = []
 
   if (!error && rawRequests && rawRequests.length > 0) {
-    // Add current requester details
-    consentRequests = rawRequests.map((req) => ({
-      ...req,
-      requester: {
-        user_id: profile.user_id,
-        full_name: profile.full_name,
-        email: profile.email,
-        role: profile.role,
-      },
-    })) as EnrichedConsentRequest[]
+    consentRequests = (await enrichConsentRequests(
+      serviceClient,
+      rawRequests
+    )) as unknown as EnrichedConsentRequest[]
   }
 
   // 2. Fetch patients and active records for modal dropdowns

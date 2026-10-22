@@ -4,7 +4,7 @@ import {
   approveConsentSchema,
   rejectConsentSchema,
 } from '@/lib/validations/consent'
-import { isConsentExpired } from '@/services/consent/consent-service'
+import { isConsentExpired, parseConsentAccessType } from '@/services/consent/consent-service'
 
 describe('Consent Validation Schemas', () => {
   const validPatientId = 'c7e84f7b-9bf8-466d-88b9-4704b449b291'
@@ -151,6 +151,32 @@ describe('Consent Validation Schemas', () => {
     it('returns true for past expiration date', () => {
       const past = new Date(Date.now() - 86400000).toISOString()
       expect(isConsentExpired(past)).toBe(true)
+    })
+  })
+
+  describe('parseConsentAccessType helper', () => {
+    it('correctly extracts download access and clean reason', () => {
+      const parsed = parseConsentAccessType('[Access: DOWNLOAD] Second opinion on MRI')
+      expect(parsed.accessType).toBe('download')
+      expect(parsed.cleanReason).toBe('Second opinion on MRI')
+    })
+
+    it('correctly extracts view access and clean reason', () => {
+      const parsed = parseConsentAccessType('[Access: VIEW] Routine consultation')
+      expect(parsed.accessType).toBe('view')
+      expect(parsed.cleanReason).toBe('Routine consultation')
+    })
+
+    it('defaults to view when no tag is present', () => {
+      const parsed = parseConsentAccessType('Standard checkup review')
+      expect(parsed.accessType).toBe('view')
+      expect(parsed.cleanReason).toBe('Standard checkup review')
+    })
+
+    it('handles null reason gracefully', () => {
+      const parsed = parseConsentAccessType(null)
+      expect(parsed.accessType).toBe('view')
+      expect(parsed.cleanReason).toBeNull()
     })
   })
 })

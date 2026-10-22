@@ -3,7 +3,7 @@ import { createClient } from '@/services/supabase/server'
 import { Header } from '@/components/layout/Header'
 import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
 import { PatientProfileForm } from '@/components/patient/PatientProfileForm'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'My Profile | ABEHA' }

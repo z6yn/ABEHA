@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,55 +6,77 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 215 25% 12%;
+    /* Neutral surfaces */
+    --background: 250 20% 98%;
+    --foreground: 250 25% 10%;
+
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 12%;
+    --card-foreground: 250 25% 10%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 12%;
-    --primary: 213 94% 40%;
+    --popover-foreground: 250 25% 10%;
+
+    /* Brand — purple */
+    --primary: 258 68% 54%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 20% 94%;
-    --secondary-foreground: 215 25% 20%;
-    --muted: 210 16% 93%;
-    --muted-foreground: 215 12% 47%;
-    --accent: 210 20% 94%;
-    --accent-foreground: 215 25% 20%;
+
+    --secondary: 258 30% 95%;
+    --secondary-foreground: 258 40% 30%;
+
+    --muted: 250 16% 93%;
+    --muted-foreground: 250 12% 47%;
+
+    --accent: 258 30% 95%;
+    --accent-foreground: 258 40% 30%;
+
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 18% 88%;
-    --input: 214 18% 88%;
-    --ring: 213 94% 40%;
-    --radius: 0.5rem;
 
-    /* Emergency system colors */
+    --border: 250 18% 88%;
+    --input: 250 18% 88%;
+    --ring: 258 68% 54%;
+
+    --radius: 0.6rem;
+
+    /* Emergency system colors — for critical UI alerts */
     --emergency-critical: 0 72% 51%;
     --emergency-high: 25 95% 53%;
     --emergency-medium: 45 93% 47%;
     --emergency-low: 142 72% 40%;
     --emergency-bg: 0 100% 97%;
+
+    /* Sidebar */
+    --sidebar-width: 240px;
   }
 
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 96%;
-    --card: 222 40% 11%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 40% 11%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 213 94% 55%;
-    --primary-foreground: 222 47% 7%;
-    --secondary: 217 32% 17%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 20% 55%;
-    --accent: 217 32% 17%;
-    --accent-foreground: 210 40% 96%;
+    --background: 258 20% 7%;
+    --foreground: 258 10% 95%;
+
+    --card: 258 18% 11%;
+    --card-foreground: 258 10% 95%;
+
+    --popover: 258 18% 11%;
+    --popover-foreground: 258 10% 95%;
+
+    --primary: 258 70% 65%;
+    --primary-foreground: 258 20% 7%;
+
+    --secondary: 258 20% 17%;
+    --secondary-foreground: 258 10% 90%;
+
+    --muted: 258 20% 16%;
+    --muted-foreground: 258 10% 55%;
+
+    --accent: 258 20% 17%;
+    --accent-foreground: 258 10% 90%;
+
     --destructive: 0 62% 55%;
-    --destructive-foreground: 210 40% 96%;
-    --border: 217 30% 20%;
-    --input: 217 30% 20%;
-    --ring: 213 94% 55%;
+    --destructive-foreground: 258 10% 95%;
+
+    --border: 258 20% 20%;
+    --input: 258 20% 20%;
+    --ring: 258 70% 65%;
   }
 }
 
@@ -63,70 +85,116 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, sans-serif;
-    font-feature-settings: 'cv11', 'ss01';
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight;
   }
+
+  /* Remove default focus ring on mouse users, keep for keyboard */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 @layer components {
-  /* Healthcare card — slightly elevated with a subtle left accent */
+  /* ─── Cards ─────────────────────────────────────── */
+  .card-base {
+    @apply rounded-xl border border-border bg-card shadow-card;
+  }
+
+  .card-hover {
+    @apply card-base transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* ─── Healthcare-specific cards ─────────────────── */
   .card-medical {
-    @apply rounded-lg border border-border bg-card shadow-sm;
+    @apply rounded-xl border border-border bg-card shadow-card;
   }
 
-  /* Emergency banner */
+  .card-stat {
+    @apply card-hover relative overflow-hidden;
+  }
+
+  /* ─── Emergency UI ───────────────────────────────── */
   .banner-emergency {
-    @apply rounded-lg border border-emergency-400 bg-emergency-50 px-4 py-3;
+    @apply rounded-xl border border-emergency-400/60 bg-emergency-50 px-4 py-3;
   }
 
-  /* Status pill */
+  .banner-warning {
+    @apply rounded-xl border border-warning-500/40 bg-warning-50 px-4 py-3;
+  }
+
+  /* ─── Status pills ───────────────────────────────── */
   .pill {
     @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
   }
 
-  .pill-success {
-    @apply pill bg-success-50 text-success-600;
-  }
+  .pill-success   { @apply pill bg-success-50  text-success-600;                       }
+  .pill-warning   { @apply pill bg-warning-50  text-warning-600;                       }
+  .pill-critical  { @apply pill bg-emergency-50 text-emergency-600 animate-pulse-emergency; }
+  .pill-neutral   { @apply pill bg-muted text-muted-foreground;                        }
+  .pill-brand     { @apply pill bg-brand-50 text-brand-600;                            }
 
-  .pill-warning {
-    @apply pill bg-warning-50 text-warning-600;
-  }
-
-  .pill-critical {
-    @apply pill bg-emergency-50 text-emergency-600 animate-pulse-emergency;
-  }
-
-  .pill-neutral {
-    @apply pill bg-muted text-muted-foreground;
-  }
-
-  /* Section title */
-  .section-title {
-    @apply text-sm font-semibold uppercase tracking-widest text-muted-foreground;
-  }
-
-  /* Page header */
-  .page-header {
-    @apply mb-6 flex items-start justify-between;
-  }
-
-  /* Sidebar nav item */
+  /* ─── Navigation ─────────────────────────────────── */
   .nav-item {
-    @apply flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors;
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150;
   }
 
   .nav-item-active {
-    @apply nav-item bg-primary text-primary-foreground;
+    @apply nav-item bg-primary text-primary-foreground shadow-sm;
   }
 
   .nav-item-inactive {
     @apply nav-item text-muted-foreground hover:bg-accent hover:text-accent-foreground;
+  }
+
+  /* ─── Section typography ─────────────────────────── */
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/70;
+  }
+
+  .page-title {
+    @apply text-xl font-semibold tracking-tight text-foreground;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* ─── Form & Input helpers ───────────────────────── */
+  .input-ring {
+    @apply focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none;
+  }
+
+  /* ─── Loading skeleton ───────────────────────────── */
+  .skeleton {
+    @apply rounded-md bg-gradient-to-r from-muted via-muted/60 to-muted bg-[length:200%_100%] animate-shimmer;
+  }
+
+  /* ─── ABHA ID pill ───────────────────────────────── */
+  .abha-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-mono text-xs font-medium text-brand-700;
+  }
+
+  /* ─── Stat card icon container ───────────────────── */
+  .stat-icon {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl;
+  }
+
+  /* ─── Divider with label ─────────────────────────── */
+  .divider-label {
+    @apply relative flex items-center gap-3 text-xs text-muted-foreground before:flex-1 before:border-t before:border-border after:flex-1 after:border-t after:border-border;
   }
 }
 
@@ -136,10 +204,22 @@
   }
 
   .animate-fade-in {
-    animation: fade-in 0.3s ease-out;
+    animation: fade-in 0.35s ease-out;
   }
 
-  /* Custom scrollbar */
+  .animate-fade-in-fast {
+    animation: fade-in-fast 0.2s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.25s ease-out;
+  }
+
+  /* Scrollbar styling */
   .scrollbar-thin::-webkit-scrollbar {
     width: 4px;
   }
@@ -152,15 +232,49 @@
     background-color: hsl(var(--border));
     border-radius: 9999px;
   }
+
+  /* Glass morphism utility */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md;
+  }
+
+  .glass-dark {
+    @apply bg-card/80 backdrop-blur-md;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /* Brand background */
+  .bg-brand-soft {
+    background: linear-gradient(135deg, hsl(258, 100%, 97%) 0%, hsl(258, 80%, 94%) 100%);
+  }
 }
 
+/* ─── Keyframe definitions ─────────────────────────────── */
 @keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px);  }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fade-in-fast {
+  from { opacity: 0; transform: translateY(4px);  }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
 }

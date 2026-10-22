@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/services/supabase/server'
 import { createConsentRequestSchema } from '@/lib/validations/consent'
 import { logConsentAuditEvent } from '@/services/consent/audit'
+import { enrichConsentRequests } from '@/services/consent/consent-service'
 
 /**
  * POST /api/consent/requests
@@ -128,6 +129,30 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Lookup doctor or hospital staff hospital affiliation
+    let hospitalName: string | null = null
+    const { data: docData } = await serviceClient
+      .from('doctors')
+      .select('hospital_id, specialization, hospitals(name)')
+      .eq('user_id', user.id)
+      .maybeSingle()
+
+    type HospitalRelation = { name: string } | { name: string }[] | null
+    if (docData) {
+      const hosp = docData.hospitals as HospitalRelation
+      hospitalName = Array.isArray(hosp) ? hosp[0]?.name ?? null : hosp?.name ?? null
+    } else {
+      const { data: stfData } = await serviceClient
+        .from('hospital_staff')
+        .select('hospital_id, role_title, hospitals(name)')
+        .eq('user_id', user.id)
+        .maybeSingle()
+      if (stfData) {
+        const hosp = stfData.hospitals as HospitalRelation
+        hospitalName = Array.isArray(hosp) ? hosp[0]?.name ?? null : hosp?.name ?? null
+      }
+    }
+
     // 9. Audit event preparation (ready for future blockchain recording)
     await logConsentAuditEvent({
       eventType: 'consent_requested',
@@ -141,6 +166,7 @@ export async function POST(request: NextRequest) {
         access_type,
         expires_in_days,
         expires_at: expiresAt,
+        hospital_name: hospitalName,
       },
     })
 
@@ -239,23 +265,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: queryError.message }, { status: 500 })
     }
 
-    if (!requests || requests.length === 0) {
-      return NextResponse.json({ data: [] })
-    }
-
-    // Batch enrich with requester user profiles
-    const requesterIds = Array.from(new Set(requests.map((r) => r.requester_id).filter(Boolean)))
-    const { data: profiles } = await serviceClient
-      .from('users_profile')
-      .select('user_id, full_name, email, role')
-      .in('user_id', requesterIds)
-
-    const profileMap = new Map((profiles ?? []).map((p) => [p.user_id, p]))
-
-    const enrichedRequests = requests.map((req) => ({
-      ...req,
-      requester: profileMap.get(req.requester_id) ?? null,
-    }))
+    const enrichedRequests = await enrichConsentRequests(serviceClient, requests)
 
     return NextResponse.json({ data: enrichedRequests })
   } catch (error) {

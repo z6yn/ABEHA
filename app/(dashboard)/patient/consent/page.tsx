@@ -1,5 +1,6 @@
 import { requireRole } from '@/services/auth/session'
 import { createClient, createServiceClient } from '@/services/supabase/server'
+import { enrichConsentRequests } from '@/services/consent/consent-service'
 import { Header } from '@/components/layout/Header'
 import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
 import { ConsentList } from '@/components/consent/ConsentList'
@@ -45,22 +46,10 @@ export default async function PatientConsentPage() {
       .order('created_at', { ascending: false })
 
     if (!error && rawRequests && rawRequests.length > 0) {
-      // 3. Batch enrich with requester user profiles
-      const requesterIds = Array.from(
-        new Set(rawRequests.map((r) => r.requester_id).filter(Boolean))
-      )
-
-      const { data: profiles } = await serviceClient
-        .from('users_profile')
-        .select('user_id, full_name, email, role')
-        .in('user_id', requesterIds)
-
-      const profileMap = new Map((profiles ?? []).map((p) => [p.user_id, p]))
-
-      consentRequests = rawRequests.map((req) => ({
-        ...req,
-        requester: profileMap.get(req.requester_id) ?? null,
-      })) as EnrichedConsentRequest[]
+      consentRequests = (await enrichConsentRequests(
+        serviceClient,
+        rawRequests
+      )) as unknown as EnrichedConsentRequest[]
     }
   }
 

@@ -14,6 +14,9 @@ import {
   Loader2,
   Calendar,
   AlertCircle,
+  Building2,
+  Eye,
+  Download,
 } from 'lucide-react'
 import {
   formatDate,
@@ -35,6 +38,7 @@ export interface EnrichedConsentRequest {
   responded_at: string | null
   created_at: string
   updated_at: string
+  access_type?: 'view' | 'download'
   medical_records?: {
     id: string
     title: string
@@ -52,6 +56,8 @@ export interface EnrichedConsentRequest {
     full_name: string
     email: string
     role: string
+    hospital_name?: string | null
+    specialization?: string | null
   } | null
 }
 
@@ -75,6 +81,13 @@ export function ConsentRequestCard({
 
   const isPending = request.status === 'pending'
   const isExpired = request.expires_at && new Date(request.expires_at) < new Date()
+
+  // Extract access type and clean description if encoded in reason
+  const rawReason = request.reason ?? ''
+  const isDownload =
+    request.access_type === 'download' || rawReason.includes('[Access: DOWNLOAD]')
+  const accessType: 'view' | 'download' = isDownload ? 'download' : 'view'
+  const displayReason = rawReason.replace(/^\[Access:\s*(VIEW|DOWNLOAD)\]\s*/i, '').trim()
 
   const handleApprove = async () => {
     if (!onApprove) return
@@ -132,9 +145,22 @@ export function ConsentRequestCard({
                     : 'Provider'}
                 </Badge>
               </div>
-              <p className="text-xs text-muted-foreground">
-                {request.requester?.email ?? 'Contact hospital for verification'}
-              </p>
+
+              {/* Requesting hospital & doctor metadata */}
+              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                {request.requester?.hospital_name && (
+                  <span className="flex items-center gap-1 font-medium text-foreground/80">
+                    <Building2 className="h-3 w-3 text-primary" />
+                    {request.requester.hospital_name}
+                  </span>
+                )}
+                {request.requester?.specialization && (
+                  <span>• {request.requester.specialization}</span>
+                )}
+                {request.requester?.email && (
+                  <span className="text-muted-foreground/80">({request.requester.email})</span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -149,7 +175,7 @@ export function ConsentRequestCard({
       <CardContent className="space-y-4 text-sm">
         {/* Record Scope Information */}
         <div className="rounded-md border border-border/60 bg-muted/30 p-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-1.5">
+          <div className="mb-1.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
             <FileText className="h-3.5 w-3.5 text-medical-600" />
             <span>Requested Record Scope</span>
           </div>
@@ -164,24 +190,39 @@ export function ConsentRequestCard({
             )}
           </div>
           {request.medical_records?.record_date && (
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="mt-1 text-xs text-muted-foreground">
               Dated: {formatDate(request.medical_records.record_date)}
             </p>
           )}
         </div>
 
+        {/* Access Type Scope */}
+        <div className="flex items-center justify-between rounded-md border border-border/50 bg-background/50 px-3 py-2 text-xs">
+          <div className="flex items-center gap-2 text-muted-foreground">
+            {accessType === 'download' ? (
+              <Download className="h-3.5 w-3.5 text-primary" />
+            ) : (
+              <Eye className="h-3.5 w-3.5 text-primary" />
+            )}
+            <span className="font-medium text-foreground">Requested Access Scope:</span>
+          </div>
+          <Badge variant="outline" className="font-medium">
+            {accessType === 'download' ? 'View & Download' : 'View Only'}
+          </Badge>
+        </div>
+
         {/* Clinical Reason / Purpose */}
-        {request.reason && (
+        {displayReason && (
           <div>
-            <span className="text-xs font-medium text-muted-foreground">Clinical Purpose / Scope:</span>
-            <p className="mt-0.5 text-xs text-foreground/90 bg-background/50 p-2.5 rounded border border-border/40">
-              {request.reason}
+            <span className="text-xs font-medium text-muted-foreground">Clinical Purpose & Justification:</span>
+            <p className="mt-0.5 rounded border border-border/40 bg-background/50 p-2.5 text-xs text-foreground/90">
+              {displayReason}
             </p>
           </div>
         )}
 
         {/* Timing and Expiry details */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1 text-xs text-muted-foreground border-t border-border/50">
+        <div className="grid grid-cols-1 gap-2 border-t border-border/50 pt-1 text-xs text-muted-foreground sm:grid-cols-2">
           <div className="flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5" />
             <span>Requested: {formatDateTime(request.created_at)}</span>

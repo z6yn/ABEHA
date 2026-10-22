@@ -19,13 +19,14 @@ import {
 } from '@/components/ui/select'
 import { FormField } from '@/components/ui/form-field'
 import { Alert } from '@/components/shared/Alert'
-import { ROLE_LABELS, type Role } from '@/lib/utils'
+import { type Role } from '@/lib/utils'
 
-const REGISTERABLE_ROLES: Role[] = [
-  'patient',
-  'doctor',
-  'hospital_staff',
-  'emergency_personnel',
+const REGISTERABLE_ROLES: { role: Role; label: string; desc: string }[] = [
+  { role: 'patient', label: 'Patient', desc: 'Manage your medical records & consent' },
+  { role: 'doctor', label: 'Doctor', desc: 'Request & review clinical patient records' },
+  { role: 'hospital_staff', label: 'Hospital Staff', desc: 'Facility management & hospital registry' },
+  { role: 'emergency_personnel', label: 'Emergency Personnel', desc: 'Authorized break-glass emergency response' },
+  { role: 'admin', label: 'Administrator', desc: 'Audit oversight & system governance' },
 ]
 
 export function RegisterForm() {
@@ -157,9 +158,12 @@ export function RegisterForm() {
               <SelectValue placeholder="Select your role" />
             </SelectTrigger>
             <SelectContent>
-              {REGISTERABLE_ROLES.map((role) => (
-                <SelectItem key={role} value={role}>
-                  {ROLE_LABELS[role]}
+              {REGISTERABLE_ROLES.map((r) => (
+                <SelectItem key={r.role} value={r.role}>
+                  <div className="flex flex-col py-0.5">
+                    <span className="font-medium text-foreground">{r.label}</span>
+                    <span className="text-[10px] text-muted-foreground">{r.desc}</span>
+                  </div>
                 </SelectItem>
               ))}
             </SelectContent>

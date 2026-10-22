@@ -158,7 +158,7 @@ async function runLiveConsentVerification() {
     console.log('✅ Approved consent created in consents table:', consentEntry.id, 'active:', consentEntry.is_active)
 
     // 7. Test verifyActiveConsent helper
-    const activeCheck = await verifyActiveConsent(patientRecordId, medicalRecordId, doctorUserId)
+    const activeCheck = await verifyActiveConsent(patientRecordId!, medicalRecordId!, doctorUserId!)
     console.log('✅ verifyActiveConsent check:', activeCheck.hasConsent ? 'ACTIVE CONSENT CONFIRMED' : 'FAILED')
 
   } catch (err: any) {
