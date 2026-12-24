@@ -1,6 +1,13 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/services/supabase/server'
-import { logConsentAuditEvent } from '@/services/consent/audit'
+import {
+  generateConsentGrantedEventId,
+  generateSubjectHash,
+  generateActorHash,
+  generateScopeHash,
+  getBlockchainHmacSecret,
+} from '@/services/blockchain/privacy'
+import { parseConsentAccessType } from '@/services/consent/consent-service'
 
 interface RouteParams {
   params: Promise<{ id: string }>
@@ -9,7 +16,8 @@ interface RouteParams {
 /**
  * POST /api/consent/requests/[id]/approve
  * Patient approves a pending consent request.
- * Enforces strict patient ownership check.
+ * Enforces strict patient ownership check and invokes atomic PostgreSQL RPC
+ * to commit consent decision and stage durable audit outbox job.
  */
 export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
@@ -98,70 +106,83 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const respondedAt = now.toISOString()
 
-    // 7. Update consent_requests status to 'approved'
-    const { data: updatedRequest, error: updateError } = await serviceClient
-      .from('consent_requests')
-      .update({
-        status: 'approved',
-        responded_at: respondedAt,
-        expires_at: consentExpiresAt,
-      })
-      .eq('id', requestId)
-      .select()
-      .single()
+    // 7. Generate deterministic privacy-preserving audit hashes
+    const hmacSecret = getBlockchainHmacSecret()
+    const eventId = generateConsentGrantedEventId(hmacSecret, requestId)
+    const subjectHash = generateSubjectHash(hmacSecret, consentRequest.patient_id)
+    const actorHash = generateActorHash(hmacSecret, user.id)
+    const { accessType } = parseConsentAccessType(consentRequest.reason)
+    const scopeHash = generateScopeHash(hmacSecret, consentRequest.record_id, accessType)
 
-    if (updateError) {
-      console.error('[API/consent/approve] Update error:', updateError)
-      return NextResponse.json(
-        { error: `Failed to update request: ${updateError.message}` },
-        { status: 500 }
-      )
+    const expDate = consentExpiresAt
+      ? new Date(consentExpiresAt)
+      : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+    const expiresAtUnix = Math.floor(expDate.getTime() / 1000)
+
+    const auditPayload = {
+      eventId,
+      subjectHash,
+      actorHash,
+      scopeHash,
+      expiresAt: expiresAtUnix,
     }
 
-    // 8. Insert into consents table
-    const { data: consentRecord, error: consentError } = await serviceClient
-      .from('consents')
-      .insert({
-        request_id: requestId,
-        patient_id: consentRequest.patient_id,
-        requester_id: consentRequest.requester_id,
-        record_id: consentRequest.record_id,
-        granted_at: respondedAt,
-        expires_at: consentExpiresAt,
-        is_active: true,
-      })
-      .select()
-      .single()
-
-    if (consentError) {
-      console.error('[API/consent/approve] Consents insert error:', consentError)
-      return NextResponse.json(
-        { error: `Failed to grant active consent: ${consentError.message}` },
-        { status: 500 }
-      )
-    }
-
-    // 9. Audit event recording (ready for future blockchain ledger integration)
-    await logConsentAuditEvent({
-      eventType: 'consent_granted',
-      requestId: consentRequest.id,
-      patientId: consentRequest.patient_id,
-      requesterId: consentRequest.requester_id,
-      recordId: consentRequest.record_id,
-      actionBy: user.id,
-      reason: 'Patient approved access request',
-      metadata: {
-        consentId: consentRecord.id,
-        grantedAt: respondedAt,
-        expiresAt: consentExpiresAt,
-      },
+    // 8. Atomic PostgreSQL RPC execution
+    const rpcClient = isAdmin ? serviceClient : supabase
+    const { data: rpcResult, error: rpcError } = await rpcClient.rpc('rpc_approve_consent', {
+      p_request_id: requestId,
+      p_event_id: eventId,
+      p_payload: auditPayload,
+      p_expires_at: consentExpiresAt,
+      p_actor_user_id: user.id,
     })
+
+    if (rpcError) {
+      console.error('[API/consent/approve] Atomic RPC error:', rpcError)
+      const msg = rpcError.message || ''
+      if (msg.includes('Forbidden') || msg.includes('does not own')) {
+        return NextResponse.json(
+          { error: 'Forbidden: You can only approve consent requests directed to you' },
+          { status: 403 }
+        )
+      }
+      if (msg.includes('not found')) {
+        return NextResponse.json({ error: 'Consent request not found' }, { status: 404 })
+      }
+      if (msg.includes('already') || msg.includes('expired')) {
+        return NextResponse.json({ error: msg }, { status: 400 })
+      }
+      return NextResponse.json(
+        { error: `Failed to approve consent: ${msg}` },
+        { status: 500 }
+      )
+    }
+
+    const consentId = rpcResult?.consentId ?? `consent-${requestId}`
 
     return NextResponse.json({
       success: true,
       data: {
-        request: updatedRequest,
-        consent: consentRecord,
+        request: {
+          id: requestId,
+          patient_id: consentRequest.patient_id,
+          requester_id: consentRequest.requester_id,
+          record_id: consentRequest.record_id,
+          status: 'approved',
+          responded_at: respondedAt,
+          expires_at: consentExpiresAt,
+        },
+        consent: {
+          id: consentId,
+          request_id: requestId,
+          patient_id: consentRequest.patient_id,
+          requester_id: consentRequest.requester_id,
+          record_id: consentRequest.record_id,
+          granted_at: respondedAt,
+          expires_at: consentExpiresAt,
+          is_active: true,
+        },
+        eventId: rpcResult?.eventId || eventId,
       },
     })
   } catch (error) {

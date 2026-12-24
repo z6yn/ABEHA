@@ -1,8 +1,11 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { AI_DEMO_ROLES } from '@/lib/ai-demo'
 
 // Routes that don't require authentication
-const PUBLIC_ROUTES = ['/login', '/register', '/unauthorized', '/']
+const PUBLIC_ROUTES = ['/login', '/register', '/unauthorized', '/', '/auth/callback']
+// Unauthenticated by necessity; the route itself is development-only and same-origin only.
+const PUBLIC_API_ROUTES = ['/api/auth/demo-login']
 
 // Routes requiring specific roles (prefix-matched)
 const ROLE_ROUTES: Record<string, string[]> = {
@@ -11,6 +14,7 @@ const ROLE_ROUTES: Record<string, string[]> = {
   '/staff': ['hospital_staff', 'admin'],
   '/emergency': ['emergency_personnel', 'admin'],
   '/admin': ['admin'],
+  '/audit': ['admin'],
 }
 
 export async function middleware(request: NextRequest) {
@@ -47,6 +51,10 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname
 
+  if (PUBLIC_API_ROUTES.includes(pathname)) {
+    return supabaseResponse
+  }
+
   // Allow public routes
   if (PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
     // If logged in and hitting login/register, redirect to dashboard
@@ -79,19 +87,35 @@ export async function middleware(request: NextRequest) {
   }
 
   // Check role-based access
-  const matchedRoute = Object.entries(ROLE_ROUTES).find(([route]) =>
-    pathname.startsWith(route)
-  )
+  // The fixture-only AI page has a separate policy from emergency access.
+  // Match exactly so sibling/child emergency routes retain their restrictions.
+  const isAiDemoPage = pathname === '/emergency/identify'
+  const allowedRoles: readonly string[] | undefined = isAiDemoPage
+    ? AI_DEMO_ROLES
+    : Object.entries(ROLE_ROUTES).find(([route]) => pathname.startsWith(route))?.[1]
 
-  if (matchedRoute) {
-    const [, allowedRoles] = matchedRoute
-    const { data: profile } = await supabase
+  if (allowedRoles) {
+    const { data: profile, error: profileError } = await supabase
       .from('users_profile')
       .select('role')
       .eq('user_id', user.id)
       .single()
 
-    if (!profile || !allowedRoles.includes(profile.role)) {
+    if (isAiDemoPage && (profileError || !profile)) {
+      return NextResponse.redirect(new URL('/unauthorized', request.url))
+    }
+
+    if (!profile) {
+      // Authenticated user with missing profile row (e.g. interrupted signup)
+      // Safely default to non-privileged candidate role to allow dashboard self-healing
+      const candidateRole = user.user_metadata?.role === 'doctor' ? 'doctor' : 'patient'
+      if (!allowedRoles.includes(candidateRole)) {
+        return NextResponse.redirect(new URL('/unauthorized', request.url))
+      }
+      return supabaseResponse
+    }
+
+    if (!allowedRoles.includes(profile.role)) {
       return NextResponse.redirect(new URL('/unauthorized', request.url))
     }
   }

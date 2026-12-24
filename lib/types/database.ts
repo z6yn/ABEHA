@@ -252,3 +252,27 @@ export interface PaginatedResponse<T> {
   page: number
   per_page: number
 }
+
+// Atomic Consent RPC response interfaces
+export interface ApproveConsentRpcResult {
+  success: boolean
+  requestId: string
+  consentId: string
+  eventId: string
+  status: 'approved'
+}
+
+export interface RejectConsentRpcResult {
+  success: boolean
+  requestId: string
+  eventId: string
+  status: 'rejected'
+}
+
+export interface RevokeConsentRpcResult {
+  success: boolean
+  consentId: string
+  requestId: string
+  eventId: string
+  status: 'revoked'
+}

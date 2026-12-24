@@ -1,6 +1,12 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { createClient, createServiceClient } from '@/services/supabase/server'
-import { logConsentAuditEvent } from '@/services/consent/audit'
+import {
+  generateConsentRejectedEventId,
+  generateSubjectHash,
+  generateActorHash,
+  generateReasonHash,
+  getBlockchainHmacSecret,
+} from '@/services/blockchain/privacy'
 
 interface RouteParams {
   params: Promise<{ id: string }>
@@ -9,7 +15,8 @@ interface RouteParams {
 /**
  * POST /api/consent/requests/[id]/reject
  * Patient rejects a pending consent request.
- * Enforces strict patient ownership check.
+ * Enforces strict patient ownership check and invokes atomic PostgreSQL RPC
+ * to commit rejection decision and stage durable audit outbox job.
  */
 export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
@@ -82,42 +89,64 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const respondedAt = new Date().toISOString()
 
-    // 6. Update consent_requests status to 'rejected'
-    const { data: updatedRequest, error: updateError } = await serviceClient
-      .from('consent_requests')
-      .update({
-        status: 'rejected',
-        responded_at: respondedAt,
-      })
-      .eq('id', requestId)
-      .select()
-      .single()
+    // 6. Generate deterministic privacy-preserving audit hashes
+    const hmacSecret = getBlockchainHmacSecret()
+    const eventId = generateConsentRejectedEventId(hmacSecret, requestId)
+    const subjectHash = generateSubjectHash(hmacSecret, consentRequest.patient_id)
+    const actorHash = generateActorHash(hmacSecret, user.id)
+    const effectiveReason = rejectionReason ?? 'Patient rejected access request'
+    const reasonHash = generateReasonHash(hmacSecret, effectiveReason)
 
-    if (updateError) {
-      console.error('[API/consent/reject] Update error:', updateError)
+    const auditPayload = {
+      eventId,
+      subjectHash,
+      actorHash,
+      reasonHash,
+    }
+
+    // 7. Atomic PostgreSQL RPC execution
+    const rpcClient = isAdmin ? serviceClient : supabase
+    const { data: rpcResult, error: rpcError } = await rpcClient.rpc('rpc_reject_consent', {
+      p_request_id: requestId,
+      p_event_id: eventId,
+      p_payload: auditPayload,
+      p_reason: rejectionReason,
+      p_actor_user_id: user.id,
+    })
+
+    if (rpcError) {
+      console.error('[API/consent/reject] Atomic RPC error:', rpcError)
+      const msg = rpcError.message || ''
+      if (msg.includes('Forbidden') || msg.includes('does not own')) {
+        return NextResponse.json(
+          { error: 'Forbidden: You can only reject consent requests directed to you' },
+          { status: 403 }
+        )
+      }
+      if (msg.includes('not found')) {
+        return NextResponse.json({ error: 'Consent request not found' }, { status: 404 })
+      }
+      if (msg.includes('already')) {
+        return NextResponse.json({ error: msg }, { status: 400 })
+      }
       return NextResponse.json(
-        { error: `Failed to reject request: ${updateError.message}` },
+        { error: `Failed to reject consent: ${msg}` },
         { status: 500 }
       )
     }
 
-    // 7. Audit event recording
-    await logConsentAuditEvent({
-      eventType: 'consent_rejected',
-      requestId: consentRequest.id,
-      patientId: consentRequest.patient_id,
-      requesterId: consentRequest.requester_id,
-      recordId: consentRequest.record_id,
-      actionBy: user.id,
-      reason: rejectionReason ?? 'Patient rejected access request',
-      metadata: {
-        respondedAt,
-      },
-    })
-
     return NextResponse.json({
       success: true,
-      data: updatedRequest,
+      data: {
+        id: requestId,
+        patient_id: consentRequest.patient_id,
+        requester_id: consentRequest.requester_id,
+        record_id: consentRequest.record_id,
+        status: 'rejected',
+        reason: rejectionReason,
+        responded_at: respondedAt,
+        eventId: rpcResult?.eventId || eventId,
+      },
     })
   } catch (error) {
     console.error('[API/consent/reject] Error:', error)

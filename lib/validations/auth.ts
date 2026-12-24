@@ -5,24 +5,27 @@ export const loginSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters'),
 })
 
+export const PUBLIC_REGISTER_ROLES = ['patient', 'doctor'] as const
+export type PublicRegisterRole = (typeof PUBLIC_REGISTER_ROLES)[number]
+
 export const registerSchema = z
   .object({
     full_name: z.string().min(2, 'Full name must be at least 2 characters'),
     email: z.string().email('Please enter a valid email address'),
     password: z.string().min(8, 'Password must be at least 8 characters'),
     confirm_password: z.string(),
-    role: z.enum([
-      'patient',
-      'doctor',
-      'hospital_staff',
-      'emergency_personnel',
-      'admin',
-    ]),
+    role: z.enum(PUBLIC_REGISTER_ROLES, {
+      message: 'Public registration is only available for Patient or Doctor accounts',
+    }),
   })
   .refine((data) => data.password === data.confirm_password, {
     message: 'Passwords do not match',
     path: ['confirm_password'],
   })
+
+export const completeProfileSchema = z.object({
+  role: z.enum(PUBLIC_REGISTER_ROLES).optional(),
+})
 
 export type LoginFormValues = z.infer<typeof loginSchema>
 export type RegisterFormValues = z.infer<typeof registerSchema>

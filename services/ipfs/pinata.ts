@@ -40,6 +40,9 @@ export async function uploadToIPFS(
   const pinataJwt = process.env.PINATA_JWT
 
   if (!pinataJwt) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('FATAL: PINATA_JWT is required in production environment');
+    }
     // Mock mode: return a synthetic CID for development
     console.warn('[IPFS] PINATA_JWT not configured — using mock mode')
     const mockCid = `bafybeimock${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
@@ -53,17 +56,19 @@ export async function uploadToIPFS(
 
   const formData = new FormData()
   formData.append('file', fileBuffer, {
-    filename: fileName,
+    filename: 'encrypted_record.bin',
     contentType: 'application/octet-stream',
   })
 
+  // Sanitize keyvalues: NEVER include patient_id, record_id, clinician_id, or PHI
+  const safeKeyValues: Record<string, string> = {
+    project: 'ABEHA',
+    encrypted: 'true',
+  };
+
   const pinataMetadata = JSON.stringify({
-    name: fileName,
-    keyvalues: {
-      project: 'ABEHA',
-      encrypted: 'true',
-      ...metadata,
-    },
+    name: 'encrypted_record.bin',
+    keyvalues: safeKeyValues,
   })
   formData.append('pinataMetadata', pinataMetadata)
 

@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 export function formatDate(date: string | Date): string {
   return new Intl.DateTimeFormat('en-IN', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
   }).format(new Date(date))
 }
@@ -21,6 +21,25 @@ export function formatDateTime(date: string | Date): string {
     hour: '2-digit',
     minute: '2-digit',
   }).format(new Date(date))
+}
+
+/** Short time for same-day operational views, e.g. 14:05 */
+export function formatTime(date: string | Date | null | undefined): string {
+  if (!date) return '—'
+  return new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(date))
+}
+
+/** Initials for avatar fallbacks: up to two letters. */
+export function getInitials(name: string | null | undefined): string {
+  const parts = (name ?? '').replace(/\(.*?\)/g, '').replace(/^\s*(dr|mr|mrs|ms|prof)\.?\s+/i, '').split(/\s+/).filter(Boolean)
+  return parts.slice(0, 2).map((n) => n.charAt(0).toUpperCase()).join('') || 'U'
+}
+
+/** snake_case / kebab-case status code → sentence case label. */
+export function humanize(value: string | null | undefined): string {
+  if (!value) return '—'
+  const text = value.replace(/[_-]+/g, ' ').trim()
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 export function truncateCID(cid: string, length = 16): string {

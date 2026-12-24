@@ -5,3 +5,4 @@ out
 next-env.d.ts.bak
 .env
 .env*.local
+.temp

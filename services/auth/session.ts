@@ -3,9 +3,17 @@
  * Provides utilities for working with the authenticated user and their profile.
  */
 
+import { cache } from 'react'
 import { createClient } from '@/services/supabase/server'
 import { redirect } from 'next/navigation'
 import type { UserProfile, UserRole } from '@/lib/types/database'
+
+// Request-scoped memoisation: React `cache()` shares a result only within a single
+// server render (one incoming request), so the layout and page do not repeat the same
+// GoTrue / users_profile lookups. Nothing persists across requests, every request still
+// verifies the session server-side, and middleware (a separate runtime) is unaffected.
+// Only identity lookups are memoised here — never consent, emergency-access or other
+// authorization decisions, which callers must keep evaluating per call.
 
 /**
  * Get the current user's Supabase auth session.
@@ -30,7 +38,7 @@ export async function getSession() {
  * Get the current authenticated user.
  * Returns null if not authenticated.
  */
-export async function getUser() {
+export const getUser = cache(async () => {
   const supabase = await createClient()
   const {
     data: { user },
@@ -39,13 +47,13 @@ export async function getUser() {
 
   if (error || !user) return null
   return user
-}
+})
 
 /**
  * Get the current user's profile from users_profile.
  * Returns null if not authenticated or profile not found.
  */
-export async function getUserProfile(): Promise<UserProfile | null> {
+export const getUserProfile = cache(async (): Promise<UserProfile | null> => {
   const user = await getUser()
   if (!user) return null
 
@@ -56,13 +64,18 @@ export async function getUserProfile(): Promise<UserProfile | null> {
     .eq('user_id', user.id)
     .single()
 
-  if (error) {
-    console.error('[Auth] Profile fetch error:', error.message)
-    return null
+  if (error || !data) {
+    try {
+      const { ensureUserProfile } = await import('@/services/auth/profile')
+      return await ensureUserProfile(user)
+    } catch (recoveryError: any) {
+      console.error('[Auth] Profile recovery error:', recoveryError?.message)
+      return null
+    }
   }
 
   return data as UserProfile
-}
+})
 
 /**
  * Require authentication. Redirects to /login if not authenticated.
