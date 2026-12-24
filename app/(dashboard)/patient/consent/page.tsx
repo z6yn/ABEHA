@@ -7,7 +7,7 @@ import { ConsentList } from '@/components/consent/ConsentList'
 import type { Metadata } from 'next'
 import type { EnrichedConsentRequest } from '@/components/consent/ConsentRequestCard'
 
-export const metadata: Metadata = { title: 'Consent & Access Management | ABEHA' }
+export const metadata: Metadata = { title: 'Consent & Access Management' }
 
 export default async function PatientConsentPage() {
   const profile = await requireRole(['patient', 'admin'])
@@ -55,14 +55,11 @@ export default async function PatientConsentPage() {
 
   return (
     <>
-      <Header
-        title="Consent & Access Management"
-        subtitle="Review and manage authorizations granted to doctors and hospitals"
-      />
+      <Header title="Consent Management" />
       <DashboardShell>
         <PageHeader
-          title="Medical Data Consent"
-          description="Under the ABDM-inspired privacy architecture, you retain absolute authority over who can access your encrypted health records."
+          title="Consent management"
+          description="You decide who can open each record. Review each request, see what is currently shared, and check past decisions."
         />
 
         <ConsentList initialRequests={consentRequests} isPatient={true} />

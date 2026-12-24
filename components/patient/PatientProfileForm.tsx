@@ -111,18 +111,18 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-      {error && <Alert variant="error" message={error} />}
+      {error && <Alert variant="error" title="Your changes were not saved" message={error} />}
       {success && (
-        <Alert variant="success" message="Profile updated successfully." />
+        <Alert variant="success" title="Profile saved" message="Your health profile is up to date." />
       )}
 
       <FormSection
-        title="Basic Information"
+        title="Basic information"
         description="Personal and demographic details"
       >
         <FormGrid>
           <FormField
-            label="Date of Birth"
+            label="Date of birth"
             error={errors.date_of_birth?.message}
             required
           >
@@ -133,7 +133,7 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
             />
           </FormField>
 
-          <FormField label="Gender" error={errors.gender?.message} required>
+          <FormField label="Gender" htmlFor="gender" error={errors.gender?.message} required>
             <Select
               value={selectedGender}
               onValueChange={(v) =>
@@ -152,13 +152,13 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
             </Select>
           </FormField>
 
-          <FormField label="Blood Type" error={errors.blood_type?.message}>
+          <FormField label="Blood group" htmlFor="blood_type" error={errors.blood_type?.message}>
             <Select
               value={selectedBloodType ?? ''}
               onValueChange={(v) => setValue('blood_type', v as PatientProfileFormValues['blood_type'])}
             >
               <SelectTrigger id="blood_type">
-                <SelectValue placeholder="Select blood type" />
+                <SelectValue placeholder="Select blood group" />
               </SelectTrigger>
               <SelectContent>
                 {BLOOD_TYPES.map((bt) => (
@@ -170,7 +170,7 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
             </Select>
           </FormField>
 
-          <FormField label="Phone Number" error={errors.phone_number?.message}>
+          <FormField label="Phone number" error={errors.phone_number?.message}>
             <Input
               id="phone_number"
               type="tel"
@@ -185,7 +185,7 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
         title="Address"
         description="Current residential address"
       >
-        <FormField label="Street Address" error={errors.address?.message}>
+        <FormField label="Street address" error={errors.address?.message}>
           <Input
             id="address"
             type="text"
@@ -200,61 +200,62 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
           <FormField label="State" error={errors.state?.message}>
             <Input id="state" type="text" placeholder="Karnataka" {...register('state')} />
           </FormField>
-          <FormField label="PIN Code" error={errors.pin_code?.message}>
+          <FormField label="PIN code" error={errors.pin_code?.message}>
             <Input id="pin_code" type="text" placeholder="560001" {...register('pin_code')} />
           </FormField>
         </FormGrid>
       </FormSection>
 
       <FormSection
-        title="Medical Information"
-        description="Medical history — used for emergency risk assessment"
+        title="Medical information"
+        description="Shown to clinicians you authorise. Keep it accurate and current."
       >
         <FormField
-          label="Known Allergies"
+          label="Known allergies"
           error={errors.allergies?.message}
-          description="List allergies (e.g. Penicillin, Sulfa, Latex)"
+          description="For example: penicillin, sulfa drugs, latex. Write “None known” if you have none."
         >
           <Textarea
             id="allergies"
-            placeholder="None known / Penicillin, Sulfa drugs..."
+            placeholder="None known"
             {...register('allergies')}
           />
         </FormField>
 
         <FormField
-          label="Chronic Conditions"
+          label="Chronic conditions"
           error={errors.chronic_conditions?.message}
-          description="E.g. Hypertension, Diabetes Type 2, Asthma"
+          description="For example: hypertension, type 2 diabetes, asthma."
         >
           <Textarea
             id="chronic_conditions"
-            placeholder="None / Hypertension, Type 2 Diabetes..."
+            placeholder="None"
             {...register('chronic_conditions')}
           />
         </FormField>
 
         <FormField
-          label="Current Medications"
+          label="Current medications"
           error={errors.current_medications?.message}
-          description="List current medications with dosage if known"
+          description="Include the dose if you know it."
         >
           <Textarea
             id="current_medications"
-            placeholder="None / Metformin 500mg, Lisinopril 10mg..."
+            placeholder="None"
             {...register('current_medications')}
           />
         </FormField>
       </FormSection>
 
       <FormSection
-        title="ABDM-Inspired Identifier"
-        description="Simulated ABHA ID for academic prototype purposes"
+        title="Simulated health ID"
+        description="An ABHA-style identifier used only inside this academic prototype."
       >
         <FormField
           label="Simulated ABHA ID"
+          htmlFor="abha_id"
           error={errors.abha_id?.message}
-          description="ABDM-inspired ID format (academic prototype — not a real ABHA number)"
+          description="Not a real ABHA number. Never enter a real ABHA or Aadhaar number here."
         >
           <div className="flex gap-2">
             <Input
@@ -268,7 +269,9 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
               type="button"
               variant="outline"
               size="icon"
-              title="Generate simulated ABHA ID"
+              title="Generate a simulated ABHA ID"
+              aria-label="Generate a simulated ABHA ID"
+              className="shrink-0"
               onClick={() => setValue('abha_id', generateABHAId())}
             >
               <RefreshCw className="h-4 w-4" />
@@ -277,7 +280,8 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
         </FormField>
       </FormSection>
 
-      <div className="flex justify-end gap-3 border-t border-border pt-4">
+      <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-end">
+        {!isDirty && !isLoading && <p className="text-xs text-muted-foreground sm:mr-auto">No unsaved changes</p>}
         <Button type="button" variant="outline" onClick={() => router.back()}>
           Cancel
         </Button>
@@ -287,7 +291,7 @@ export function PatientProfileForm({ initialData, patientId }: PatientProfileFor
           ) : (
             <Save className="h-4 w-4" />
           )}
-          {isLoading ? 'Saving...' : 'Save Profile'}
+          {isLoading ? 'Saving…' : 'Save profile'}
         </Button>
       </div>
     </form>

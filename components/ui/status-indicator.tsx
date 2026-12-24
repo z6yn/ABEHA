@@ -96,7 +96,7 @@ export function StatusIndicator({
         'inline-flex items-center gap-1.5 rounded-full border font-medium select-none',
         cfg.bg,
         cfg.text,
-        size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs',
+        size === 'sm' ? 'px-2 py-0.5 text-2xs' : 'px-2.5 py-1 text-xs',
         className
       )}
       {...props}

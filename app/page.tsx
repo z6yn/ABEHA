@@ -26,7 +26,7 @@ export default async function HomePage() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo & Academic Badge */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-brand transition-transform group-hover:scale-105">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white shadow-brand transition-transform group-hover:scale-105">
               <svg className="h-5 w-5" viewBox="0 0 20 20" fill="none">
                 <path
                   d="M10 2L3 5v5c0 5 3.5 8 7 9 3.5-1 7-4 7-9V5l-7-3z"
@@ -42,11 +42,11 @@ export default async function HomePage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-base font-bold tracking-tight text-foreground">ABEHA</span>
-                <span className="hidden sm:inline-flex rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary ring-1 ring-primary/20">
+                <span className="hidden sm:inline-flex rounded-full bg-primary/10 px-2 py-0.5 text-2xs font-semibold text-primary ring-1 ring-primary/20">
                   ABDM-Inspired
                 </span>
               </div>
-              <p className="text-[11px] text-muted-foreground leading-none hidden sm:block">
+              <p className="text-2xs text-muted-foreground leading-none hidden sm:block">
                 Secure Emergency Healthcare Access
               </p>
             </div>
@@ -92,14 +92,14 @@ export default async function HomePage() {
             aria-hidden
             className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] opacity-15 blur-3xl"
             style={{
-              background: 'radial-gradient(circle, hsl(258 68% 54%) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, hsl(186 68% 54%) 0%, transparent 70%)',
             }}
           />
 
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
             {/* Pill */}
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary mb-6 animate-fade-in">
-              <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
+              <span className="flex h-2 w-2 rounded-full bg-primary" />
               <span>ABDM-Inspired Academic Prototype</span>
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground font-normal">Final Year Engineering Research</span>
@@ -108,14 +108,14 @@ export default async function HomePage() {
             {/* Headline */}
             <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-foreground leading-[1.12]">
               Secure Access to Critical Health Information{' '}
-              <span className="bg-gradient-to-r from-primary to-indigo-600 bg-clip-text text-transparent">
+              <span className="text-primary">
                 When It Matters Most
               </span>
             </h1>
 
             {/* Subtitle */}
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-              ABEHA combines <strong className="font-semibold text-foreground">AES-256 client-side encrypted records</strong>,{' '}
+              ABEHA combines <strong className="font-semibold text-foreground">server-side AES-256 encrypted records</strong>,{' '}
               <strong className="font-semibold text-foreground">decentralized IPFS storage</strong>,{' '}
               <strong className="font-semibold text-foreground">granular patient consent</strong>, and{' '}
               <strong className="font-semibold text-foreground">auditable emergency access protocols</strong> for break-glass scenarios.
@@ -150,30 +150,30 @@ export default async function HomePage() {
             <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 max-w-3xl mx-auto pt-6 border-t border-border/60">
               <div className="flex flex-col items-center p-2">
                 <Shield className="h-5 w-5 text-primary mb-1" />
-                <span className="text-xs font-semibold text-foreground">AES-256-CBC</span>
-                <span className="text-[11px] text-muted-foreground">Pre-Upload Encryption</span>
+                <span className="text-xs font-semibold text-foreground">AES-256-GCM</span>
+                <span className="text-2xs text-muted-foreground">Pre-Upload Encryption</span>
               </div>
               <div className="flex flex-col items-center p-2">
                 <Database className="h-5 w-5 text-primary mb-1" />
                 <span className="text-xs font-semibold text-foreground">IPFS Storage</span>
-                <span className="text-[11px] text-muted-foreground">Content-Addressed CIDs</span>
+                <span className="text-2xs text-muted-foreground">Content-Addressed CIDs</span>
               </div>
               <div className="flex flex-col items-center p-2">
                 <Lock className="h-5 w-5 text-primary mb-1" />
                 <span className="text-xs font-semibold text-foreground">Consent Driven</span>
-                <span className="text-[11px] text-muted-foreground">ABDM Artifact Schema</span>
+                <span className="text-2xs text-muted-foreground">ABDM Artifact Schema</span>
               </div>
               <div className="flex flex-col items-center p-2">
                 <AlertCircle className="h-5 w-5 text-emergency-500 mb-1" />
                 <span className="text-xs font-semibold text-foreground">Emergency Hub</span>
-                <span className="text-[11px] text-muted-foreground">Audited Break-Glass</span>
+                <span className="text-2xs text-muted-foreground">Audited Break-Glass</span>
               </div>
             </div>
           </div>
 
           {/* ── Product Preview / Dashboard Mockup ───────────── */}
           <div className="mx-auto mt-16 max-w-5xl px-4 sm:px-6">
-            <div className="rounded-2xl border border-border bg-card shadow-2xl p-4 sm:p-6 ring-1 ring-border/50">
+            <div className="rounded-lg border border-border bg-card shadow-lg p-4 sm:p-6 ring-1 ring-border/50">
               {/* Window Controls & Simulated Breadcrumb */}
               <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
                 <div className="flex items-center gap-2">
@@ -184,17 +184,17 @@ export default async function HomePage() {
                     https://abeha.prototype/patient/emergency-preview
                   </span>
                 </div>
-                <Badge variant="outline" className="text-[10px] uppercase font-mono">
-                  Live UI Component Demo
+                <Badge variant="outline" className="text-2xs uppercase font-mono">
+                  Illustrative mock-up · synthetic data
                 </Badge>
               </div>
 
               {/* Mockup Body: Patient Emergency Protocol */}
               <div className="grid grid-cols-1 gap-5 md:grid-cols-3 text-left">
                 {/* Patient Identity Card */}
-                <div className="rounded-xl border border-border bg-muted/20 p-4">
+                <div className="rounded-lg border border-border bg-muted/20 p-4">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary font-bold">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold">
                       RM
                     </div>
                     <div>
@@ -223,13 +223,13 @@ export default async function HomePage() {
                 </div>
 
                 {/* Emergency Access & Records Retrieved */}
-                <div className="rounded-xl border border-emergency-500/30 bg-emergency-50/40 dark:bg-emergency-900/10 p-4">
+                <div className="rounded-lg border border-emergency-500/30 bg-emergency-50/40 p-4">
                   <div className="flex items-center justify-between mb-3">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emergency-600">
                       <AlertCircle className="h-4 w-4" />
                       Emergency Access Triggered
                     </span>
-                    <Badge variant="emergency" className="text-[10px]">
+                    <Badge variant="emergency" className="text-2xs">
                       BREAK-GLASS
                     </Badge>
                   </div>
@@ -239,45 +239,45 @@ export default async function HomePage() {
                   <div className="rounded-lg bg-card border border-border p-2.5 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-foreground">MRI Brain Scan (Encrypted)</span>
-                      <span className="text-[10px] font-mono text-primary">IPFS: QmXoy...</span>
+                      <span className="text-2xs font-mono text-primary">IPFS: QmXoy...</span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                    <div className="flex items-center justify-between text-2xs text-muted-foreground">
                       <span>Decrypted via temporary session key</span>
                       <span className="text-success-600 font-medium">Valid: 23m left</span>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+                  <div className="mt-3 flex items-center justify-between text-2xs text-muted-foreground">
                     <span>Audit status:</span>
                     <span className="font-mono text-foreground font-semibold">LOGGED ON-CHAIN</span>
                   </div>
                 </div>
 
                 {/* AI Decision Support & Verification */}
-                <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 flex flex-col justify-between">
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                         <Cpu className="h-4 w-4" />
                         AI Decision Support
                       </span>
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge variant="secondary" className="text-2xs">
                         Scikit-Learn Model
                       </Badge>
                     </div>
                     <div className="space-y-2 text-xs">
                       <div className="rounded-lg bg-card p-2.5 border border-border">
-                        <p className="text-[11px] font-medium text-muted-foreground">Biometric Match Confidence</p>
+                        <p className="text-2xs font-medium text-muted-foreground">Biometric Match Confidence</p>
                         <p className="text-sm font-bold text-foreground mt-0.5">94.8% Match Probability</p>
-                        <p className="text-[10px] text-muted-foreground mt-0.5">Demographics + Photo Hash similarity</p>
+                        <p className="text-2xs text-muted-foreground mt-0.5">Demographics + Photo Hash similarity</p>
                       </div>
                       <div className="rounded-lg bg-card p-2.5 border border-border">
-                        <p className="text-[11px] font-medium text-muted-foreground">Triage Risk Prioritization</p>
+                        <p className="text-2xs font-medium text-muted-foreground">Triage Risk Prioritization</p>
                         <p className="text-sm font-bold text-emergency-600 mt-0.5">Priority 1 (Critical ER)</p>
-                        <p className="text-[10px] text-muted-foreground mt-0.5">Explainable factors: Acute trauma, unconscious</p>
+                        <p className="text-2xs text-muted-foreground mt-0.5">Explainable factors: Acute trauma, unconscious</p>
                       </div>
                     </div>
                   </div>
-                  <p className="mt-3 text-[10px] text-muted-foreground italic">
+                  <p className="mt-3 text-2xs text-muted-foreground italic">
                     AI functions solely as clinical decision support. Final medical judgement rests with the attending doctor.
                   </p>
                 </div>
@@ -364,7 +364,7 @@ export default async function HomePage() {
                 </div>
                 <h4 className="text-sm font-semibold text-foreground">Client Encryption & IPFS</h4>
                 <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                  Medical records are encrypted client-side using AES-256 before upload. Content-addressable hashes (CIDs) are pinned to decentralized IPFS storage.
+                  Medical records are encrypted on the server with AES-256-GCM before upload. Content-addressable hashes (CIDs) are pinned to decentralized IPFS storage.
                 </p>
               </div>
 
@@ -423,9 +423,9 @@ export default async function HomePage() {
                       <CheckCircle2 className="h-4 w-4" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-foreground">AES-256-CBC Symmetric Encryption</p>
+                      <p className="text-xs font-semibold text-foreground">AES-256-GCM Authenticated Encryption</p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        Files are encrypted client-side using strong cryptographic vectors before being transmitted to IPFS gateways.
+                        Files are encrypted on the server before any copy is placed in file storage.
                       </p>
                     </div>
                   </div>
@@ -457,29 +457,29 @@ export default async function HomePage() {
               </div>
 
               {/* Architectural Pipeline Diagram Box */}
-              <div className="rounded-xl border border-border bg-card p-6 shadow-card">
+              <div className="rounded-lg border border-border bg-card p-6 shadow-card">
                 <h3 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
                   <Layers className="h-4 w-4 text-primary" />
                   ABEHA Secure Data Pipeline
                 </h3>
                 <div className="space-y-3 font-mono text-xs">
                   <div className="rounded-lg border border-border bg-muted/40 p-3">
-                    <div className="text-[10px] text-muted-foreground uppercase">1. Patient / Clinical Source</div>
+                    <div className="text-2xs text-muted-foreground uppercase">1. Patient / Clinical Source</div>
                     <div className="font-semibold text-foreground mt-1">Medical File (PDF, DICOM, JPEG)</div>
                   </div>
-                  <div className="flex justify-center text-muted-foreground">↓ Encrypt (AES-256-CBC)</div>
+                  <div className="flex justify-center text-muted-foreground">↓ Encrypt (AES-256-GCM)</div>
                   <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-                    <div className="text-[10px] text-primary uppercase">2. Encrypted Ciphertext Blob</div>
+                    <div className="text-2xs text-primary uppercase">2. Encrypted Ciphertext Blob</div>
                     <div className="font-semibold text-foreground mt-1">Uploaded to IPFS Node → Generates CID</div>
                   </div>
                   <div className="flex justify-center text-muted-foreground">↓ Store CID & Metadata</div>
                   <div className="rounded-lg border border-border bg-muted/40 p-3">
-                    <div className="text-[10px] text-muted-foreground uppercase">3. Metadata & Access Control</div>
+                    <div className="text-2xs text-muted-foreground uppercase">3. Metadata & Access Control</div>
                     <div className="font-semibold text-foreground mt-1">Supabase DB (RLS Protected)</div>
                   </div>
                   <div className="flex justify-center text-muted-foreground">↓ Log Access & Consents</div>
                   <div className="rounded-lg border border-border bg-muted/40 p-3">
-                    <div className="text-[10px] text-muted-foreground uppercase">4. Audit Verification</div>
+                    <div className="text-2xs text-muted-foreground uppercase">4. Audit Verification</div>
                     <div className="font-semibold text-foreground mt-1">Immutable Blockchain Reference Layer</div>
                   </div>
                 </div>
@@ -563,12 +563,24 @@ export default async function HomePage() {
               <div className="card-base p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-semibold text-foreground">Currently Implemented</h3>
-                  <Badge variant="success">Verified Live</Badge>
+                  <Badge variant="success">Local prototype</Badge>
                 </div>
                 <ul className="space-y-3 text-xs text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-success-600 shrink-0 mt-0.5" />
                     <span><strong className="text-foreground">Authentication & RBAC:</strong> Patient, Doctor, Staff, Emergency, Admin roles with session security.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-success-600 shrink-0 mt-0.5" />
+                    <span><strong className="text-foreground">Emergency Break-Glass Workflow:</strong> Role-restricted, time-limited emergency grants with simulated contact verification, admin review and audit events. Disabled by default behind a feature flag.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-success-600 shrink-0 mt-0.5" />
+                    <span><strong className="text-foreground">AI Identity & Triage Service:</strong> Local service for similarity-based patient matching and explainable risk scores, built on synthetic data. Decision support only; not clinically validated.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-success-600 shrink-0 mt-0.5" />
+                    <span><strong className="text-foreground">Blockchain Audit Layer:</strong> Solidity audit contract on a local Hyperledger Besu network, fed by a privacy-preserving outbox of hashed access events.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-success-600 shrink-0 mt-0.5" />
@@ -589,24 +601,16 @@ export default async function HomePage() {
               <div className="card-base p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base font-semibold text-foreground">Upcoming Slices</h3>
-                  <Badge variant="warning">In Development</Badge>
+                  <Badge variant="warning">Not yet built</Badge>
                 </div>
                 <ul className="space-y-3 text-xs text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <Clock className="h-4 w-4 text-warning-600 shrink-0 mt-0.5" />
-                    <span><strong className="text-foreground">Emergency Break-Glass Module:</strong> Role-restricted override, temporary decryption session keys, and audit emission.</span>
+                    <span><strong className="text-foreground">Dual-Pathway Emergency Authorization:</strong> Separate patient or representative OTP approval and critical clinician break-glass pathways. Design approved; database migration not yet applied.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Clock className="h-4 w-4 text-warning-600 shrink-0 mt-0.5" />
-                    <span><strong className="text-foreground">AI Identity & Triage Microservice:</strong> Probabilistic patient matching and explainable risk scores.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Clock className="h-4 w-4 text-warning-600 shrink-0 mt-0.5" />
-                    <span><strong className="text-foreground">Blockchain Audit Layer:</strong> EVM smart contracts storing non-repudiable access events.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Clock className="h-4 w-4 text-warning-600 shrink-0 mt-0.5" />
-                    <span><strong className="text-foreground">Emergency Contact Alerts:</strong> Automated notification dispatch upon emergency override initiation.</span>
+                    <span><strong className="text-foreground">Emergency Contact Alerts:</strong> Notifying a patient&apos;s emergency contacts when an emergency override starts. No SMS or email provider is connected.</span>
                   </li>
                 </ul>
               </div>
@@ -639,7 +643,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-border/60 pt-6 text-center text-[11px] text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+          <div className="mt-8 border-t border-border/60 pt-6 text-center text-2xs text-muted-foreground leading-relaxed max-w-3xl mx-auto">
             <p>
               <strong>Academic Prototype Notice:</strong> ABEHA is an academic research prototype engineered for final-year Computer Science demonstration. It provides simulated ABDM-inspired concepts and uses synthetic data. It is not connected to live government databases (ABHA/Aadhaar) and does not provide clinical medical diagnosis or treatment.
             </p>

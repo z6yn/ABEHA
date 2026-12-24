@@ -85,7 +85,7 @@ export function RecordUploadForm({
     if (!file) return
 
     if (file.size > MAX_FILE_SIZE) {
-      setFileError(`File too large. Maximum size is ${bytesToMB(MAX_FILE_SIZE)} MB.`)
+      setFileError(`This file is too large. The maximum size is ${bytesToMB(MAX_FILE_SIZE)}.`)
       return
     }
 
@@ -95,9 +95,13 @@ export function RecordUploadForm({
   const handleFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault()
     const file = e.dataTransfer.files[0]
-    if (file) {
-      setSelectedFile(file)
+    setFileError(null)
+    if (!file) return
+    if (file.size > MAX_FILE_SIZE) {
+      setFileError(`This file is too large. The maximum size is ${bytesToMB(MAX_FILE_SIZE)}.`)
+      return
     }
+    setSelectedFile(file)
   }
 
   const removeFile = () => {
@@ -162,24 +166,23 @@ export function RecordUploadForm({
 
   if (uploadProgress === 'done') {
     return (
-      <div className="flex flex-col items-center gap-4 py-12 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-success-50">
-          <CheckCircle2 className="h-8 w-8 text-success-600" />
+      <div role="status" className="flex flex-col items-center gap-4 py-12 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success-50">
+          <CheckCircle2 className="h-6 w-6 text-success-600" aria-hidden />
         </div>
-        <div>
-          <h3 className="font-semibold text-foreground">Record uploaded successfully</h3>
-          {uploadResult && (
-            <div className="mt-2">
-              <p className="text-xs text-muted-foreground">IPFS CID:</p>
-              <p className="font-mono text-xs text-foreground">{uploadResult.cid}</p>
-              {uploadResult.isMock && (
-                <p className="mt-1 text-xs text-warning-600">
-                  (Mock CID — configure Pinata for real IPFS upload)
-                </p>
-              )}
-            </div>
+        <div className="max-w-sm">
+          <h3 className="text-base font-semibold text-foreground">Record saved</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {selectedFile
+              ? 'The file was encrypted and stored. It is now listed in your medical records.'
+              : 'The record details were saved. It is now listed in your medical records.'}
+          </p>
+          {uploadResult?.isMock && (
+            <p className="mt-2 text-xs text-warning-700">
+              Development storage mode: the file was stored with a synthetic reference, not on the public network.
+            </p>
           )}
-          <p className="mt-2 text-sm text-muted-foreground">Redirecting to records...</p>
+          <p className="mt-3 text-xs text-muted-foreground">Taking you to your records…</p>
         </div>
       </div>
     )
@@ -187,20 +190,20 @@ export function RecordUploadForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-      {serverError && <Alert variant="error" message={serverError} />}
+      {serverError && <Alert variant="error" title="The record could not be saved" message={serverError} />}
 
-      <FormSection title="Record Details">
+      <FormSection>
         <FormGrid>
           <FormField label="Title" error={errors.title?.message} required className="sm:col-span-2">
             <Input
               id="record-title"
               type="text"
-              placeholder="e.g. CBC Report - Apollo Hospital"
+              placeholder="e.g. Complete blood count report"
               {...register('title')}
             />
           </FormField>
 
-          <FormField label="Record Type" error={errors.record_type?.message} required>
+          <FormField label="Record type" htmlFor="record_type" error={errors.record_type?.message} required>
             <Select
               value={selectedType}
               onValueChange={(v) => setValue('record_type', v as MedicalRecordFormValues['record_type'])}
@@ -218,7 +221,7 @@ export function RecordUploadForm({
             </Select>
           </FormField>
 
-          <FormField label="Record Date" error={errors.record_date?.message} required>
+          <FormField label="Record date" error={errors.record_date?.message} required>
             <Input id="record_date" type="date" {...register('record_date')} />
           </FormField>
         </FormGrid>
@@ -226,13 +229,13 @@ export function RecordUploadForm({
         <FormField label="Description" error={errors.description?.message}>
           <Textarea
             id="description"
-            placeholder="Brief description of the record..."
+            placeholder="What this record contains (optional)"
             {...register('description')}
           />
         </FormField>
 
         <FormGrid>
-          <FormField label="Hospital" error={errors.hospital_id?.message}>
+          <FormField label="Hospital" htmlFor="hospital_id" error={errors.hospital_id?.message}>
             <Select
               value={selectedHospital ?? ''}
               onValueChange={(v) => setValue('hospital_id', v)}
@@ -250,11 +253,11 @@ export function RecordUploadForm({
             </Select>
           </FormField>
 
-          <FormField label="Doctor Name" error={errors.doctor_name?.message}>
+          <FormField label="Doctor name" error={errors.doctor_name?.message}>
             <Input
               id="doctor_name"
               type="text"
-              placeholder="Dr. Priya Sharma"
+              placeholder="Name of the treating doctor"
               {...register('doctor_name')}
             />
           </FormField>
@@ -263,7 +266,7 @@ export function RecordUploadForm({
         <FormField
           label="Tags"
           error={errors.tags?.message}
-          description="Comma-separated tags (e.g. cardiology, 2024, ECG)"
+          description="Separate tags with commas. Tags help you find the record later."
         >
           <Input
             id="tags"
@@ -275,25 +278,34 @@ export function RecordUploadForm({
       </FormSection>
 
       <FormSection
-        title="Medical File"
-        description="Optional — file will be AES-256 encrypted before upload to IPFS"
+        title="Attach a file"
+        description="Optional. The file is encrypted on the server before it is stored."
       >
         {!selectedFile ? (
           <div
-            className="relative flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-border p-8 text-center transition-colors hover:border-primary/50 hover:bg-muted/30"
+            role="button"
+            tabIndex={0}
+            aria-label="Choose a file to attach. PDF, JPEG, PNG or DICOM, up to 50 MB."
+            className="relative flex cursor-pointer flex-col items-center gap-3 rounded-lg border border-dashed border-border-strong bg-muted/30 p-6 text-center transition-colors hover:border-primary hover:bg-brand-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8"
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleFileDrop}
             onClick={() => fileInputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                fileInputRef.current?.click()
+              }
+            }}
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-              <Upload className="h-6 w-6 text-muted-foreground" />
+            <div aria-hidden className="flex h-10 w-10 items-center justify-center rounded-md bg-card text-muted-foreground shadow-xs">
+              <Upload className="h-5 w-5" />
             </div>
             <div>
               <p className="text-sm font-medium text-foreground">
-                Drop file here or click to upload
+                <span className="text-primary">Choose a file</span> or drag it here
               </p>
-              <p className="text-xs text-muted-foreground">
-                PDF, JPEG, PNG, DICOM · Max 50 MB
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                PDF, JPEG, PNG or DICOM · up to 50 MB
               </p>
             </div>
             <input
@@ -301,34 +313,52 @@ export function RecordUploadForm({
               type="file"
               accept={ACCEPTED_TYPES.join(',')}
               className="sr-only"
+              tabIndex={-1}
+              aria-hidden
               onChange={handleFileSelect}
             />
           </div>
         ) : (
           <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/30 px-4 py-3">
-            <FileText className="h-5 w-5 shrink-0 text-primary" />
+            <FileText className="h-5 w-5 shrink-0 text-primary" aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-foreground">
                 {selectedFile.name}
               </p>
               <p className="text-xs text-muted-foreground">
-                {bytesToMB(selectedFile.size)} MB · Will be AES-256 encrypted
+                {bytesToMB(selectedFile.size)} · will be encrypted before storage
               </p>
             </div>
             <button
               type="button"
               onClick={removeFile}
-              className="shrink-0 text-muted-foreground hover:text-destructive"
+              disabled={uploadProgress === 'uploading'}
+              aria-label={`Remove ${selectedFile.name}`}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden />
             </button>
           </div>
         )}
 
-        {fileError && <p className="text-xs text-destructive">{fileError}</p>}
+        {fileError && <p role="alert" className="text-xs font-medium text-destructive">{fileError}</p>}
       </FormSection>
 
-      <div className="flex justify-end gap-3 border-t border-border pt-4">
+      {uploadProgress === 'uploading' && (
+        <div role="status" aria-live="polite" className="rounded-lg border border-border bg-muted/30 p-4">
+          <div className="flex items-center justify-between gap-3 text-sm">
+            <span className="font-medium text-foreground">
+              {selectedFile ? 'Encrypting and storing your file…' : 'Saving record…'}
+            </span>
+            <span className="text-xs text-muted-foreground">Please keep this page open</span>
+          </div>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+            <div className="h-full w-1/3 animate-shimmer rounded-full bg-[linear-gradient(90deg,transparent,hsl(var(--primary)),transparent)] bg-[length:200%_100%]" style={{ width: '100%' }} />
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
         <Button
           type="button"
           variant="outline"
@@ -340,13 +370,13 @@ export function RecordUploadForm({
         <Button type="submit" disabled={uploadProgress === 'uploading'}>
           {uploadProgress === 'uploading' ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Encrypting & uploading...
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              Saving…
             </>
           ) : (
             <>
-              <Upload className="h-4 w-4" />
-              Upload Record
+              <Upload className="h-4 w-4" aria-hidden />
+              Save record
             </>
           )}
         </Button>

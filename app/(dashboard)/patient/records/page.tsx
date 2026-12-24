@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { Plus } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'Medical Records | ABEHA' }
+export const metadata: Metadata = { title: 'Medical Records' }
 
 export default async function PatientRecordsPage() {
   const profile = await requireRole(['patient', 'admin'])
@@ -29,24 +29,16 @@ export default async function PatientRecordsPage() {
 
   return (
     <>
-      <Header
-        title="Medical Records"
-        subtitle="Your encrypted health records stored on IPFS"
-        actions={
-          <Button asChild size="sm">
-            <Link href="/patient/records/upload">
-              <Plus className="h-4 w-4" />
-              Upload Record
-            </Link>
-          </Button>
-        }
-      />
+      <Header title="Medical Records" />
       <DashboardShell>
-        <PageHeader title="Medical Records" description="All your health records are AES-encrypted before upload to IPFS.">
+        <PageHeader
+          title="Medical records"
+          description="Everything you have uploaded. Files are encrypted before they are stored, and every download is logged."
+        >
           <Button asChild>
             <Link href="/patient/records/upload">
               <Plus className="h-4 w-4" />
-              Upload Record
+              Upload record
             </Link>
           </Button>
         </PageHeader>

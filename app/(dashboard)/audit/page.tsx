@@ -1,3 +1,4 @@
+import { formatDateTime } from '@/lib/utils'
 import { requireRole } from '@/services/auth/session'
 import { createServiceClient } from '@/services/supabase/server'
 import { Header } from '@/components/layout/Header'
@@ -14,68 +15,66 @@ import {
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'Audit Trail | ABEHA' }
+export const metadata: Metadata = { title: 'Audit Trail' }
 
 export default async function AuditTrailPage() {
-  await requireRole(['admin', 'doctor', 'hospital_staff', 'emergency_personnel', 'patient'])
+  // Admin only: this page reads all patients' logs with the service-role client.
+  await requireRole(['admin'])
   const supabase = await createServiceClient()
 
-  // Fetch access logs
-  const { data: accessLogs } = await supabase
-    .from('access_logs')
-    .select('*, patients(full_name, abha_id), medical_records(title, record_type)')
-    .order('created_at', { ascending: false })
-    .limit(20)
-
-  // Fetch consent requests
-  const { data: consentEvents } = await supabase
-    .from('consent_requests')
-    .select('*, patients(full_name), medical_records(title)')
-    .order('created_at', { ascending: false })
-    .limit(10)
+  // Access logs and consent requests are independent reads, fetched concurrently
+  const [{ data: accessLogs }, { data: consentEvents }] = await Promise.all([
+    supabase
+      .from('access_logs')
+      .select('*, patients(full_name, abha_id), medical_records(title, record_type)')
+      .order('created_at', { ascending: false })
+      .limit(20),
+    supabase
+      .from('consent_requests')
+      .select('*, patients(full_name), medical_records(title)')
+      .order('created_at', { ascending: false })
+      .limit(10),
+  ])
 
   return (
     <>
-      <Header
-        title="Audit Trail & Ledger Verification"
-        subtitle="Immutable event monitoring, access logs, and cryptographic audit proofs"
-      />
+      <Header title="Access log" />
 
       <DashboardShell>
         <PageHeader
-          title="Cryptographic Audit Trail"
-          description="Every consent grant, record retrieval, and break-glass emergency override creates an audit trail anchored with cryptographic hashes."
+          title="Database access log"
+          description="Every authorised record retrieval writes an access-log entry in PostgreSQL. Ledger anchoring of these events is staged separately and is not shown here as confirmed."
         >
-          <Badge variant="outline" className="gap-1 font-mono text-xs">
-            <Lock className="h-3.5 w-3.5 text-brand-500" />
-            EVM Blockchain Ready (Prototype)
+          <Badge variant="info">
+            <Lock aria-hidden />
+            PostgreSQL · not blockchain
           </Badge>
         </PageHeader>
 
         {/* Audit Metrics */}
         <Grid cols={4}>
           <StatCard
-            title="Total Access Events"
+            title="Access events shown"
             value={(accessLogs?.length ?? 0).toString()}
-            description="Logged clinical record views & downloads"
+            description="Latest views and downloads (up to 20)"
             icon={<Activity className="h-5 w-5" />}
           />
           <StatCard
-            title="Consent Authorizations"
+            title="Consent requests shown"
             value={(consentEvents?.length ?? 0).toString()}
-            description="Active & historical patient consent transactions"
+            description="Latest requests, every status (up to 10)"
             icon={<Shield className="h-5 w-5" />}
           />
           <StatCard
-            title="Integrity Verification"
-            value="100% SHA-256"
-            description="Payload hashes matched with IPFS CIDs"
-            icon={<CheckCircle2 className="h-5 w-5 text-emerald-500" />}
+            title="File encryption"
+            value="AES-256-GCM"
+            description="Server-side, per-record key; ciphertext only on IPFS"
+            icon={<CheckCircle2 className="h-5 w-5 text-success-600" />}
           />
           <StatCard
-            title="Storage Architecture"
-            value="Off-Chain / CID"
-            description="Medical data strictly off-chain (Rule 4)"
+            title="Record storage"
+            value="Off-chain"
+            description="No medical data is written to the ledger"
             icon={<Database className="h-5 w-5" />}
           />
         </Grid>
@@ -85,20 +84,18 @@ export default async function AuditTrailPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-base">Medical Record Access Logs</CardTitle>
+                <CardTitle>Record access log</CardTitle>
                 <CardDescription>
-                  Real-time access events recorded across patient records and emergency workflows
+                  Latest access events recorded in PostgreSQL
                 </CardDescription>
               </div>
-              <Badge variant="secondary" className="text-xs">
-                Live Database Feed
-              </Badge>
+              <Badge variant="neutral">Read from the database</Badge>
             </div>
           </CardHeader>
           <CardContent>
             {(!accessLogs || accessLogs.length === 0) ? (
               <div className="flex flex-col items-center justify-center py-10 text-center">
-                <CheckCircle2 className="h-8 w-8 text-emerald-500 mb-2" />
+                <CheckCircle2 className="h-8 w-8 text-success-600 mb-2" />
                 <h4 className="text-sm font-medium text-foreground">No access logs currently recorded</h4>
                 <p className="text-xs text-muted-foreground mt-1 max-w-sm">
                   Access records will populate automatically when records are decrypted or viewed by authorized clinical staff.
@@ -117,22 +114,18 @@ export default async function AuditTrailPage() {
                           <span className="text-sm font-medium text-foreground">
                             {log.medical_records?.title ?? 'Medical Record'}
                           </span>
-                          <Badge variant="outline" className="text-[10px] capitalize">
+                          <Badge variant="outline" className="text-2xs capitalize">
                             {log.access_type}
                           </Badge>
-                          {log.blockchain_tx_hash && (
-                            <Badge variant="secondary" className="text-[10px] font-mono">
-                              Tx: {log.blockchain_tx_hash.slice(0, 10)}...
-                            </Badge>
-                          )}
+                          
                         </div>
                         <p className="text-xs text-muted-foreground mt-0.5">
                           Patient: {log.patients?.full_name ?? 'Confidential'} · IP: {log.ip_address ?? 'Local Session'}
                         </p>
                       </div>
                     </div>
-                    <div className="text-right text-xs text-muted-foreground font-mono">
-                      {new Date(log.created_at).toLocaleString()}
+                    <div className="text-xs tabular text-muted-foreground md:text-right">
+                      {formatDateTime(log.created_at)}
                     </div>
                   </div>
                 ))}
@@ -142,14 +135,14 @@ export default async function AuditTrailPage() {
         </Card>
 
         {/* Architecture Notice (Rule 4 Compliance) */}
-        <div className="rounded-xl border border-border bg-card p-4 text-xs space-y-2">
+        <div className="rounded-lg border border-border bg-muted/50 p-4 text-[13px] space-y-2">
           <div className="flex items-center gap-2 font-medium text-foreground">
             <Layers className="h-4 w-4 text-brand-500" />
-            ABEHA Architectural Guarantee (Rule 4: Zero On-Chain PHI)
+            No health information on the ledger
           </div>
           <p className="text-muted-foreground leading-relaxed">
             Personal Health Information (PHI) such as diagnostic scans, blood reports, and prescriptions are NEVER stored directly on the blockchain.
-            Files are client-side encrypted with AES-256-CBC, pinned to decentralized IPFS, and only immutable IPFS content hashes (CIDs) and access metadata hashes are committed to audit ledgers.
+            Files are encrypted on the server with AES-256-GCM before upload, only ciphertext is pinned to IPFS, and only opaque hashed references are intended for the audit ledger.
           </p>
         </div>
       </DashboardShell>

@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { ConfirmationDialog } from '@/components/ui/confirmation-dialog'
 import {
   Shield,
   FileText,
@@ -78,6 +79,7 @@ export function ConsentRequestCard({
   const [isRejecting, setIsRejecting] = useState(false)
   const [showRejectForm, setShowRejectForm] = useState(false)
   const [rejectReason, setRejectReason] = useState('')
+  const [confirmApprove, setConfirmApprove] = useState(false)
 
   const isPending = request.status === 'pending'
   const isExpired = request.expires_at && new Date(request.expires_at) < new Date()
@@ -96,6 +98,7 @@ export function ConsentRequestCard({
       await onApprove(request.id)
     } finally {
       setIsApproving(false)
+      setConfirmApprove(false)
     }
   }
 
@@ -125,19 +128,19 @@ export function ConsentRequestCard({
   }
 
   return (
-    <Card className="border border-border/80 shadow-sm transition-all hover:border-primary/30">
-      <CardHeader className="pb-3 pt-5">
+    <Card>
+      <CardHeader className="pb-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Shield className="h-5 w-5" />
+            <div aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+              <Shield className="h-4 w-4" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h4 className="font-semibold text-foreground">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <h4 className="text-sm font-semibold text-foreground">
                   {request.requester?.full_name ?? 'Authorized Healthcare Provider'}
                 </h4>
-                <Badge variant="outline" className="text-xs font-normal">
+                <Badge variant="outline">
                   {request.requester?.role === 'doctor'
                     ? 'Doctor'
                     : request.requester?.role === 'hospital_staff'
@@ -149,16 +152,16 @@ export function ConsentRequestCard({
               {/* Requesting hospital & doctor metadata */}
               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                 {request.requester?.hospital_name && (
-                  <span className="flex items-center gap-1 font-medium text-foreground/80">
-                    <Building2 className="h-3 w-3 text-primary" />
+                  <span className="flex items-center gap-1 font-medium text-foreground">
+                    <Building2 className="h-3 w-3" aria-hidden />
                     {request.requester.hospital_name}
                   </span>
                 )}
                 {request.requester?.specialization && (
-                  <span>• {request.requester.specialization}</span>
+                  <span>· {request.requester.specialization}</span>
                 )}
                 {request.requester?.email && (
-                  <span className="text-muted-foreground/80">({request.requester.email})</span>
+                  <span className="break-all">{request.requester.email}</span>
                 )}
               </div>
             </div>
@@ -174,17 +177,17 @@ export function ConsentRequestCard({
 
       <CardContent className="space-y-4 text-sm">
         {/* Record Scope Information */}
-        <div className="rounded-md border border-border/60 bg-muted/30 p-3">
+        <div className="rounded-md border border-border bg-muted/40 p-3">
           <div className="mb-1.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <FileText className="h-3.5 w-3.5 text-medical-600" />
-            <span>Requested Record Scope</span>
+            <FileText className="h-3.5 w-3.5" aria-hidden />
+            <span>Record requested</span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-medium text-foreground">
               {request.medical_records?.title ?? 'Medical Record Access'}
             </div>
             {request.medical_records?.record_type && (
-              <Badge variant="secondary" className="text-xs font-normal">
+              <Badge variant="outline">
                 {RECORD_TYPE_LABELS[request.medical_records.record_type] ?? request.medical_records.record_type}
               </Badge>
             )}
@@ -197,32 +200,32 @@ export function ConsentRequestCard({
         </div>
 
         {/* Access Type Scope */}
-        <div className="flex items-center justify-between rounded-md border border-border/50 bg-background/50 px-3 py-2 text-xs">
+        <div className="flex items-center justify-between gap-2 text-[13px]">
           <div className="flex items-center gap-2 text-muted-foreground">
             {accessType === 'download' ? (
-              <Download className="h-3.5 w-3.5 text-primary" />
+              <Download className="h-3.5 w-3.5" aria-hidden />
             ) : (
-              <Eye className="h-3.5 w-3.5 text-primary" />
+              <Eye className="h-3.5 w-3.5" aria-hidden />
             )}
-            <span className="font-medium text-foreground">Requested Access Scope:</span>
+            <span>Access level</span>
           </div>
-          <Badge variant="outline" className="font-medium">
-            {accessType === 'download' ? 'View & Download' : 'View Only'}
+          <Badge variant={accessType === 'download' ? 'info' : 'neutral'}>
+            {accessType === 'download' ? 'View and download' : 'View only'}
           </Badge>
         </div>
 
         {/* Clinical Reason / Purpose */}
         {displayReason && (
           <div>
-            <span className="text-xs font-medium text-muted-foreground">Clinical Purpose & Justification:</span>
-            <p className="mt-0.5 rounded border border-border/40 bg-background/50 p-2.5 text-xs text-foreground/90">
+            <span className="text-xs font-medium text-muted-foreground">Reason given by the requester</span>
+            <p className="mt-1 border-l-2 border-border-strong pl-3 text-[13px] leading-relaxed text-foreground">
               {displayReason}
             </p>
           </div>
         )}
 
         {/* Timing and Expiry details */}
-        <div className="grid grid-cols-1 gap-2 border-t border-border/50 pt-1 text-xs text-muted-foreground sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 border-t border-border pt-3 text-xs text-muted-foreground sm:grid-cols-2">
           <div className="flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5" />
             <span>Requested: {formatDateTime(request.created_at)}</span>
@@ -241,55 +244,50 @@ export function ConsentRequestCard({
 
         {/* Decision details for resolved requests */}
         {request.responded_at && request.status !== 'pending' && (
-          <p className="text-xs text-muted-foreground italic">
+          <p className="text-xs text-muted-foreground">
             Responded on {formatDateTime(request.responded_at)}
           </p>
         )}
 
         {/* Action Controls for Pending Requests */}
         {showActions && isPending && !isExpired && (
-          <div className="pt-2 border-t border-border/60">
+          <div className="border-t border-border pt-3">
             {!showRejectForm ? (
-              <div className="flex flex-wrap items-center justify-end gap-2">
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => setShowRejectForm(true)}
                   disabled={isApproving || isRejecting}
-                  className="text-destructive hover:bg-destructive/10"
-                >
-                  <X className="mr-1 h-3.5 w-3.5" />
-                  Reject Request
+                  >
+                  <X aria-hidden />
+                  Reject
                 </Button>
 
                 <Button
                   type="button"
                   size="sm"
-                  onClick={handleApprove}
+                  onClick={() => setConfirmApprove(true)}
                   disabled={isApproving || isRejecting}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white"
                 >
-                  {isApproving ? (
-                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Check className="mr-1.5 h-3.5 w-3.5" />
-                  )}
-                  {isApproving ? 'Approving...' : 'Approve Access'}
+                  {isApproving ? <Loader2 className="animate-spin" aria-hidden /> : <Check aria-hidden />}
+                  {isApproving ? 'Approving…' : 'Approve access'}
                 </Button>
               </div>
             ) : (
-              <div className="space-y-2 rounded-md border border-destructive/20 bg-destructive/5 p-3">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-destructive">
-                  <AlertCircle className="h-3.5 w-3.5" />
-                  <span>State reason for rejection (optional)</span>
-                </div>
+              <div className="space-y-2 rounded-md border border-emergency-200 bg-emergency-50 p-3">
+                <label htmlFor={`reject-reason-${request.id}`} className="flex items-center gap-1.5 text-xs font-medium text-emergency-700">
+                  <AlertCircle className="h-3.5 w-3.5" aria-hidden />
+                  <span>Reason for rejecting (optional)</span>
+                </label>
                 <Input
+                  id={`reject-reason-${request.id}`}
                   type="text"
-                  placeholder="E.g., Consultation cancelled, already provided physically"
+                  placeholder="e.g. Consultation cancelled"
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
-                  className="h-8 text-xs bg-background"
+                  
                 />
                 <div className="flex items-center justify-end gap-2 pt-1">
                   <Button
@@ -298,7 +296,6 @@ export function ConsentRequestCard({
                     size="sm"
                     onClick={() => setShowRejectForm(false)}
                     disabled={isRejecting}
-                    className="h-7 text-xs"
                   >
                     Cancel
                   </Button>
@@ -308,14 +305,9 @@ export function ConsentRequestCard({
                     size="sm"
                     onClick={handleReject}
                     disabled={isRejecting}
-                    className="h-7 text-xs"
                   >
-                    {isRejecting ? (
-                      <Loader2 className="mr-1 h-3 w-3 animate-spin" />
-                    ) : (
-                      <X className="mr-1 h-3 w-3" />
-                    )}
-                    Confirm Rejection
+                    {isRejecting ? <Loader2 className="animate-spin" aria-hidden /> : <X aria-hidden />}
+                    Reject request
                   </Button>
                 </div>
               </div>
@@ -323,6 +315,15 @@ export function ConsentRequestCard({
           </div>
         )}
       </CardContent>
+      <ConfirmationDialog
+        open={confirmApprove}
+        onOpenChange={setConfirmApprove}
+        title="Approve access to this record?"
+        description={`${request.requester?.full_name ?? 'The requester'} will be able to ${accessType === 'download' ? 'view and download' : 'view'} “${request.medical_records?.title ?? 'this record'}”${request.expires_at ? ` until ${formatDate(request.expires_at)}` : ''}. Each time they open it, the access is logged.`}
+        confirmText="Approve access"
+        isLoading={isApproving}
+        onConfirm={handleApprove}
+      />
     </Card>
   )
 }

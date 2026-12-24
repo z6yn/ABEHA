@@ -2,26 +2,26 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
+/**
+ * Compact status label. Tinted variants carry meaning (success / warning / emergency / info);
+ * `outline` and `neutral` are for metadata. No variant animates: urgency is conveyed by
+ * colour, wording and position, not by motion.
+ */
 const badgeVariants = cva(
-  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  'inline-flex max-w-full items-center gap-1 rounded-md border px-1.5 py-0.5 text-2xs font-medium leading-4 [&_svg]:size-3 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        default:
-          'border-transparent bg-primary text-primary-foreground hover:bg-primary/80',
-        secondary:
-          'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        destructive:
-          'border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80',
-        outline: 'text-foreground',
-        success:
-          'border-transparent bg-success-50 text-success-600',
-        warning:
-          'border-transparent bg-warning-50 text-warning-600',
-        emergency:
-          'border-transparent bg-emergency-50 text-emergency-600 animate-pulse-emergency',
-        critical:
-          'border-transparent bg-emergency-500 text-white animate-pulse-emergency',
+        default: 'border-transparent bg-primary text-primary-foreground',
+        secondary: 'border-brand-200 bg-brand-50 text-brand-700',
+        destructive: 'border-emergency-200 bg-emergency-50 text-emergency-700',
+        outline: 'border-border bg-card text-foreground',
+        neutral: 'border-transparent bg-muted text-muted-foreground',
+        success: 'border-success-200 bg-success-50 text-success-700',
+        warning: 'border-warning-200 bg-warning-50 text-warning-700',
+        info: 'border-medical-200 bg-medical-50 text-medical-700',
+        emergency: 'border-emergency-200 bg-emergency-50 text-emergency-700',
+        critical: 'border-transparent bg-emergency-500 text-white',
       },
     },
     defaultVariants: {
@@ -31,13 +31,11 @@ const badgeVariants = cva(
 )
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
+  extends React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
-  return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
-  )
+  return <span className={cn(badgeVariants({ variant }), className)} {...props} />
 }
 
 export { Badge, badgeVariants }

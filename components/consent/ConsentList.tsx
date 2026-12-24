@@ -61,7 +61,7 @@ export function ConsentList({ initialRequests, isPatient = true }: ConsentListPr
 
       setMessage({
         type: 'success',
-        text: 'Access request approved. The healthcare provider has been granted temporary access.',
+        text: 'Request approved. The requester can now open this record until the consent expires.',
       })
       router.refresh()
     } catch (err: unknown) {
@@ -98,7 +98,7 @@ export function ConsentList({ initialRequests, isPatient = true }: ConsentListPr
 
       setMessage({
         type: 'success',
-        text: 'Access request was successfully rejected.',
+        text: 'Request rejected. No access was given.',
       })
       router.refresh()
     } catch (err: unknown) {
@@ -119,26 +119,26 @@ export function ConsentList({ initialRequests, isPatient = true }: ConsentListPr
       )}
 
       <Tabs defaultValue="pending" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 max-w-md">
-          <TabsTrigger value="pending" className="flex items-center gap-1.5 text-xs sm:text-sm">
+        <TabsList aria-label="Consent requests by status">
+          <TabsTrigger value="pending" className="gap-1.5">
             <Clock className="h-3.5 w-3.5" />
             <span>Pending</span>
             {pendingRequests.length > 0 && (
-              <span className="ml-1 rounded-full bg-amber-500/20 px-1.5 py-0.2 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              <span className="rounded-full bg-warning-100 px-1.5 text-2xs font-semibold leading-4 text-warning-700">
                 {pendingRequests.length}
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="active" className="flex items-center gap-1.5 text-xs sm:text-sm">
+          <TabsTrigger value="active" className="gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Active</span>
             {activeApproved.length > 0 && (
-              <span className="ml-1 rounded-full bg-emerald-500/20 px-1.5 py-0.2 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              <span className="rounded-full bg-success-100 px-1.5 text-2xs font-semibold leading-4 text-success-700">
                 {activeApproved.length}
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="history" className="flex items-center gap-1.5 text-xs sm:text-sm">
+          <TabsTrigger value="history" className="gap-1.5">
             <History className="h-3.5 w-3.5" />
             <span>History</span>
           </TabsTrigger>
@@ -149,15 +149,15 @@ export function ConsentList({ initialRequests, isPatient = true }: ConsentListPr
           {pendingRequests.length === 0 ? (
             <EmptyState
               icon={<ShieldCheck className="h-6 w-6" />}
-              title="No Pending Requests"
+              title="No pending requests"
               description={
                 isPatient
-                  ? "You have no outstanding consent requests from doctors or hospital staff."
-                  : "No pending requests awaiting patient approval."
+                  ? "Nothing needs your decision. New requests from doctors will appear here."
+                  : "None of your requests are waiting for a patient decision."
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               {pendingRequests.map((request) => (
                 <ConsentRequestCard
                   key={request.id}
@@ -176,11 +176,11 @@ export function ConsentList({ initialRequests, isPatient = true }: ConsentListPr
           {activeApproved.length === 0 ? (
             <EmptyState
               icon={<ShieldAlert className="h-6 w-6" />}
-              title="No Active Consents"
-              description="There are currently no active consents granted."
+              title="No active consents"
+              description={isPatient ? "Nobody currently has access to your records through consent." : "No patient has an approved consent with you right now."}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               {activeApproved.map((request) => (
                 <ConsentRequestCard
                   key={request.id}
@@ -197,11 +197,11 @@ export function ConsentList({ initialRequests, isPatient = true }: ConsentListPr
           {historicalRequests.length === 0 ? (
             <EmptyState
               icon={<History className="h-6 w-6" />}
-              title="No History"
-              description="No past consent decisions recorded."
+              title="No history yet"
+              description="Rejected, revoked and expired requests will be listed here."
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               {historicalRequests.map((request) => (
                 <ConsentRequestCard
                   key={request.id}

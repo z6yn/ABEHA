@@ -39,9 +39,9 @@ export function ConfirmationDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <div className="flex items-center gap-3">
+          <div className="flex items-start gap-3">
             {variant === 'destructive' && (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-emergency-50 text-emergency-600">
                 <AlertTriangle className="h-5 w-5" />
               </div>
             )}
@@ -51,7 +51,7 @@ export function ConfirmationDialog({
             </div>
           </div>
         </DialogHeader>
-        <DialogFooter className="mt-4 gap-2 sm:gap-0">
+        <DialogFooter className="mt-2">
           <Button
             type="button"
             variant="outline"
@@ -66,7 +66,7 @@ export function ConfirmationDialog({
             onClick={onConfirm}
             disabled={isLoading}
           >
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
             {confirmText}
           </Button>
         </DialogFooter>

@@ -123,31 +123,27 @@ export function CreateConsentRequestModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" className="flex items-center gap-1.5">
-          <Plus className="h-4 w-4" />
-          <span>New Consent Request</span>
+        <Button>
+          <Plus aria-hidden />
+          <span>New consent request</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Shield className="h-5 w-5" />
-            </div>
-            <div>
-              <DialogTitle>Request Record Access</DialogTitle>
-              <DialogDescription>
-                Initiate a formal consent request to access a patient&apos;s encrypted records.
-              </DialogDescription>
-            </div>
-          </div>
+          <DialogTitle className="flex items-center gap-2">
+            <Shield className="h-4 w-4 text-primary" aria-hidden />
+            Request access to a record
+          </DialogTitle>
+          <DialogDescription>
+            The patient sees who is asking, which record, and your reason — then approves or rejects.
+          </DialogDescription>
         </DialogHeader>
 
-        {error && <Alert variant="error" message={error} />}
+        {error && <Alert variant="error" title="The request was not sent" message={error} />}
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           {/* Patient Selection */}
-          <FormField label="Patient" required>
+          <FormField label="Patient" htmlFor={patients.length > 0 ? 'patient-select' : 'patient-id'} required>
             {patients.length > 0 ? (
               <Select value={patientId} onValueChange={(val) => { setPatientId(val); setRecordId('') }}>
                 <SelectTrigger id="patient-select">
@@ -164,7 +160,7 @@ export function CreateConsentRequestModal({
             ) : (
               <Input
                 id="patient-id"
-                placeholder="Enter Patient UUID"
+                placeholder="Patient ID"
                 value={patientId}
                 onChange={(e) => setPatientId(e.target.value)}
               />
@@ -172,7 +168,7 @@ export function CreateConsentRequestModal({
           </FormField>
 
           {/* Medical Record Selection */}
-          <FormField label="Medical Record Target" required>
+          <FormField label="Record" htmlFor={availableRecords.length > 0 ? 'record-select' : 'record-id'} required>
             {availableRecords.length > 0 ? (
               <Select value={recordId} onValueChange={setRecordId}>
                 <SelectTrigger id="record-select">
@@ -181,7 +177,7 @@ export function CreateConsentRequestModal({
                 <SelectContent>
                   {availableRecords.map((r) => (
                     <SelectItem key={r.id} value={r.id}>
-                      {r.title} ({r.record_type})
+                      {r.title}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -189,7 +185,7 @@ export function CreateConsentRequestModal({
             ) : (
               <Input
                 id="record-id"
-                placeholder="Enter Medical Record UUID"
+                placeholder="Record ID"
                 value={recordId}
                 onChange={(e) => setRecordId(e.target.value)}
               />
@@ -198,13 +194,13 @@ export function CreateConsentRequestModal({
 
           {/* Clinical Reason */}
           <FormField
-            label="Clinical Purpose & Justification"
+            label="Clinical reason"
             required
-            description="Detail the clinical justification for requesting access to this medical record"
+            description="Shown to the patient exactly as written."
           >
             <Textarea
               id="request-reason"
-              placeholder="E.g., Second opinion consultation for cardiology symptoms, reviewing prior ECG reports..."
+              placeholder="e.g. Second-opinion review of earlier ECG reports"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               rows={3}
@@ -213,20 +209,20 @@ export function CreateConsentRequestModal({
           </FormField>
 
           {/* Access Type & Duration */}
-          <div className="grid grid-cols-2 gap-3">
-            <FormField label="Access Scope">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <FormField label="Access level" htmlFor="access-type">
               <Select value={accessType} onValueChange={(v) => setAccessType(v as AccessType)}>
                 <SelectTrigger id="access-type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="view">View Only</SelectItem>
-                  <SelectItem value="download">View & Download</SelectItem>
+                  <SelectItem value="view">View only</SelectItem>
+                  <SelectItem value="download">View and download</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
 
-            <FormField label="Expiration Window">
+            <FormField label="Access lasts for" htmlFor="duration">
               <Select
                 value={expiresInDays.toString()}
                 onValueChange={(v) => setExpiresInDays(parseInt(v, 10))}
@@ -235,11 +231,11 @@ export function CreateConsentRequestModal({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="1">24 Hours</SelectItem>
-                  <SelectItem value="3">3 Days</SelectItem>
-                  <SelectItem value="7">7 Days</SelectItem>
-                  <SelectItem value="14">14 Days</SelectItem>
-                  <SelectItem value="30">30 Days</SelectItem>
+                  <SelectItem value="1">24 hours</SelectItem>
+                  <SelectItem value="3">3 days</SelectItem>
+                  <SelectItem value="7">7 days</SelectItem>
+                  <SelectItem value="14">14 days</SelectItem>
+                  <SelectItem value="30">30 days</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
@@ -255,8 +251,8 @@ export function CreateConsentRequestModal({
               Cancel
             </Button>
             <Button type="submit" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />}
-              {isLoading ? 'Submitting...' : 'Send Request'}
+              {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+              {isLoading ? 'Sending…' : 'Send request'}
             </Button>
           </DialogFooter>
         </form>

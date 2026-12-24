@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Eye, EyeOff, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Loader2, MailCheck } from 'lucide-react'
 import { createClient } from '@/services/supabase/client'
 import { registerSchema, type RegisterFormValues } from '@/lib/validations/auth'
 import { Button } from '@/components/ui/button'
@@ -19,14 +19,10 @@ import {
 } from '@/components/ui/select'
 import { FormField } from '@/components/ui/form-field'
 import { Alert } from '@/components/shared/Alert'
-import { type Role } from '@/lib/utils'
 
-const REGISTERABLE_ROLES: { role: Role; label: string; desc: string }[] = [
+const REGISTERABLE_ROLES: { role: 'patient' | 'doctor'; label: string; desc: string }[] = [
   { role: 'patient', label: 'Patient', desc: 'Manage your medical records & consent' },
   { role: 'doctor', label: 'Doctor', desc: 'Request & review clinical patient records' },
-  { role: 'hospital_staff', label: 'Hospital Staff', desc: 'Facility management & hospital registry' },
-  { role: 'emergency_personnel', label: 'Emergency Personnel', desc: 'Authorized break-glass emergency response' },
-  { role: 'admin', label: 'Administrator', desc: 'Audit oversight & system governance' },
 ]
 
 export function RegisterForm() {
@@ -34,6 +30,8 @@ export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [isEmailSent, setIsEmailSent] = useState(false)
+  const [submittedEmail, setSubmittedEmail] = useState('')
 
   const {
     register,
@@ -54,11 +52,17 @@ export function RegisterForm() {
 
     const supabase = createClient()
 
-    // 1. Create auth user
+    // 1. Create auth user with metadata & explicit redirect target
+    const emailRedirectTo =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/auth/callback`
+        : undefined
+
     const { data: authData, error: signUpError } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
       options: {
+        emailRedirectTo,
         data: {
           full_name: values.full_name,
           role: values.role,
@@ -67,53 +71,85 @@ export function RegisterForm() {
     })
 
     if (signUpError || !authData.user) {
-      setServerError(signUpError?.message ?? 'Registration failed. Please try again.')
+      const msg = signUpError?.message ?? 'Registration failed. Please try again.'
+      const lower = msg.toLowerCase()
+      if (lower.includes('already registered') || lower.includes('already exists')) {
+        setServerError('An account with this email already exists. Please sign in instead.')
+      } else if (lower.includes('rate limit') || lower.includes('over_email_send_rate_limit')) {
+        setServerError('Email rate limit reached for Supabase verification. Please wait a few minutes before trying again or sign in if already confirmed.')
+      } else {
+        setServerError(msg)
+      }
       setIsLoading(false)
       return
     }
 
-    // 2. Create users_profile record
-    const { error: profileError } = await supabase.from('users_profile').insert({
-      user_id: authData.user.id,
-      email: values.email,
-      full_name: values.full_name,
-      role: values.role,
-    })
-
-    if (profileError) {
-      setServerError('Account created but profile setup failed. Please contact support.')
+    // 2. If email confirmation is required, session will be null
+    // Never attempt client-side DB inserts with an anonymous client
+    if (!authData.session) {
+      setSubmittedEmail(values.email)
+      setIsEmailSent(true)
       setIsLoading(false)
       return
     }
 
-    // 3. If patient, create patient record
-    if (values.role === 'patient') {
-      await supabase.from('patients').insert({
-        user_id: authData.user.id,
-        full_name: values.full_name,
-        date_of_birth: '1990-01-01', // Placeholder — completed in profile setup
-        gender: 'prefer_not_to_say',
+    // 3. If session is available immediately, complete profile through secure server endpoint
+    try {
+      const res = await fetch('/api/auth/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: values.role }),
       })
-    }
 
-    const redirectPaths: Record<string, string> = {
-      patient: '/patient',
-      doctor: '/doctor',
-      hospital_staff: '/staff',
-      emergency_personnel: '/emergency',
-      admin: '/admin',
-    }
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || 'Failed to initialize profile')
+      }
 
-    router.push(redirectPaths[values.role])
-    router.refresh()
+      const { profile } = await res.json()
+      const redirectPaths: Record<string, string> = {
+        patient: '/patient',
+        doctor: '/doctor',
+      }
+
+      router.push(redirectPaths[profile.role] ?? '/patient')
+      router.refresh()
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Profile setup failed. Please try signing in.'
+      setServerError(message)
+      setIsLoading(false)
+    }
+  }
+
+  if (isEmailSent) {
+    return (
+      <div className="p-5 text-center sm:p-6" role="status">
+        <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+          <MailCheck className="h-5 w-5" aria-hidden />
+        </div>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Verify your email</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          We sent an account activation link to{' '}
+          <span className="break-all font-semibold text-foreground">{submittedEmail}</span>.
+        </p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Please check your email and click the confirmation link, then sign in to access your account.
+        </p>
+        <div className="mt-6">
+          <Button asChild className="w-full">
+            <Link href="/login">Go to sign in</Link>
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="p-6" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="p-5 sm:p-6" noValidate>
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-foreground">Create account</h2>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Create account</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Join the ABEHA healthcare network
+          For the academic demo. Use a synthetic name and email — never real patient details.
         </p>
       </div>
 
@@ -128,7 +164,7 @@ export function RegisterForm() {
           <Input
             id="full_name"
             type="text"
-            placeholder="Dr. Priya Sharma"
+            placeholder="Your name"
             autoComplete="name"
             {...register('full_name')}
           />
@@ -146,13 +182,14 @@ export function RegisterForm() {
 
         <FormField
           label="Role"
+          htmlFor="role"
           error={errors.role?.message}
           required
-          description="Select your role in the healthcare system"
+          description="Other roles are assigned by an administrator."
         >
           <Select
             value={selectedRole}
-            onValueChange={(value) => setValue('role', value as Role)}
+            onValueChange={(value) => setValue('role', value as 'patient' | 'doctor')}
           >
             <SelectTrigger id="role">
               <SelectValue placeholder="Select your role" />
@@ -162,7 +199,7 @@ export function RegisterForm() {
                 <SelectItem key={r.role} value={r.role}>
                   <div className="flex flex-col py-0.5">
                     <span className="font-medium text-foreground">{r.label}</span>
-                    <span className="text-[10px] text-muted-foreground">{r.desc}</span>
+                    <span className="text-xs text-muted-foreground">{r.desc}</span>
                   </div>
                 </SelectItem>
               ))}
@@ -170,7 +207,7 @@ export function RegisterForm() {
           </Select>
         </FormField>
 
-        <FormField label="Password" error={errors.password?.message} required>
+        <FormField label="Password" htmlFor="register-password" error={errors.password?.message} required>
           <div className="relative">
             <Input
               id="register-password"
@@ -183,10 +220,11 @@ export function RegisterForm() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              tabIndex={-1}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+              className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
             </button>
           </div>
         </FormField>
@@ -205,15 +243,15 @@ export function RegisterForm() {
           />
         </FormField>
 
-        <Button type="submit" className="w-full" disabled={isLoading}>
+        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
           {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-          {isLoading ? 'Creating account...' : 'Create account'}
+          {isLoading ? 'Creating account…' : 'Create account'}
         </Button>
       </div>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Already have an account?{' '}
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

@@ -7,42 +7,43 @@ import { RecordUploadForm } from '@/components/records/RecordUploadForm'
 import { Alert } from '@/components/shared/Alert'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'Upload Medical Record | ABEHA' }
+export const metadata: Metadata = { title: 'Upload Medical Record' }
 
 export default async function UploadRecordPage() {
   const profile = await requireRole(['patient', 'doctor', 'hospital_staff', 'admin'])
   const supabase = await createClient()
 
-  // Fetch patient record if role is patient
-  const { data: patient } = await supabase
-    .from('patients')
-    .select('id')
-    .eq('user_id', profile.user_id)
-    .maybeSingle()
-
-  // Fetch hospitals for the dropdown
-  const { data: hospitals } = await supabase
-    .from('hospitals')
-    .select('id, name, city')
-    .eq('is_active', true)
-    .order('name')
+  const [{ data: patient }, { data: hospitals }] = await Promise.all([
+    // Patient record if role is patient
+    supabase
+      .from('patients')
+      .select('id')
+      .eq('user_id', profile.user_id)
+      .maybeSingle(),
+    // Hospitals for the dropdown
+    supabase
+      .from('hospitals')
+      .select('id, name, city')
+      .eq('is_active', true)
+      .order('name'),
+  ])
 
   return (
     <>
-      <Header title="Upload Medical Record" subtitle="Files are encrypted before upload to IPFS" />
+      <Header title="Upload record" breadcrumb={[{ label: 'Medical Records', href: '/patient/records' }]} />
       <DashboardShell>
         <PageHeader
-          title="Upload Medical Record"
-          description="Add a new encrypted health record to your IPFS-backed medical file store."
+          title="Upload a medical record"
+          description="Add the details and, optionally, attach the document. The file is encrypted on the server before it is stored."
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle>Record Details</CardTitle>
+                <CardTitle>Record details</CardTitle>
                 <CardDescription>
-                  Provide metadata and select a file to encrypt and upload.
+                  Fields marked * are required.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -58,34 +59,34 @@ export default async function UploadRecordPage() {
           <div className="space-y-4">
             <Card>
               <CardContent className="pt-6">
-                <h3 className="mb-3 text-sm font-semibold text-foreground">
-                  How it works
-                </h3>
-                <ol className="space-y-2 text-xs text-muted-foreground">
-                  <li className="flex gap-2">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">1</span>
-                    File is encrypted with AES-256-CBC server-side
+                <h2 className="mb-3 text-sm font-semibold text-foreground">
+                  What happens to your file
+                </h2>
+                <ol className="space-y-3 text-[13px] leading-relaxed text-muted-foreground">
+                  <li className="flex gap-2.5">
+                    <span aria-hidden className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-2xs font-semibold text-brand-700">1</span>
+                    It is encrypted on the server (AES-256-GCM) before it leaves the application
                   </li>
-                  <li className="flex gap-2">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">2</span>
-                    Encrypted file is uploaded to IPFS via Pinata
+                  <li className="flex gap-2.5">
+                    <span aria-hidden className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-2xs font-semibold text-brand-700">2</span>
+                    Only the encrypted copy is placed in file storage
                   </li>
-                  <li className="flex gap-2">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">3</span>
-                    IPFS CID + metadata saved in PostgreSQL
+                  <li className="flex gap-2.5">
+                    <span aria-hidden className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-2xs font-semibold text-brand-700">3</span>
+                    The record details you enter are saved to your account
                   </li>
-                  <li className="flex gap-2">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">4</span>
-                    Raw file never stored in the database
+                  <li className="flex gap-2.5">
+                    <span aria-hidden className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-2xs font-semibold text-brand-700">4</span>
+                    The original, unencrypted file is never kept
                   </li>
                 </ol>
               </CardContent>
             </Card>
 
             <Alert
-              variant="info"
-              title="IPFS Mock Mode"
-              message="If Pinata is not configured, a synthetic CID will be generated for development purposes."
+              variant="neutral"
+              title="Use synthetic documents only"
+              message="This is an academic prototype. Do not upload real medical documents or personal identifiers."
             />
           </div>
         </div>

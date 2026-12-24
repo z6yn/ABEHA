@@ -1,13 +1,16 @@
 import { requireRole } from '@/services/auth/session'
 import { createServiceClient } from '@/services/supabase/server'
 import { Header } from '@/components/layout/Header'
+import type { Metadata } from 'next'
 import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Shield, CheckCircle2 } from 'lucide-react'
-import type { Metadata } from 'next'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { Timeline, TimelineItem } from '@/components/shared/Timeline'
+import { Eye, ShieldCheck } from 'lucide-react'
+import { formatDateTime, humanize } from '@/lib/utils'
 
-export const metadata: Metadata = { title: 'Clinical Audit | ABEHA' }
+export const metadata: Metadata = { title: 'Clinical Audit' }
 
 export default async function DoctorAuditPage() {
   const profile = await requireRole(['doctor', 'admin'])
@@ -22,59 +25,45 @@ export default async function DoctorAuditPage() {
 
   return (
     <>
-      <Header
-        title="Clinical Audit Trail"
-        subtitle="Verification of medical record access transactions performed under your practitioner ID"
-      />
+      <Header title="Clinical Audit" />
 
       <DashboardShell>
         <PageHeader
-          title="Practitioner Access Ledger"
-          description="Every record access and consent retrieval initiated by your clinical account is logged for regulatory adherence."
+          title="Clinical audit"
+          description="A read-only log of every record you have opened. The same entries are visible to the patient and to administrators."
         >
-          <Badge variant="outline" className="gap-1 font-mono text-xs">
-            <Shield className="h-3.5 w-3.5 text-brand-500" />
-            Clinical Accountability
+          <Badge variant="neutral">
+            <ShieldCheck aria-hidden />
+            Read-only log
           </Badge>
         </PageHeader>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Recent Medical Record Accesses</CardTitle>
-            <CardDescription>Decryption operations authorized via patient consent or break-glass</CardDescription>
+            <CardTitle>Your record access</CardTitle>
+            <CardDescription>Logged in the database at the moment of each view or download.</CardDescription>
           </CardHeader>
           <CardContent>
-            {(!doctorAccessLogs || doctorAccessLogs.length === 0) ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <CheckCircle2 className="h-8 w-8 text-muted-foreground mb-2" />
-                <h4 className="text-sm font-medium text-foreground">No recent access sessions</h4>
-                <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-                  Access operations will appear here when patient records are decrypted for consultations.
-                </p>
-              </div>
+            {!doctorAccessLogs || doctorAccessLogs.length === 0 ? (
+              <EmptyState
+                variant="inline"
+                icon={<Eye />}
+                title="No access recorded"
+                description="When you open a consented record, the access is listed here."
+              />
             ) : (
-              <div className="divide-y divide-border">
+              <Timeline aria-label="Your record access log">
                 {doctorAccessLogs.map((log) => (
-                  <div key={log.id} className="py-3 flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-foreground">
-                          {log.medical_records?.title ?? 'Medical Record'}
-                        </span>
-                        <Badge variant="outline" className="text-[10px] capitalize">
-                          {log.access_type}
-                        </Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Patient: {log.patients?.full_name ?? 'Confidential'}
-                      </p>
-                    </div>
-                    <span className="text-xs text-muted-foreground font-mono">
-                      {new Date(log.created_at).toLocaleString()}
-                    </span>
-                  </div>
+                  <TimelineItem
+                    key={log.id}
+                    title={log.medical_records?.title ?? 'Medical record'}
+                    time={formatDateTime(log.created_at)}
+                    tone="info"
+                    badges={<Badge variant="outline">{humanize(log.access_type)}</Badge>}
+                    meta={`Patient: ${log.patients?.full_name ?? 'Confidential'}`}
+                  />
                 ))}
-              </div>
+              </Timeline>
             )}
           </CardContent>
         </Card>

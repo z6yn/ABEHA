@@ -7,6 +7,7 @@ import { useTheme } from '@/components/shared/ThemeProvider'
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, toggleTheme } = useTheme()
+  const next = resolvedTheme === 'dark' ? 'light' : 'dark'
 
   return (
     <Button
@@ -14,14 +15,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       size="icon"
       className={className}
       onClick={toggleTheme}
-      title={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode`}
-      aria-label="Toggle theme"
+      title={`Switch to ${next} theme`}
+      aria-label={`Switch to ${next} theme`}
     >
-      {resolvedTheme === 'dark' ? (
-        <Sun className="h-4 w-4 text-warning-500 transition-transform duration-200 hover:rotate-45" />
-      ) : (
-        <Moon className="h-4 w-4 text-muted-foreground transition-transform duration-200 hover:-rotate-12 hover:text-foreground" />
-      )}
+      {resolvedTheme === 'dark' ? <Sun /> : <Moon />}
     </Button>
   )
 }

@@ -6,7 +6,7 @@ import { PatientProfileForm } from '@/components/patient/PatientProfileForm'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'My Profile | ABEHA' }
+export const metadata: Metadata = { title: 'My Profile' }
 
 export default async function PatientProfilePage() {
   const profile = await requireRole(['patient', 'admin'])
@@ -20,11 +20,11 @@ export default async function PatientProfilePage() {
 
   return (
     <>
-      <Header title="My Health Profile" subtitle="Manage your personal and medical information" />
+      <Header title="Health Profile" />
       <DashboardShell>
         <PageHeader
-          title="Health Profile"
-          description="Keep your health information up-to-date for better emergency care."
+          title="Health profile"
+          description="Keep these details current. Blood group, allergies and medications are what a clinician needs first."
         />
         <Card>
           <CardContent className="pt-6">

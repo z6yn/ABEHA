@@ -1,13 +1,14 @@
 import { requireRole } from '@/services/auth/session'
 import { createServiceClient } from '@/services/supabase/server'
 import { Header } from '@/components/layout/Header'
-import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Hospital, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
+import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
+import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { Building2 } from 'lucide-react'
+import { humanize } from '@/lib/utils'
 
-export const metadata: Metadata = { title: 'Hospital Profile | ABEHA' }
+export const metadata: Metadata = { title: 'Hospital Profile' }
 
 export default async function StaffHospitalProfilePage() {
   await requireRole(['hospital_staff', 'admin'])
@@ -15,70 +16,67 @@ export default async function StaffHospitalProfilePage() {
 
   const { data: hospital } = await supabase.from('hospitals').select('*').limit(1).single()
 
+  const details: { label: string; value: string | null }[] = hospital
+    ? [
+        { label: 'Registration number', value: hospital.registration_number },
+        { label: 'Facility type', value: hospital.type ? humanize(hospital.type) : null },
+        { label: 'Address', value: hospital.address },
+        {
+          label: 'City and state',
+          value: [hospital.city, hospital.state].filter(Boolean).join(', ') || null,
+        },
+        { label: 'PIN code', value: hospital.pin_code },
+        { label: 'Phone', value: hospital.phone },
+        { label: 'Email', value: hospital.email },
+        { label: 'Bed capacity', value: hospital.bed_count ? `${hospital.bed_count} beds` : null },
+      ]
+    : []
+
   return (
     <>
-      <Header
-        title="Hospital Institutional Profile"
-        subtitle="Healthcare facility registry and ABDM integration parameters"
-      />
+      <Header title="Hospital Profile" />
 
-      <DashboardShell>
+      <DashboardShell width="narrow">
         <PageHeader
-          title="Facility Details"
-          description="Institutional records registered under ABDM Sandbox compliance rules."
+          title="Hospital profile"
+          description="The facility record held in this prototype. Entries are synthetic and are not linked to a live ABDM registry."
         >
-          <Badge variant="outline" className="gap-1 font-mono text-xs">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-            Verified Facility
-          </Badge>
+          {hospital && (
+            <Badge variant={hospital.is_active ? 'success' : 'neutral'}>
+              {hospital.is_active ? 'Active' : 'Inactive'}
+            </Badge>
+          )}
         </PageHeader>
 
-        <Card className="max-w-3xl">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 font-bold">
-                <Hospital className="h-6 w-6" />
-              </div>
-              <div>
-                <CardTitle className="text-lg">{hospital?.name ?? 'Apollo Hospital - Trauma Care Center'}</CardTitle>
-                <CardDescription>
-                  Registration Number: {hospital?.registration_number ?? 'HOSP-BLR-2024-001'}
-                </CardDescription>
-              </div>
+        {!hospital ? (
+          <EmptyState
+            icon={<Building2 />}
+            title="No hospital record found"
+            description="There is no facility registered in the database yet."
+          />
+        ) : (
+          <section className="card-base overflow-hidden" aria-label="Facility details">
+            <div className="flex items-center gap-3 border-b border-border p-4 sm:p-5">
+              <span
+                aria-hidden
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600"
+              >
+                <Building2 className="h-5 w-5" />
+              </span>
+              <h2 className="min-w-0 break-words text-base font-semibold text-foreground">{hospital.name}</h2>
             </div>
-          </CardHeader>
-          <CardContent className="space-y-4 pt-2">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-              <div className="rounded-lg border border-border p-3 space-y-1">
-                <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" /> Address
-                </span>
-                <p className="font-medium text-foreground">{hospital?.address ?? 'Bannerghatta Road, 154/11'}</p>
-                <p className="text-xs text-muted-foreground">{hospital?.city ?? 'Bengaluru'}, {hospital?.state ?? 'Karnataka'} - {hospital?.pin_code ?? '560076'}</p>
-              </div>
-
-              <div className="rounded-lg border border-border p-3 space-y-1">
-                <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5" /> Contact
-                </span>
-                <p className="font-medium text-foreground">{hospital?.phone ?? '+91 80 2630 4050'}</p>
-                <p className="text-xs text-muted-foreground">{hospital?.email ?? 'contact@apollo-demo.org'}</p>
-              </div>
-
-              <div className="rounded-lg border border-border p-3 space-y-1">
-                <span className="text-xs text-muted-foreground">Facility Type</span>
-                <p className="font-medium text-foreground capitalize">{hospital?.type ?? 'Private Multi-Specialty'}</p>
-                <span className="text-xs text-muted-foreground">Tertiary Trauma Referral Center</span>
-              </div>
-
-              <div className="rounded-lg border border-border p-3 space-y-1">
-                <span className="text-xs text-muted-foreground">Bed Capacity</span>
-                <p className="font-medium text-foreground">{hospital?.bed_count ?? '750'} Operational Beds</p>
-                <span className="text-xs text-muted-foreground">120 Emergency Critical Beds</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            <dl className="divide-y divide-border">
+              {details.map((d) => (
+                <div key={d.label} className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-3 sm:gap-4 sm:px-5">
+                  <dt className="text-[13px] text-muted-foreground">{d.label}</dt>
+                  <dd className="break-words text-sm font-medium text-foreground sm:col-span-2">
+                    {d.value ?? <span className="font-normal text-muted-foreground">Not recorded</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
       </DashboardShell>
     </>
   )

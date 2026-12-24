@@ -8,11 +8,25 @@ import { CreateConsentRequestModal } from '@/components/consent/CreateConsentReq
 import type { Metadata } from 'next'
 import type { EnrichedConsentRequest } from '@/components/consent/ConsentRequestCard'
 
-export const metadata: Metadata = { title: 'Consent Requests | ABEHA' }
+export const metadata: Metadata = { title: 'Consent Requests' }
 
 export default async function DoctorConsentPage() {
   const profile = await requireRole(['doctor', 'hospital_staff', 'admin'])
   const serviceClient = await createServiceClient()
+
+  // 2. Patients and active records for modal dropdowns do not depend on the requests,
+  // so start them now and await them alongside the request chain below.
+  const dropdownsPromise = Promise.all([
+    serviceClient
+      .from('patients')
+      .select('id, full_name, abha_id')
+      .limit(50),
+    serviceClient
+      .from('medical_records')
+      .select('id, title, record_type, patient_id')
+      .eq('is_active', true)
+      .limit(100),
+  ])
 
   // 1. Fetch requests submitted by this doctor/staff
   const { data: rawRequests, error } = await serviceClient
@@ -44,35 +58,18 @@ export default async function DoctorConsentPage() {
     )) as unknown as EnrichedConsentRequest[]
   }
 
-  // 2. Fetch patients and active records for modal dropdowns
-  const { data: patients } = await serviceClient
-    .from('patients')
-    .select('id, full_name, abha_id')
-    .limit(50)
-
-  const { data: records } = await serviceClient
-    .from('medical_records')
-    .select('id, title, record_type, patient_id')
-    .eq('is_active', true)
-    .limit(100)
+  const [{ data: patients }, { data: records }] = await dropdownsPromise
 
   return (
     <>
-      <Header
-        title="Consent Requests"
-        subtitle="Manage and track your patient medical record access authorizations"
-        actions={
-          <CreateConsentRequestModal
-            patients={patients ?? []}
-            records={records ?? []}
-          />
-        }
-      />
+      <Header title="Consent Requests" />
       <DashboardShell>
         <PageHeader
-          title="Access Authorizations"
-          description="Track consent requests sent to patients for accessing encrypted diagnostic records and consultation histories."
-        />
+          title="Consent requests"
+          description="Ask a patient for access to a specific record and follow each request. Only the patient can approve or reject it."
+        >
+          <CreateConsentRequestModal patients={patients ?? []} records={records ?? []} />
+        </PageHeader>
 
         <ConsentList initialRequests={consentRequests} isPatient={false} />
       </DashboardShell>

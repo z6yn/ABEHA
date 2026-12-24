@@ -1,100 +1,134 @@
-import { requireRole } from '@/services/auth/session'
-import { createServiceClient } from '@/services/supabase/server'
-import { Header } from '@/components/layout/Header'
-import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import Link from 'next/link'
-import { ArrowLeft, CheckCircle2 } from 'lucide-react'
-import type { Metadata } from 'next'
+import { requireRole } from '@/services/auth/session';
+import { createServiceClient } from '@/services/supabase/server';
+import { Header } from '@/components/layout/Header';
+import { DashboardShell, PageHeader } from '@/components/layout/DashboardShell';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { CheckCircle2, ShieldAlert, Clock, AlertTriangle, FileText } from 'lucide-react';
+import type { Metadata } from 'next';
+import { RECORD_TYPE_LABELS, type RecordType, formatDateTime, humanize } from '@/lib/utils';
+import { demoStore, isSyntheticDemoAllowed } from '@/services/emergency/demo-data';
+import { type EmergencySessionDTO } from '@/services/emergency/client-api';
 
-export const metadata: Metadata = { title: 'Emergency History | ABEHA' }
+export const metadata: Metadata = { title: 'Emergency History' };
 
 export default async function EmergencyHistoryPage() {
-  await requireRole(['emergency_personnel', 'doctor', 'hospital_staff', 'admin'])
-  const supabase = await createServiceClient()
+  await requireRole(['emergency_personnel', 'doctor', 'hospital_staff', 'admin']);
+  const supabase = await createServiceClient();
 
-  const { data: emergencyLogs } = await supabase
+  const { data: realLogs } = await supabase
     .from('emergency_requests')
     .select('*, patients(full_name, blood_type, abha_id), hospitals(name, city)')
-    .order('created_at', { ascending: false })
+    .order('created_at', { ascending: false });
+
+  // Use synthetic logs in development mode if database table has no rows
+  const allowDemo = isSyntheticDemoAllowed();
+  const emergencyLogs = realLogs && realLogs.length > 0 ? realLogs : (allowDemo ? demoStore.getSessions() : []);
 
   return (
     <>
-      <Header
-        title="Emergency Access History"
-        subtitle="Historical log of emergency break-glass authorizations and expirations"
-        actions={
-          <Button asChild variant="outline" size="sm">
-            <Link href="/emergency" className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Back to Emergency Hub
-            </Link>
-          </Button>
-        }
-      />
+      <Header title="Access History" />
 
       <DashboardShell>
         <PageHeader
-          title="Break-Glass Access Log"
-          description="Every emergency access override is retained permanently for institutional compliance and clinical auditing."
-        />
+          title="Emergency access history"
+          description="Every emergency request with its reason, permitted scope and lifecycle. This log is read-only."
+        >
+          {allowDemo && (!realLogs || realLogs.length === 0) && (
+            <Badge variant="warning">Synthetic demo entries</Badge>
+          )}
+        </PageHeader>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">All Emergency Overrides</CardTitle>
-            <CardDescription>Records with status, timestamp, target patient, and hospital affiliation</CardDescription>
+            <CardTitle className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 text-muted-foreground" aria-hidden />
+              All emergency requests
+            </CardTitle>
+            <CardDescription>
+              Newest first. Status shows where each request ended: pending, active, expired or closed.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {(!emergencyLogs || emergencyLogs.length === 0) ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <CheckCircle2 className="h-10 w-10 text-emerald-500 mb-2" />
-                <h4 className="text-sm font-medium text-foreground">No emergency overrides recorded</h4>
-                <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-                  There are currently no break-glass emergency sessions on file.
-                </p>
-              </div>
+              <EmptyState
+                variant="inline"
+                icon={<CheckCircle2 />}
+                title="No emergency requests recorded"
+                description="When an emergency request is made, it is listed here with its outcome."
+              />
             ) : (
               <div className="divide-y divide-border">
-                {emergencyLogs.map((log) => (
-                  <div key={log.id} className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">
-                          {log.patients?.full_name ?? 'Unknown Patient'}
-                        </span>
-                        <Badge
-                          variant={log.status === 'active' ? 'emergency' : 'secondary'}
-                          className="text-[10px] uppercase font-mono"
-                        >
-                          {log.status}
-                        </Badge>
-                        {log.blockchain_tx_hash && (
-                          <Badge variant="outline" className="text-[10px] font-mono">
-                            Tx: {log.blockchain_tx_hash.slice(0, 10)}...
+                {(emergencyLogs as unknown as EmergencySessionDTO[]).map((log: EmergencySessionDTO) => {
+                  const isPending = log.status === 'pending';
+                  const isActive = log.status === 'active' || log.status === 'approved';
+                  const isExpired = log.status === 'expired';
+
+                  return (
+                    <div key={log.id} className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 first:pt-0 last:pb-0">
+                      <div className="space-y-1.5 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-semibold text-foreground">
+                            {log.patients?.full_name ?? log.patient_id}
+                          </span>
+                          <Badge variant={isActive ? 'emergency' : isPending ? 'warning' : 'neutral'}>
+                            {humanize(log.status)}
                           </Badge>
+                        </div>
+
+                        <p className="text-xs text-muted-foreground">
+                          <span className="font-medium text-foreground">{log.hospitals?.name ?? 'Hospital not recorded'}</span> · Reason: {log.reason}
+                        </p>
+
+                        {/* Allowed record types */}
+                        {log.allowed_record_types && log.allowed_record_types.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                            <span className="text-2xs text-muted-foreground flex items-center gap-1 mr-1">
+                              <FileText className="h-3 w-3" />
+                              Scope:
+                            </span>
+                            {log.allowed_record_types.map((type: RecordType) => (
+                              <Badge key={type} variant="outline">
+                                {RECORD_TYPE_LABELS[type] ?? type}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+
+                        {log.closure_reason && (
+                          <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                            <AlertTriangle className="h-3 w-3 text-muted-foreground shrink-0" />
+                            Closed because: {log.closure_reason}
+                          </p>
                         )}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Hospital: {log.hospitals?.name ?? 'Emergency Ward'} · Reason: {log.reason}
-                      </p>
-                    </div>
-                    <div className="text-right text-xs text-muted-foreground font-mono">
-                      <span>Requested: {new Date(log.created_at).toLocaleString()}</span>
-                      {log.expires_at && (
-                        <div className="text-[11px] text-muted-foreground">
-                          Expires: {new Date(log.expires_at).toLocaleString()}
+
+                      <div className="shrink-0 space-y-0.5 text-xs tabular text-muted-foreground md:text-right">
+                        <div className="flex items-center gap-1 md:justify-end">
+                          <Clock className="h-3.5 w-3.5" />
+                          <span>Requested {formatDateTime(log.created_at)}</span>
                         </div>
-                      )}
+                        {log.expires_at && (
+                          <div>
+                            {isExpired ? 'Expired ' : 'Expires '}
+                            {formatDateTime(log.expires_at)}
+                          </div>
+                        )}
+                        {log.closed_at && (
+                          <div>
+                            Closed {formatDateTime(log.closed_at)}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </CardContent>
         </Card>
       </DashboardShell>
     </>
-  )
+  );
 }
