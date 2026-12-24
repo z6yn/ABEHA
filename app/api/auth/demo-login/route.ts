@@ -1,7 +1,7 @@
 /**
  * POST /api/auth/demo-login — development-only quick login for EXISTING synthetic demo accounts.
  *
- * Body: {"role": "patient" | "doctor" | "hospital_staff" | "admin"} (allowlisted; no user IDs or
+ * Body: {"role": "patient" | "doctor" | "hospital_staff" | "admin" | "emergency_personnel"} (allowlisted; no user IDs or
  * role claims accepted). Signs in with server-held credentials through the normal Supabase cookie
  * session, then verifies users_profile.role equals the selected role; on mismatch the session is
  * signed out. Responses never contain credentials or tokens.

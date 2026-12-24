@@ -100,16 +100,20 @@ export const NAV_GROUPS: Record<UserRole, NavGroup[]> = {
     },
   ],
   emergency_personnel: [
-    { items: [{ href: '/emergency', label: 'Emergency Hub', icon: Siren, tag: 'Off', keywords: 'home overview' }] },
     {
-      label: 'Workflow',
       items: [
-        { href: '/emergency/identify', label: 'Identify Patient', icon: ScanSearch, keywords: 'identity match' },
-        { href: '/emergency/dashboard', label: 'Emergency Dashboard', icon: LayoutDashboard, keywords: 'break glass request' },
-        { href: '/emergency/access', label: 'Emergency Access', icon: KeyRound, keywords: 'records session' },
+        { href: '/emergency', label: 'Command Centre', icon: Siren, keywords: 'home overview hub queue priority' },
+        { href: '/emergency/case', label: 'New Emergency Case', icon: ScanSearch, keywords: 'identify patient workflow match' },
       ],
     },
-    { label: 'Oversight', items: [{ href: '/emergency/history', label: 'Access History', icon: FileClock, keywords: 'log' }] },
+    {
+      label: 'Real access system',
+      items: [
+        { href: '/emergency/dashboard', label: 'Access Requests', icon: LayoutDashboard, tag: 'Off', keywords: 'break glass request' },
+        { href: '/emergency/access', label: 'Access Sessions', icon: KeyRound, tag: 'Off', keywords: 'records session' },
+        { href: '/emergency/history', label: 'Access History', icon: FileClock, keywords: 'log' },
+      ],
+    },
   ],
   admin: [
     { items: [{ href: '/admin', label: 'Dashboard', icon: LayoutDashboard, keywords: 'home overview' }] },
@@ -130,7 +134,10 @@ export const NAV_GROUPS: Record<UserRole, NavGroup[]> = {
     },
     {
       label: 'Tools',
-      items: [{ href: '/emergency/identify', label: 'AI Decision Support', icon: ScanSearch, tag: 'Demo', keywords: 'identity risk' }],
+      items: [
+        { href: '/emergency', label: 'Command Centre', icon: Siren, tag: 'Demo', keywords: 'emergency queue workflow' },
+        { href: '/emergency/identify', label: 'AI Decision Support', icon: ScanSearch, tag: 'Demo', keywords: 'identity risk' },
+      ],
     },
   ],
 }

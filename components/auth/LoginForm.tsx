@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Building2, Eye, EyeOff, Loader2, ShieldCheck, Stethoscope, UserRound } from 'lucide-react'
+import { Building2, Eye, EyeOff, Loader2, ShieldCheck, Siren, Stethoscope, UserRound } from 'lucide-react'
 import { createClient } from '@/services/supabase/client'
 import { loginSchema, type LoginFormValues } from '@/lib/validations/auth'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,7 @@ import { FormField } from '@/components/ui/form-field'
 import { Alert } from '@/components/shared/Alert'
 import { cn } from '@/lib/utils'
 
-export type DemoRoleKey = 'patient' | 'doctor' | 'hospital_staff' | 'admin'
+export type DemoRoleKey = 'patient' | 'doctor' | 'hospital_staff' | 'admin' | 'emergency_personnel'
 export interface DemoRoleOptionProps {
   role: DemoRoleKey
   quickLogin: boolean
@@ -30,6 +30,8 @@ const ROLE_CARDS: Record<DemoRoleKey, { label: string; description: string; icon
     tone: 'text-brand-700 bg-brand-50' },
   admin: { label: 'Admin', description: 'Users, hospitals and the access audit trail', icon: ShieldCheck,
     tone: 'text-brand-700 bg-brand-50' },
+  emergency_personnel: { label: 'Emergency Personnel', description: 'Command Centre and the emergency patient workflow', icon: Siren,
+    tone: 'text-emergency-700 bg-emergency-50' },
 }
 
 const redirectPaths: Record<string, string> = {
@@ -165,7 +167,8 @@ export function LoginForm({ demoOptions = [] }: { demoOptions?: DemoRoleOptionPr
                     'group flex flex-col items-start gap-1.5 rounded-lg border bg-card p-3 text-left transition-colors',
                     'hover:border-border-strong hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card',
                     'disabled:cursor-not-allowed disabled:opacity-60',
-                    isSelected ? 'border-primary bg-brand-50/50' : 'border-border'
+                    isSelected ? 'border-primary bg-brand-50/50' : 'border-border',
+                    option.role === 'emergency_personnel' && 'min-[420px]:col-span-2'
                   )}
                 >
                   <span className={cn('mb-0.5 flex h-8 w-8 items-center justify-center rounded-md', card.tone)} aria-hidden>

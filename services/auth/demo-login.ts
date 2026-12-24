@@ -12,7 +12,7 @@ if (typeof window !== 'undefined') {
   throw new Error('demo-login must only run on the server')
 }
 
-export const DEMO_ROLES = ['patient', 'doctor', 'hospital_staff', 'admin'] as const
+export const DEMO_ROLES = ['patient', 'doctor', 'hospital_staff', 'admin', 'emergency_personnel'] as const
 export type DemoRole = (typeof DEMO_ROLES)[number]
 
 const ENV_PREFIX: Record<DemoRole, string> = {
@@ -20,6 +20,7 @@ const ENV_PREFIX: Record<DemoRole, string> = {
   doctor: 'ABEHA_DEMO_DOCTOR',
   hospital_staff: 'ABEHA_DEMO_HOSPITAL',
   admin: 'ABEHA_DEMO_ADMIN',
+  emergency_personnel: 'ABEHA_DEMO_EMERGENCY',
 }
 
 export const DEMO_REDIRECTS: Record<DemoRole, string> = {
@@ -27,6 +28,7 @@ export const DEMO_REDIRECTS: Record<DemoRole, string> = {
   doctor: '/doctor',
   hospital_staff: '/staff',
   admin: '/admin',
+  emergency_personnel: '/emergency',
 }
 
 export function isDemoLoginEnabled(): boolean {

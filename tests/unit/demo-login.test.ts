@@ -71,7 +71,7 @@ describe('request validation', () => {
     expect(signIn).not.toHaveBeenCalled()
   })
   it.each([
-    { role: 'emergency_personnel' }, { role: 'superadmin' }, { role: 'doctor', user_id: 'x' },
+    { role: 'superadmin' }, { role: 'doctor', user_id: 'x' },
     { role: 'doctor', claimed_role: 'admin' }, 'not-json', { role: 'x'.repeat(300) },
   ])('rejects invalid body %o with 400', async (body) => {
     enable()
@@ -97,6 +97,16 @@ describe('sign-in behaviour', () => {
     expect(signIn).toHaveBeenCalledWith(FAKE)
     for (const secret of [FAKE.password, FAKE.email, 'secret-access-token']) expect(text).not.toContain(secret)
     expect(res.headers.get('cache-control')).toBe('no-store')
+  })
+  // Owner decision, 24 Dec 2026: emergency personnel may use the development-only shortcut.
+  it('signs in emergency personnel only when the stored role matches', async () => {
+    enable({ ABEHA_DEMO_EMERGENCY_EMAIL: 'er@example.test', ABEHA_DEMO_EMERGENCY_PASSWORD: 'fake' })
+    expect((await call({ role: 'emergency_personnel' })).status).toBe(403)
+    expect(signOut).toHaveBeenCalledTimes(1)
+    profileRole = 'emergency_personnel'
+    const res = await call({ role: 'emergency_personnel' })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ redirect: '/emergency' })
   })
   it('signs out and rejects when the stored role does not match the shortcut', async () => {
     enable()
@@ -125,7 +135,7 @@ describe('client-safe options', () => {
   it('exposes booleans and emails only, never passwords', () => {
     enable()
     const options = demo.getDemoRoleOptions()
-    expect(options.map(o => o.role)).toEqual(['patient', 'doctor', 'hospital_staff', 'admin'])
+    expect(options.map(o => o.role)).toEqual(['patient', 'doctor', 'hospital_staff', 'admin', 'emergency_personnel'])
     expect(options.find(o => o.role === 'doctor')).toEqual({ role: 'doctor', quickLogin: true, prefillEmail: FAKE.email })
     expect(options.find(o => o.role === 'admin')?.quickLogin).toBe(false)
     expect(JSON.stringify(options)).not.toContain(FAKE.password)
