@@ -56,10 +56,15 @@ npx hardhat run scripts/deploy.ts
 ### 4. Deploy to Hyperledger Besu QBFT Network
 When your local Besu node is running:
 ```bash
-# 1. Set environment variables (in .env.local)
+# 1. Set environment variables in blockchain/.env; preserve any existing account
 EVM_RPC_URL=http://127.0.0.1:8545
 DEPLOYER_PRIVATE_KEY=<your-besu-account-private-key>
 
 # 2. Deploy to Besu
 npx hardhat run scripts/deploy.ts --network besu_local
 ```
+
+For the native WSL four-validator network, safe lifecycle commands, resource
+limits, and the live event/unauthorized-writer smoke test, see [besu/README.md](besu/README.md).
+Windows localhost forwarding may be unavailable; run deployment inside Ubuntu
+as documented there while retaining loopback-only RPC binding.

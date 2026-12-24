@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import { ethers } from "hardhat";
 import { time } from "@nomicfoundation/hardhat-network-helpers";
-import { ABEHAuditLedger } from "../typechain-types";
+import { ABEHAuditLedger, ABEHAuditLedger__factory } from "../typechain-types";
 import { SignerWithAddress } from "@nomicfoundation/hardhat-ethers/signers";
 
 describe("ABEHAuditLedger", function () {
@@ -25,7 +25,7 @@ describe("ABEHAuditLedger", function () {
   beforeEach(async function () {
     [admin, relayer, unauthorizedUser, patientSubject] = await ethers.getSigners();
 
-    const ABEHAuditLedgerFactory = await ethers.getContractFactory("ABEHAuditLedger");
+    const ABEHAuditLedgerFactory: ABEHAuditLedger__factory = await ethers.getContractFactory("ABEHAuditLedger");
     ledger = await ABEHAuditLedgerFactory.deploy(admin.address);
     await ledger.waitForDeployment();
   });

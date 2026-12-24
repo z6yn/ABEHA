@@ -4,3 +4,12 @@ cache/
 typechain-types/
 dist/
 .env
+.env.*
+!.env.example
+# Defence in depth: runtime state belongs under the WSL home directory.
+besu/runtime/
+besu/node*/
+besu/networkFiles/
+**/key
+**/key.pub
+**/*.key
