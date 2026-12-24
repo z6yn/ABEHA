@@ -1,0 +1,15 @@
+{
+  "dataset": "abeha-synthetic-v1",
+  "patients": [
+    {"reference":"SYN-P001","name":"Demo Arjun Nair","mobile":"0000001001","simulated_abha":"SIM-ABEHA-0001","date_of_birth":"1990-04-12","gender":"male","city":"Kannur"},
+    {"reference":"SYN-P002","name":"Demo Arjun Nair","mobile":"0000001002","simulated_abha":"SIM-ABEHA-0002","date_of_birth":"1992-06-21","gender":"male","city":"Mangaluru"},
+    {"reference":"SYN-P003","name":"Demo Meera Rao","mobile":"0000001003","simulated_abha":"SIM-ABEHA-0003","date_of_birth":"1960-09-03","gender":"female","city":"Kannur"},
+    {"reference":"SYN-P004","name":"Demo Dev Menon","mobile":"0000001004","simulated_abha":"SIM-ABEHA-0004","date_of_birth":"1970-01-15","gender":"male","city":"Mangaluru"}
+  ],
+  "cases": [
+    {"id":"stable","label":"Stable transfer · exact identifiers","description":"Exact simulated identifier; low synthetic risk signals.","identity":{"name":"Demo Dev Menon","simulated_abha":"SIM-ABEHA-0004","mobile":"0000001004","city":"Mangaluru"},"risk":{"age":28,"heart_rate":80,"systolic_bp":120,"oxygen_saturation":98,"unconscious":false,"injury_severity":0,"history_risk_count":0,"context":"other"}},
+    {"id":"partial","label":"Incomplete intake · spelling difference","description":"Misspelled name and masked synthetic phone; moderate synthetic signals.","identity":{"name":"Demo Meera Ra","mobile":"0000001xx3","city":"Kannur"},"risk":{"age":58,"heart_rate":115,"systolic_bp":95,"oxygen_saturation":90,"unconscious":false,"injury_severity":2,"history_risk_count":2,"context":"transfer"}},
+    {"id":"ambiguous","label":"Unconscious transfer · ambiguous name","description":"Two fixtures share a name; human confirmation is required regardless of risk.","identity":{"name":"Demo Arjun Nair"},"risk":{"age":75,"heart_rate":160,"systolic_bp":65,"oxygen_saturation":80,"unconscious":true,"injury_severity":3,"history_risk_count":3,"context":"trauma"}},
+    {"id":"conflict","label":"Conflicting identifiers · review required","description":"Simulated identifier and phone point to different fixtures.","identity":{"simulated_abha":"SIM-ABEHA-0001","mobile":"0000001003"},"risk":{"age":50,"heart_rate":105,"systolic_bp":100,"oxygen_saturation":94,"unconscious":false,"injury_severity":1,"history_risk_count":1,"context":"transfer"}}
+  ]
+}

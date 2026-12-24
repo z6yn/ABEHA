@@ -1,0 +1,116 @@
+{
+  "evaluation": "abeha-risk-evaluation-v1",
+  "model": "sklearn LinearRegression(positive=True)",
+  "features": [
+    "oxygen_deficit",
+    "pulse_deviation",
+    "pressure_deficit",
+    "unconscious",
+    "injury_severity",
+    "history_risk_count",
+    "context",
+    "age_context"
+  ],
+  "seeds": {
+    "train": 42,
+    "test": 20261102
+  },
+  "train_rows": 2048,
+  "test_rows_generated": 4096,
+  "test_rows_removed_as_duplicates_of_train": 477,
+  "test_rows_evaluated": 3619,
+  "train_metrics": {
+    "mae": 3.4714418839509875e-14,
+    "rmse": 4.188644668952179e-14,
+    "r2": 1.0,
+    "max_abs_error": 1.2079226507921703e-13
+  },
+  "held_out_metrics": {
+    "mae": 3.470154071067115e-14,
+    "rmse": 4.27865331806205e-14,
+    "r2": 1.0,
+    "max_abs_error": 1.2789769243681803e-13
+  },
+  "priority_band_agreement_held_out": 0.9997236805747444,
+  "held_out_label_bands": {
+    "low": 183,
+    "moderate": 1357,
+    "high": 1756,
+    "critical": 323
+  },
+  "coefficients": {
+    "oxygen_deficit": 25.0,
+    "pulse_deviation": 10.0,
+    "pressure_deficit": 15.0,
+    "unconscious": 20.0,
+    "injury_severity": 10.0,
+    "history_risk_count": 5.0,
+    "context": 5.0,
+    "age_context": 5.0
+  },
+  "label_weights": {
+    "oxygen_deficit": 25.0,
+    "pulse_deviation": 10.0,
+    "pressure_deficit": 15.0,
+    "unconscious": 20.0,
+    "injury_severity": 10.0,
+    "history_risk_count": 5.0,
+    "context": 5.0,
+    "age_context": 5.0
+  },
+  "max_coefficient_deviation": 1.0302869668521453e-13,
+  "intercept": 5.000000000000078,
+  "contribution_consistency": {
+    "max_reconstruction_error": 0.0,
+    "max_response_explanation_gap_points": 0.02,
+    "note": "gap comes from 2-dp rounding and omission of factors <= 0.01 points"
+  },
+  "monotonicity": {
+    "oxygen_saturation_decreasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 30.0
+    },
+    "systolic_bp_decreasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 20.0
+    },
+    "heart_rate_above_80_increasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 15.0
+    },
+    "heart_rate_below_80_decreasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 12.5
+    },
+    "age_increasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 10.0
+    },
+    "injury_severity_increasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 15.0
+    },
+    "history_risk_increasing": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 10.0
+    },
+    "unconscious_false_to_true": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 25.0
+    },
+    "context_other_transfer_trauma": {
+      "nondecreasing": true,
+      "min": 5.0,
+      "max": 10.0
+    }
+  },
+  "limitation": "Labels are formula-generated; metrics show formula reproduction, not clinical validity."
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "abeha-synthetic-queue-v1",
+  "note": "Fictional emergency-department arrivals for the synthetic queue demonstration. Not real patients; not linked to Supabase profiles or medical records. risk_case reuses the existing demo cases in demo.json.",
+  "entries": [
+    {"reference": "SYN-ED-001", "arrival_time": "2026-11-10T09:10:00+05:30", "chief_complaint": "Inter-facility transfer, stable on arrival (synthetic)", "risk_case": "stable"},
+    {"reference": "SYN-ED-002", "arrival_time": "2026-11-10T09:40:00+05:30", "chief_complaint": "Breathlessness and fever after transfer (synthetic)", "risk_case": "partial"},
+    {"reference": "SYN-ED-003", "arrival_time": "2026-11-10T09:55:00+05:30", "chief_complaint": "Fall with wrist pain, identifiers conflicting (synthetic)", "risk_case": "conflict"},
+    {"reference": "SYN-ED-004", "arrival_time": "2026-11-10T10:05:00+05:30", "chief_complaint": "Unresponsive after road traffic collision (synthetic)", "risk_case": "ambiguous"},
+    {"reference": "SYN-ED-005", "arrival_time": "2026-11-10T10:12:00+05:30", "chief_complaint": "Chest discomfort and dizziness (synthetic)",
+     "risk": {"age": 67, "heart_rate": 128, "systolic_bp": 88, "oxygen_saturation": 89, "unconscious": false, "injury_severity": 0, "history_risk_count": 3, "context": "other"}},
+    {"reference": "SYN-ED-006", "arrival_time": "2026-11-10T10:20:00+05:30", "chief_complaint": "Minor laceration, walked in (synthetic)", "risk_case": "stable"}
+  ]
+}

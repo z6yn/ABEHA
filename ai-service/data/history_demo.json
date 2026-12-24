@@ -1,0 +1,79 @@
+{
+  "dataset": "abeha-synthetic-history-v1",
+  "note": "Line-by-line transcriptions of the owner-provided SYNTHETIC demo pack (ABEHA_Demo_Data.zip, files 01-05, page 1 each; every page is watermarked 'SYNTHETIC DEMO DATA - NOT A REAL PATIENT'). Fictional patient and hospitals. Used only by the deterministic history-highlights prototype.",
+  "patients": [
+    {
+      "reference": "SYN-HX-ALICE",
+      "display_name": "Alice Patient (Synthetic Persona)",
+      "sources": [
+        {
+          "source_id": "SRC-01", "doc_id": "SYN-DS-2026-0814", "date": "2026-08-14", "page": 1,
+          "title": "Inpatient Trauma Observation & Discharge Summary",
+          "file": "01_Alice_Discharge_Summary_Trauma_Observation.pdf",
+          "lines": [
+            "Allergies: Penicillin, Aspirin (mild urticaria)",
+            "Blood group: O+",
+            "Reason for admission: Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol.",
+            "Course: NSAIDs avoided because of the recorded aspirin sensitivity and asthma. One episode of mild wheeze on day 1 settled with salbutamol inhaler.",
+            "Investigation: NCCT Head & Cervical Spine (13/08/2026): no acute intracranial abnormality; no fracture.",
+            "Investigation: 12-lead ECG (12/08/2026): normal sinus rhythm.",
+            "Medication: Paracetamol | 650 mg | Every 8 hours if pain | 5 days",
+            "Medication: Salbutamol inhaler (100 mcg) | 2 puffs | As needed for wheeze | Continue",
+            "Medication: Povidone-iodine dressing | Topical | Once daily | 5 days"
+          ]
+        },
+        {
+          "source_id": "SRC-02", "doc_id": "SYN-LAB-2026-5521", "date": "2026-08-13", "page": 1,
+          "title": "Complete Blood Count & Liver Function Panel",
+          "file": "02_Alice_CBC_LFT_Lab_Report.pdf",
+          "lines": [
+            "Allergies: Penicillin, Aspirin (mild urticaria)",
+            "Lab: Haemoglobin | 12.6 | g/dL | 12.0-15.5",
+            "Lab: Total leucocyte count | 11.8 H | x10^3/uL | 4.0-11.0",
+            "Lab: Neutrophils | 74 | % | 40-75",
+            "Lab: Platelet count | 268 | x10^3/uL | 150-410",
+            "Lab: Total bilirubin | 0.8 | mg/dL | 0.2-1.2",
+            "Lab: AST (SGOT) | 28 | U/L | <35",
+            "Lab: ALT (SGPT) | 24 | U/L | <35",
+            "Lab: Albumin | 4.3 | g/dL | 3.5-5.2",
+            "Interpretation: Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits."
+          ]
+        },
+        {
+          "source_id": "SRC-03", "doc_id": "SYN-RAD-2026-3307", "date": "2026-08-13", "page": 1,
+          "title": "Non-Contrast CT Head & Cervical Spine",
+          "file": "03_Alice_NCCT_Head_CSpine_Report.pdf",
+          "lines": [
+            "Allergies: Penicillin, Aspirin (mild urticaria)",
+            "Indication: Fall from two-wheeler; headache, neck pain",
+            "Impression: No acute intracranial abnormality.",
+            "Impression: No cervical spine fracture or malalignment.",
+            "Impression: Minor right frontal scalp haematoma."
+          ]
+        },
+        {
+          "source_id": "SRC-04", "doc_id": "SYN-OPD-2026-1042", "date": "2026-10-21", "page": 1,
+          "title": "Outpatient Consultation - Respiratory Clinic",
+          "file": "04_Alice_Asthma_OPD_Prescription.pdf",
+          "lines": [
+            "Allergies: Penicillin, Aspirin (mild urticaria)",
+            "History: Known case of mild intermittent asthma since childhood.",
+            "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+            "Medication: Budesonide inhaler | 200 mcg | 1 puff twice daily | Rinse mouth after use; continue 3 months",
+            "Medication: Salbutamol inhaler | 100 mcg | 2 puffs | Only when breathless or wheezy",
+            "Medication: Montelukast | 10 mg | 1 tablet at night | 30 days"
+          ]
+        },
+        {
+          "source_id": "SRC-05", "doc_id": "SYN-ECG-2026-0812", "date": "2026-08-12", "page": 1,
+          "title": "12-Lead Electrocardiogram",
+          "file": "05_Alice_12-Lead_ECG_Report.pdf",
+          "lines": [
+            "Allergies: Penicillin, Aspirin (mild urticaria)",
+            "Interpretation: Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG."
+          ]
+        }
+      ]
+    }
+  ]
+}

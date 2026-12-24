@@ -1,0 +1,8 @@
+# OPTIONAL, isolated dependencies for local MedGemma inference (Phase 7I). NOT installed by default and NOT part of
+# ai-service/requirements.txt. Install only into a separate environment on hardware that passed the feasibility
+# check in docs/PHASE_7I_MEDGEMMA_INTEGRATION_REPORT.md (CUDA GPU strongly recommended; >= 16 GB RAM for CPU BF16).
+-r ../requirements.txt
+torch>=2.6,<3
+transformers>=4.50,<5
+accelerate>=1.4,<2
+huggingface_hub>=0.30,<1

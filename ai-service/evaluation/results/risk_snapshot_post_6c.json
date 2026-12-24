@@ -1,0 +1,1468 @@
+{
+  "cases": {
+    "demo_ambiguous": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 25.0,
+          "explanation": "Synthetic oxygen saturation 80%",
+          "feature": "oxygen_deficit"
+        },
+        {
+          "contribution": 20.0,
+          "explanation": "Synthetic consciousness indicator: unresponsive",
+          "feature": "unconscious"
+        },
+        {
+          "contribution": 10.5,
+          "explanation": "Synthetic systolic pressure 65 mmHg",
+          "feature": "pressure_deficit"
+        },
+        {
+          "contribution": 10.0,
+          "explanation": "Synthetic heart rate 160/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 10.0,
+          "explanation": "Synthetic injury severity 3/3",
+          "feature": "injury_severity"
+        },
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic history risk indicators 3/3",
+          "feature": "history_risk_count"
+        },
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic context: trauma",
+          "feature": "context"
+        },
+        {
+          "contribution": 1.67,
+          "explanation": "Synthetic age context 75 years",
+          "feature": "age_context"
+        }
+      ],
+      "features": [
+        1.0,
+        1.0,
+        0.7,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.333333
+      ],
+      "input": {
+        "age": 75,
+        "context": "trauma",
+        "heart_rate": 160,
+        "history_risk_count": 3,
+        "injury_severity": 3,
+        "oxygen_saturation": 80,
+        "systolic_bp": 65,
+        "unconscious": true
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": []
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "critical",
+      "risk_score": 92.17
+    },
+    "demo_conflict": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 3.33,
+          "explanation": "Synthetic injury severity 1/3",
+          "feature": "injury_severity"
+        },
+        {
+          "contribution": 3.12,
+          "explanation": "Synthetic heart rate 105/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic context: transfer",
+          "feature": "context"
+        },
+        {
+          "contribution": 1.67,
+          "explanation": "Synthetic oxygen saturation 94%",
+          "feature": "oxygen_deficit"
+        },
+        {
+          "contribution": 1.67,
+          "explanation": "Synthetic history risk indicators 1/3",
+          "feature": "history_risk_count"
+        }
+      ],
+      "features": [
+        0.066667,
+        0.3125,
+        0.0,
+        0.0,
+        0.333333,
+        0.333333,
+        0.5,
+        0.0
+      ],
+      "input": {
+        "age": 50,
+        "context": "transfer",
+        "heart_rate": 105,
+        "history_risk_count": 1,
+        "injury_severity": 1,
+        "oxygen_saturation": 94,
+        "systolic_bp": 100,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "pressure_deficit",
+          "unconscious",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 17.29
+    },
+    "demo_partial": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 8.33,
+          "explanation": "Synthetic oxygen saturation 90%",
+          "feature": "oxygen_deficit"
+        },
+        {
+          "contribution": 6.67,
+          "explanation": "Synthetic injury severity 2/3",
+          "feature": "injury_severity"
+        },
+        {
+          "contribution": 4.37,
+          "explanation": "Synthetic heart rate 115/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 3.33,
+          "explanation": "Synthetic history risk indicators 2/3",
+          "feature": "history_risk_count"
+        },
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic context: transfer",
+          "feature": "context"
+        },
+        {
+          "contribution": 1.5,
+          "explanation": "Synthetic systolic pressure 95 mmHg",
+          "feature": "pressure_deficit"
+        }
+      ],
+      "features": [
+        0.333333,
+        0.4375,
+        0.1,
+        0.0,
+        0.666667,
+        0.666667,
+        0.5,
+        0.0
+      ],
+      "input": {
+        "age": 58,
+        "context": "transfer",
+        "heart_rate": 115,
+        "history_risk_count": 2,
+        "injury_severity": 2,
+        "oxygen_saturation": 90,
+        "systolic_bp": 95,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "unconscious",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "moderate",
+      "risk_score": 31.71
+    },
+    "demo_stable": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [],
+      "features": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 28,
+        "context": "other",
+        "heart_rate": 80,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pulse_deviation",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 5.0
+    },
+    "hr120_age0": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 0,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "heart_rate_reference_not_age_adjusted"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "hr120_age1": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 1,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "heart_rate_reference_not_age_adjusted"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "hr120_age10": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 10,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "hr120_age100": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic age context 100 years",
+          "feature": "age_context"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "input": {
+        "age": 100,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "feature_saturated"
+        ],
+        "saturated_features": [
+          "age_context"
+        ],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 15.0
+    },
+    "hr120_age17": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 17,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "hr120_age30": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 30,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "hr120_age5": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 5,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "heart_rate_reference_not_age_adjusted"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "hr120_age70": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic heart rate 120/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 0.83,
+          "explanation": "Synthetic age context 70 years",
+          "feature": "age_context"
+        }
+      ],
+      "features": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.166667
+      ],
+      "input": {
+        "age": 70,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.83
+    },
+    "hr60_age0": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic heart rate 60/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 0,
+        "context": "other",
+        "heart_rate": 60,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "heart_rate_reference_not_age_adjusted"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 7.5
+    },
+    "hr60_age10": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic heart rate 60/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 10,
+        "context": "other",
+        "heart_rate": 60,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 7.5
+    },
+    "hr60_age40": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic heart rate 60/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 40,
+        "context": "other",
+        "heart_rate": 60,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 7.5
+    },
+    "hr60_age80": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic heart rate 60/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 2.5,
+          "explanation": "Synthetic age context 80 years",
+          "feature": "age_context"
+        }
+      ],
+      "features": [
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "input": {
+        "age": 80,
+        "context": "other",
+        "heart_rate": 60,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 10.0
+    },
+    "sbp_50_saturated": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 15.0,
+          "explanation": "Synthetic systolic pressure 50 mmHg",
+          "feature": "pressure_deficit"
+        }
+      ],
+      "features": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 40,
+        "context": "other",
+        "heart_rate": 80,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 50,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided"
+        ],
+        "saturated_features": [],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pulse_deviation",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "low",
+      "risk_score": 20.0
+    },
+    "spo2_79_saturated": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 25.0,
+          "explanation": "Synthetic oxygen saturation 79%",
+          "feature": "oxygen_deficit"
+        }
+      ],
+      "features": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 40,
+        "context": "other",
+        "heart_rate": 80,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 79,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "feature_saturated"
+        ],
+        "saturated_features": [
+          "oxygen_deficit"
+        ],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "pulse_deviation",
+          "pressure_deficit",
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "moderate",
+      "risk_score": 30.0
+    },
+    "validation_maximums": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 20.0,
+          "explanation": "Synthetic consciousness indicator: unresponsive",
+          "feature": "unconscious"
+        },
+        {
+          "contribution": 10.0,
+          "explanation": "Synthetic heart rate 250/min",
+          "feature": "pulse_deviation"
+        },
+        {
+          "contribution": 10.0,
+          "explanation": "Synthetic injury severity 3/3",
+          "feature": "injury_severity"
+        },
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic history risk indicators 3/3",
+          "feature": "history_risk_count"
+        },
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic context: trauma",
+          "feature": "context"
+        },
+        {
+          "contribution": 5.0,
+          "explanation": "Synthetic age context 110 years",
+          "feature": "age_context"
+        }
+      ],
+      "features": [
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "input": {
+        "age": 110,
+        "context": "trauma",
+        "heart_rate": 250,
+        "history_risk_count": 3,
+        "injury_severity": 3,
+        "oxygen_saturation": 100,
+        "systolic_bp": 250,
+        "unconscious": true
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [
+          "heart_rate",
+          "systolic_bp",
+          "age"
+        ],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "feature_saturated",
+          "value_at_validation_limit"
+        ],
+        "saturated_features": [
+          "pulse_deviation",
+          "age_context"
+        ],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "oxygen_deficit",
+          "pressure_deficit"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "high",
+      "risk_score": 60.0
+    },
+    "validation_minimums": {
+      "access_authorized": false,
+      "baseline_score": 5.0,
+      "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+      "factors": [
+        {
+          "contribution": 25.0,
+          "explanation": "Synthetic oxygen saturation 50%",
+          "feature": "oxygen_deficit"
+        },
+        {
+          "contribution": 15.0,
+          "explanation": "Synthetic systolic pressure 40 mmHg",
+          "feature": "pressure_deficit"
+        },
+        {
+          "contribution": 7.5,
+          "explanation": "Synthetic heart rate 20/min",
+          "feature": "pulse_deviation"
+        }
+      ],
+      "features": [
+        1.0,
+        0.75,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": {
+        "age": 0,
+        "context": "other",
+        "heart_rate": 20,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 50,
+        "systolic_bp": 40,
+        "unconscious": false
+      },
+      "input_assessment": {
+        "access_authorized": false,
+        "clinical_validation": "none",
+        "fields_at_validation_limit": [
+          "heart_rate",
+          "systolic_bp",
+          "oxygen_saturation"
+        ],
+        "heart_rate_context": "not_provided",
+        "heart_rate_reference": "fixed_80_bpm_all_ages",
+        "human_clinical_assessment_required": true,
+        "model_limitations": [
+          "synthetic_formula_labels",
+          "no_clinical_validation",
+          "heart_rate_reference_fixed_80_all_ages",
+          "heart_rate_context_not_used_in_score",
+          "high_systolic_pressure_not_scored"
+        ],
+        "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+        "review_reasons": [
+          "heart_rate_context_not_provided",
+          "heart_rate_reference_not_age_adjusted",
+          "feature_saturated",
+          "value_at_validation_limit"
+        ],
+        "saturated_features": [
+          "oxygen_deficit",
+          "pressure_deficit"
+        ],
+        "status": "input_review_recommended",
+        "zero_contribution_features": [
+          "unconscious",
+          "injury_severity",
+          "history_risk_count",
+          "context",
+          "age_context"
+        ]
+      },
+      "model_version": "synthetic-linear-v1-seed42",
+      "priority": "high",
+      "risk_score": 52.5
+    }
+  },
+  "coefficients": [
+    25.0,
+    10.0,
+    15.0,
+    20.0,
+    10.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "feature_names": [
+    "oxygen_deficit",
+    "pulse_deviation",
+    "pressure_deficit",
+    "unconscious",
+    "injury_severity",
+    "history_risk_count",
+    "context",
+    "age_context"
+  ],
+  "intercept": 5.0,
+  "label_weights": [
+    25.0,
+    10.0,
+    15.0,
+    20.0,
+    10.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "model_version": "synthetic-linear-v1-seed42",
+  "priority_thresholds": {
+    "critical": 75,
+    "high": 50,
+    "moderate": 25
+  }
+}
