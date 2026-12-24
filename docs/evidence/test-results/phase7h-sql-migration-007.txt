@@ -1,0 +1,31 @@
+# ABEHA Phase 7H — SQL tests for migration 007 (local Supabase Postgres; single transaction, ROLLBACK)
+# Date: 2026-11-09T21:09:36+05:30
+# Command: docker exec supabase_db_ABEHA psql -U postgres -v ON_ERROR_STOP=1 -q -f /tmp/007_test.sql   (file: supabase/tests/007_synthetic_demo_persistence_test.sql)
+
+   set_config    
+ {"role":"anon"}
+ n  | status |                              name                               |                                                         details                                                          
+----+--------+-----------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------
+  1 | PASS   | doctor review creates version 1                                 | {"version": 1, "reviewed": true, "updated_at": "2026-11-09T15:39:37.247723+00:00", "reviewed_at": "2026-11-09T15:39:37.2
+  2 | PASS   | override stores priority and reason (version 2)                 | {"version": 2, "reviewed": true, "updated_at": "2026-11-09T15:39:37.247723+00:00", "reviewed_at": "2026-11-09T15:39:37.2
+  3 | PASS   | stale version rejected as conflict                              | Conflict: encounter SYN-ED-005 changed (version 2 expected 1); reload before deciding
+  4 | PASS   | override without reason rejected                                | Invalid: an override needs a priority and a reason of at least 10 characters
+  5 | PASS   | non-synthetic reference rejected                                | Invalid: synthetic encounter reference required
+  6 | PASS   | override trail keeps previous and new priority                  | 
+  7 | PASS   | decision events cannot be updated                               | permission denied for table synthetic_queue_decision_events
+  8 | PASS   | direct insert by authenticated client denied                    | permission denied for table synthetic_queue_encounters
+  9 | PASS   | doctor sees 0 demo events (admin-only RLS)                      | 
+ 10 | PASS   | doctor records an OTP demonstration event                       | 
+ 11 | PASS   | unsupported demo event type rejected                            | Invalid: unsupported synthetic event type
+ 12 | PASS   | patient cannot record queue decisions                           | Forbidden: only doctors or administrators may record queue decisions
+ 13 | PASS   | patient reads 0 queue rows (RLS)                                | 
+ 14 | PASS   | call without a user id rejected                                 | Unauthorized: authenticated clinician session required
+ 15 | PASS   | admin reads synthetic demo events                               | 
+ 16 | PASS   | another doctor sees the persisted decision                      | 
+ 17 | PASS   | no rows added to access_logs / outbox / blockchain_transactions | 
+ 18 | PASS   | append-only trigger blocks privileged UPDATE/DELETE             | Synthetic demonstration events are append-only
+(18 rows)
+ passed | failed 
+--------+--------
+     18 |      0
+# Exit code: 0

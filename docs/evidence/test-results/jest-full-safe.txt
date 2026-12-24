@@ -1,0 +1,64 @@
+# ABEHA evidence log — Jest (safe subset)
+# Date: 2026-11-02T01:32:16+05:30
+# Command: npx jest --ci --verbose --json --outputFile=<scratchpad>/jest.json --testPathIgnorePatterns supabase-auth-flow outbox-postgres-persistence
+# Excluded (would create/delete auth users or write outbox rows in the local DB; forbidden in this evidence phase): tests/integration/supabase-auth-flow.test.ts, tests/integration/outbox-postgres-persistence.test.ts
+# Note: console.error/warn lines below are expected negative-path test output (mocked Pinata 403, role-tamper clamp), not failures.
+
+  console.error
+    [API/records] Encrypted storage failed: Pinata v3 upload failed (403): Invalid or unauthorized PINATA_JWT
+
+      at error (app/api/records/D:/ABEHA/app/api/records/route.ts:117:17)
+      at Object.<anonymous> (tests/integration/D:/ABEHA/tests/integration/public-ipfs-storage.test.ts:284:19)
+
+  console.error
+    [API/records] Encrypted storage failed: Pinata response error: Invalid or missing CID in v3 files upload response
+
+      at error (app/api/records/D:/ABEHA/app/api/records/route.ts:117:17)
+      at Object.<anonymous> (tests/integration/D:/ABEHA/tests/integration/public-ipfs-storage.test.ts:294:19)
+
+  console.warn
+    [ensureUserProfile] Privileged role attempt 'admin' for user tampered-user-uuid clamped to 'patient'
+
+      at warn (services/auth/D:/ABEHA/services/auth/profile.ts:87:13)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/auth-onboarding.test.ts:293:23)
+
+Test Suites: 30 passed, 30 total
+Tests:       631 passed, 631 total
+Snapshots:   0 total
+Time:        7.511 s
+Ran all test suites.
+Test results written to: C:\Users\ACER\AppData\Local\Temp\claude\D--ABEHA\35c86de2-90f4-406e-9c2c-592b7ba2c78c\scratchpad\jest.json
+# Exit code: 0
+
+# ---- Per-suite results (from Jest JSON reporter) ----
+PASS  tests/integration/ai-contract.test.ts  61 passed, 0 failed
+PASS  tests/integration/ai-demo-api.test.ts  40 passed, 0 failed
+PASS  tests/integration/consent-api.test.ts  22 passed, 0 failed
+PASS  tests/integration/emergency-api.test.ts  39 passed, 0 failed
+PASS  tests/integration/medical-file-formats.test.ts  22 passed, 0 failed
+PASS  tests/integration/public-ipfs-storage.test.ts  27 passed, 0 failed
+PASS  tests/integration/record-download-api.test.ts  18 passed, 0 failed
+PASS  tests/unit/ai-demo-page-auth.test.tsx  17 passed, 0 failed
+PASS  tests/unit/ai-demo-ui.test.tsx  14 passed, 0 failed
+PASS  tests/unit/audit-page-auth.test.ts  10 passed, 0 failed
+PASS  tests/unit/auth-onboarding.test.ts  14 passed, 0 failed
+PASS  tests/unit/blockchain-audit.test.ts  23 passed, 0 failed
+PASS  tests/unit/blockchain-config.test.ts  5 passed, 0 failed
+PASS  tests/unit/blockchain-privacy.test.ts  17 passed, 0 failed
+PASS  tests/unit/consent-authorization.test.ts  5 passed, 0 failed
+PASS  tests/unit/consent-validation.test.ts  17 passed, 0 failed
+PASS  tests/unit/demo-login.test.ts  20 passed, 0 failed
+PASS  tests/unit/emergency-authorization.test.ts  46 passed, 0 failed
+PASS  tests/unit/emergency-blockchain-audit.test.ts  26 passed, 0 failed
+PASS  tests/unit/emergency-client-api.test.ts  16 passed, 0 failed
+PASS  tests/unit/emergency-dashboard-components.test.tsx  13 passed, 0 failed
+PASS  tests/unit/emergency-otp-ui.test.tsx  2 passed, 0 failed
+PASS  tests/unit/emergency-otp.test.ts  28 passed, 0 failed
+PASS  tests/unit/encryption-envelope.test.ts  53 passed, 0 failed
+PASS  tests/unit/login-role-cards.test.tsx  5 passed, 0 failed
+PASS  tests/unit/migration-006-owner-download.test.ts  4 passed, 0 failed
+PASS  tests/unit/outbox-worker-failure-recovery.test.ts  8 passed, 0 failed
+PASS  tests/unit/seed-pipeline.test.ts  13 passed, 0 failed
+PASS  tests/unit/storage-pinata.test.ts  40 passed, 0 failed
+PASS  tests/unit/storage-synthetic.test.ts  6 passed, 0 failed
+# Totals: suites 30/30 passed; tests 631/631 passed; failed 0

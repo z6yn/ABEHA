@@ -1,0 +1,40 @@
+﻿# ABEHA evidence log - LIVE outbox -> Besu relay of ONE pending audit event (owner-approved, 2 Nov 2026)
+# Date: 2026-11-02T10:05:07.2267663+05:30
+# Procedure: as documented by Codex. Worker run on Windows with local Supabase values from .env.development.local loaded into the process (hosted values in .env.local not used; script refuses non-loopback Supabase URL).
+# Besu: preserved 4-validator QBFT chain in WSL, RPC bound to 127.0.0.1 only; started with JAVA_OPTS=-Djava.net.preferIPv4Stack=true so WSL localhost forwarding applies (no bind/allowlist change).
+# Outbox row: f28342c6-d951-44fb-be89-562b12433b7e (MedicalRecordAccessed)
+
+## Dry runs (no lease, no row update, no signing):
+supabase target is local loopback: True
+[OutboxRunner] Starting manual runner in DRY-RUN mode...
+[OutboxRunner] Execution completed: success=true, mode=dry-run
+[OutboxRunner] Network readiness: chainId=1337, ready=true
+[OutboxRunner] Jobs scanned: 0, processed: 1
+worker exit code: 0
+supabase target is local loopback: True
+{"success":true,"ready":true,"chainId":1337,"isWriter":true,"contractConfigured":true,"writerConfigured":true,"scanned":0,"processed":1,"results":[{"jobId":"none","eventId":"f28342c6-d951-44fb...","status":"TARGET_NOT_FOUND","error":"Target event f28342c6-d951-44fb-be89-562b12433b7e not found in outbox: TypeError: fetch failed"}],"error":null}
+worker exit code: 0
+supabase target is local loopback: True
+{"success":true,"ready":true,"chainId":1337,"isWriter":true,"contractConfigured":true,"writerConfigured":true,"scanned":1,"processed":1,"results":[{"jobId":"f28342c6-d951-44fb-be89-562b12433b7e","eventId":"0xcdd9e0470ba73bc5...","status":"DRY_RUN_VALIDATED"}],"error":null}
+worker exit code: 0
+
+# Note: the first dry-run report returned TARGET_NOT_FOUND (fetch failed) because the local Supabase relay container was stopped after a Docker restart; it was restarted with docker start and the dry run repeated.
+
+## Live run:
+# Command: npx --no-install tsx scripts/run_outbox_worker.ts --live --limit=1 --target-event-id=f28342c6-d951-44fb-be89-562b12433b7e (CONFIRM_LIVE_EXECUTION=true for this process only)
+supabase target is local loopback: True
+[OutboxRunner] Starting manual runner in LIVE mode...
+[OutboxRunner] Execution completed: success=true, mode=live
+[OutboxRunner] Network readiness: chainId=1337, ready=true
+[OutboxRunner] Jobs scanned: 1, processed: 1
+worker exit code: 0
+
+## Post-run verification
+# DB (safe columns only; signed_raw_tx not selected):
+outbox f28342c6-d951-44fb-be89-562b12433b7e status=confirmed
+blockchain_transactions: 0x0be64a40c1e90f3499c78516bca4d923224165770e4a20fc6842b14ff7258297|0xF922F112687eA7EC8FF4ca3c29aFB4f73aEE4840|consent|3699|besu_qbft|2026-11-02 04:35:20.019+00
+# Read-only JSON-RPC (command: node scratch/phase6e_besu_verify_tx.mjs <txHash> <eventIdPrefix>):
+{"txHash":"0x0be64a40c1e90f3499c78516bca4d923224165770e4a20fc6842b14ff7258297","receiptStatus":"success","blockNumber":3699,"confirmations":12,"to":"0xf922f112687ea7ec8ff4ca3c29afb4f73aee4840","toIsAbehaContract":true,"from":"0x467c1eb2a90b303cddbb535da542c4810ac302f2","contractLogs":1,"eventIdInLogs":true,"totalEventsRecorded":11}
+
+# Besu stopped after verification: network.py stop -> 'Managed validators stopped; all keys and chain data preserved.'
+# Exactly one transaction was sent. Emergency API re-checked afterwards: still 503 (Fig. 4.16 unchanged).

@@ -1,0 +1,25 @@
+# ABEHA evidence log — LIVE emergency-contact verification simulation (against npm run dev, local Supabase)
+# Date: 2026-11-02T01:30:18+05:30
+# Command: npx tsx scratch/phase6e_otp_live_test.ts
+# Writes nothing to the database (challenges are held in server memory). Code is read from env and never printed.
+
+PASS  start as doctor (200)
+PASS  masked synthetic contact only (masked)
+PASS  start response has no code and access_authorized=false (ok)
+PASS  wrong code → 401 with 4 attempts left (401)
+PASS  invalid format → 400 (400)
+PASS  configured code → 200 verified (200)
+PASS  success grants no access and never echoes the code (ok)
+PASS  replay of used challenge → 404 (404)
+PASS  five wrong codes → 401×4 then 429 (401,401,401,401,429)
+PASS  locked challenge rejects even the right code (404)
+PASS  challenge bound to user: another session → 404 (404)
+PASS  original user can still verify after foreign attempt (200)
+PASS  cross-origin start → 403 (403)
+PASS  patient role refused → 403 (403)
+PASS  hospital staff refused → 403 (403)
+PASS  unauthenticated → redirected to /login by middleware (307)
+PASS  verified code does not open a revoked-consent record (404) (404)
+PASS  emergency workflow still disabled (503) (503)
+18/18 passed
+# Exit code: 0

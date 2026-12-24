@@ -1,0 +1,67 @@
+# ABEHA Phase 7J — existing database_integration_test.sql after migration 008 (rolled back)
+# Migration 008 revokes direct authenticated EXECUTE on the 004 emergency RPCs. To keep exercising the 004 logic, the
+# runner issues a TEMPORARY grant inside the same transaction; the harness's own ROLLBACK reverts it.
+# Date: 2026-11-09T21:55:30+05:30
+# Command: psql -U postgres -q -c 'BEGIN' -c '<temporary GRANT EXECUTE ... TO authenticated>' -f database_integration_test.sql
+
+psql:/tmp/dbit.sql:17: WARNING:  there is already a transaction in progress
+ #  |          category           |                                      test_name                                       | status |                                                    details                                                    
+----+-----------------------------+--------------------------------------------------------------------------------------+--------+---------------------------------------------------------------------------------------------------------------
+  1 | Zero-Trust RLS              | Patient owner can view all 3 own records                                             | PASS   | Count: 3
+  2 | Zero-Trust RLS              | Unconsented doctor receives 0 rows                                                   | PASS   | Count: 0
+  3 | Zero-Trust RLS              | Emergency requester before approval receives 0 rows                                  | PASS   | Count: 0
+  4 | Zero-Trust RLS              | Same-facility supervisor without session receives 0 rows                             | PASS   | Count: 0
+  5 | Zero-Trust RLS              | Doctor with active consent views consented record                                    | PASS   | Record 1 visible
+  6 | Zero-Trust RLS              | Doctor with expired consent receives 0 rows                                          | PASS   | Count: 0
+  7 | Zero-Trust RLS              | Administrator cannot view clinical records (no blanket bypass)                       | PASS   | Count: 0
+  8 | Zero-Trust RLS              | Anonymous caller receives 0 rows                                                     | PASS   | Count: 0
+  9 | Policy Verification         | Only single zero-trust SELECT policy active on medical_records                       | PASS   | Active policy count: 1
+ 10 | Direct UPDATE Prevention    | Admin direct UPDATE rejected by privilege check (42501)                              | PASS   | Revoked
+ 11 | Direct UPDATE Prevention    | Doctor direct UPDATE rejected by privilege check (42501)                             | PASS   | Revoked
+ 12 | Direct UPDATE Prevention    | Hospital staff direct UPDATE rejected by privilege check (42501)                     | PASS   | Revoked
+ 13 | Direct UPDATE Prevention    | Patient direct UPDATE rejected by privilege check (42501)                            | PASS   | Revoked
+ 14 | Direct UPDATE Prevention    | Anonymous direct UPDATE rejected by privilege check (42501)                          | PASS   | Revoked
+ 15 | Unauthorized RPC            | Anonymous caller rejected on rpc_request_emergency_access                            | PASS   | permission denied for function rpc_request_emergency_access
+ 16 | Unauthorized RPC            | Anonymous caller rejected on rpc_authorize_emergency_access                          | PASS   | permission denied for function rpc_authorize_emergency_access
+ 17 | Unauthorized RPC            | Anonymous caller rejected on rpc_close_emergency_session                             | PASS   | permission denied for function rpc_close_emergency_session
+ 18 | Unauthorized RPC            | Anonymous caller rejected on rpc_access_emergency_record                             | PASS   | permission denied for function rpc_access_emergency_record
+ 19 | Unauthorized RPC            | Patient cannot invoke rpc_request_emergency_access                                   | PASS   | Forbidden: Role patient is not authorized to initiate emergency break-glass requests
+ 20 | Affiliation Verification    | Unaffiliated supervisor cannot approve emergency request                             | PASS   | Forbidden: Approving clinician is not affiliated with emergency facility aaaa0000-0000-0000-0000-000000000001
+ 21 | Identity Binding            | Supervisor identity spoofing rejected (actor ID mismatch)                            | PASS   | Forbidden: Actor user ID must match authenticated caller
+ 22 | Emergency Request           | Clinician submits break-glass request with atomic outbox job                         | PASS   | ID: 0237796e-61b6-4327-bbfd-a544bf9f4678
+ 23 | Emergency Validation        | Short justification rejected (< 20 chars)                                            | PASS   | Invalid justification: Clinical reason must be at least 20 characters explaining trauma indication
+ 24 | Multi-Person Authorization  | Self-approval prevention: Requester cannot approve own request                       | PASS   | Forbidden: Two-person authorization required. Requester cannot approve own emergency request
+ 25 | Facility Isolation          | Unrelated facility supervisor cannot approve Hospital A request                      | PASS   | Forbidden: Approving clinician is not affiliated with emergency facility aaaa0000-0000-0000-0000-000000000001
+ 26 | Facility Visibility         | Unrelated facility doctor cannot view pending emergency request via RLS              | PASS   | Count: 0
+ 27 | Facility Visibility         | Same facility supervisor can view pending emergency request via RLS                  | PASS   | Count: 1
+ 28 | Multi-Person Authorization  | Authorized supervisor approves request with atomic EmergencyAccessGranted outbox job | PASS   | Approved
+ 29 | Emergency Record Access     | Clinician accesses in-scope lab record with atomic MedicalRecordAccessed outbox      | PASS   | Access granted & logged
+ 30 | Emergency Scope             | Access to out-of-scope record type rejected                                          | PASS   | Forbidden: Record type prescription is not permitted under emergency session scope
+ 31 | Concurrency & Idempotency   | Duplicate approval of active session rejected                                        | PASS   | Emergency request is already active and cannot be authorized
+ 32 | Session Closure             | Clinician closes emergency session with atomic EmergencyAccessExpired outbox job     | PASS   | Session closed
+ 33 | Session Expiration          | Access after session closure is strictly rejected                                    | PASS   | Forbidden: Emergency session 0237796e-61b6-4327-bbfd-a544bf9f4678 is no longer active or has expired
+ 34 | Concurrency & Idempotency   | Repeated closure of closed session rejected                                          | PASS   | Emergency session 0237796e-61b6-4327-bbfd-a544bf9f4678 has already been closed or expired
+ 35 | Atomic Rollback             | Transaction rolls back on audit outbox failure                                       | PASS   | Status remained pending, 0 notifications committed
+ 36 | Worker Lease                | Worker acquires lease with monotonic fence token                                     | PASS   | Fence Token: 62
+ 37 | Worker Lease                | Competing worker blocked from acquiring active lease                                 | PASS   | Blocked
+ 38 | Worker Lease                | Worker releases lease successfully with valid fence token                            | PASS   | Released
+ 39 | RPC Abuse Resistance        | Authenticated user cannot execute rpc_acquire_worker_lease                           | PASS   | Permission denied (42501)
+ 40 | Policy Verification         | Zero UPDATE policies exist on emergency_requests for authenticated role              | PASS   | Count: 0
+ 41 | Direct INSERT Prevention    | Direct active emergency session insertion rejected                                   | PASS   | Permission denied (42501)
+ 42 | Direct INSERT Prevention    | Direct pending session creation cannot bypass audited RPC                            | PASS   | Permission denied (42501)
+ 43 | Direct INSERT Prevention    | Admin direct INSERT rejected (no blanket bypass)                                     | PASS   | Permission denied (42501)
+ 44 | Direct INSERT Prevention    | Forged requester or approver identity direct insertion rejected                      | PASS   | Permission denied (42501)
+ 45 | Direct INSERT Prevention    | Anonymous direct emergency insertion rejected                                        | PASS   | Permission denied (42501)
+ 46 | Policy Verification         | Zero INSERT policies exist on emergency_requests for authenticated or public role    | PASS   | Count: 0
+ 47 | RPC Authorization Integrity | Authorized RPC request creation succeeds via SECURITY DEFINER                        | PASS   | Request ID: b364a112-5441-4dd3-ae35-9518100ff5a4
+ 48 | RPC Authorization Integrity | Resulting emergency request strictly starts as pending without approver              | PASS   | Status: pending, Approver: NULL
+ 49 | Audit Outbox Integrity      | EmergencyAccessRequested is inserted atomically into outbox                          | PASS   | Outbox count: 1
+ 50 | Zero-Trust RLS              | No record access granted to requester before supervisory approval                    | PASS   | Records visible: 0
+(50 rows)
+
+ status | total_tests 
+--------+-------------
+ PASS   |          50
+(1 row)
+
+# Exit code: 0

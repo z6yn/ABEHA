@@ -1,0 +1,13 @@
+# ABEHA evidence log — LIVE encrypted upload + owner download round trip (owner-approved, 2 Nov 2026)
+# Date: 2026-11-02T02:00:29+05:30
+# Command: node scratch/phase6e_capture_extra.mjs docs/evidence/screenshots upload
+# One synthetic one-page PDF uploaded by synthetic patient Alice through the real form -> /api/records (AES-256-GCM, Pinata V3 public IPFS). Then downloaded through /api/records/<id>/download and SHA-256 compared. No secrets printed.
+# Note: a first attempt at 02:00 exited before submitting completed (script mis-read the page's static info alert); DB check confirmed no record was created, so this is the only upload.
+
+captured FT-03a-upload-form.png
+captured FT-03b-upload-success.png
+captured FT-03c-patient-records-after-upload.png
+{"recordFound":true,"recordId":"d25e63ed-f3e2-4079-a800-e19d7551ba7b","cid":null,"downloadStatus":200,"contentType":"application/pdf","originalSha256":"53646bbcb61f5a0ecd8d39da4812d45b82a872f9499cec085a40c8ce6aef6e4f","downloadedSha256":"53646bbcb61f5a0ecd8d39da4812d45b82a872f9499cec085a40c8ce6aef6e4f","bytesMatch":true}
+# Exit code: 0
+# Public IPFS gateway check (read-only GET of the stored CID; command: inline node fetch https://<PINATA_GATEWAY>/ipfs/<cid>):
+{"gatewayStatus":200,"bytes":1087,"startsWithPdfHeader":false,"containsPlaintextMarker":false,"sha256":"1866a56b24aa359d1885fe909075efa351d85c60953c3e551b8ec672d55b6fc9","differsFromOriginal":true}

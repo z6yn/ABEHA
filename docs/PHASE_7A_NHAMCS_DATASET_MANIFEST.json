@@ -1,0 +1,156 @@
+{
+  "dataset": "National Hospital Ambulatory Medical Care Survey (NHAMCS) Emergency Department Public-Use Files, 2018-2022",
+  "publisher": "National Center for Health Statistics (NCHS), U.S. Centers for Disease Control and Prevention",
+  "landing_page": "https://www.cdc.gov/nchs/nhamcs/documentation/index.html",
+  "access_date_utc": "2026-11-09T13:50:33Z",
+  "terms": "NCHS public-use data-use restrictions (readme): statistical reporting and analysis only; no re-identification attempts; no linkage with individually identifiable data; no disclosure-method research.",
+  "local_storage": "D:/ABEHA_data/nhamcs (outside the ABEHA Git repository); originals in raw/ and docs/ unchanged; extracted SAS in work/",
+  "not_used": {
+    "kaggle": "reaper0ai/nhamcs-2018-22 (MIT, owner Gaurav Upreti, v1, updated 2026-04-21): unverifiable derived copy; not downloaded"
+  },
+  "files": [
+    {
+      "file": "ed2018_sas.zip",
+      "role": "data (SAS, zipped)",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed2018_sas.zip",
+      "bytes": 3523267,
+      "sha256": "0ae6bd22d874f579cc304be75e7f2066b49c6c2bcd179391d952111bd5ac560c"
+    },
+    {
+      "file": "ed2019_sas.zip",
+      "role": "data (SAS, zipped)",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed2019_sas.zip",
+      "bytes": 3548292,
+      "sha256": "c1aed6d425ab8790bfe586a758078f2c4aa5d0d03f2c145d37be53f4b97e79be"
+    },
+    {
+      "file": "ed2020_sas.zip",
+      "role": "data (SAS, zipped)",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed2020_sas.zip",
+      "bytes": 2859448,
+      "sha256": "48c94e484914cc83c7c5fe464b9315a096668ac71f35a6b7c2a55a93a3235139"
+    },
+    {
+      "file": "ed2021_sas.zip",
+      "role": "data (SAS, zipped)",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed2021_sas.zip",
+      "bytes": 3134388,
+      "sha256": "ab84d3c2ceb063de3e3de5b4e8ae4d144396aa406c0b4ac755bfb1443c5c222e"
+    },
+    {
+      "file": "ed2022_sas.zip",
+      "role": "data (SAS, zipped)",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed2022_sas.zip",
+      "bytes": 3110598,
+      "sha256": "f4479e0b72c084b93099db9b1816416656d9b1e0952de90167e176449de3bc72"
+    },
+    {
+      "file": "doc18-ed-508.pdf",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc18-ed-508.pdf",
+      "bytes": 1822376,
+      "sha256": "0e2581ccee1c5a171e824d6b5b6b6e2d8989476ac86935fd1594ad21d0b2d300"
+    },
+    {
+      "file": "doc19-ed-508.pdf",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc19-ed-508.pdf",
+      "bytes": 1792911,
+      "sha256": "699b47653c588660d65df87eb29052be35745a65e303b693754cb699144146eb"
+    },
+    {
+      "file": "doc20-ed-508.pdf",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc20-ed-508.pdf",
+      "bytes": 1872639,
+      "sha256": "7156d4af7fb80ca5810a9cc257a0bfd9dd522ae9b7c9620f304bc1f95ebc3265"
+    },
+    {
+      "file": "doc21-ed-508.pdf",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc21-ed-508.pdf",
+      "bytes": 2041043,
+      "sha256": "4ca51915129f1624f922c159bd5998167c7b3eea2e97d61daa8a0a61903c79ec"
+    },
+    {
+      "file": "doc22-ed-508.pdf",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc22-ed-508.pdf",
+      "bytes": 2646922,
+      "sha256": "2f79b33f790eb26e7d737ddb49169af66df047503f07e3ba2da07e92f6661490"
+    },
+    {
+      "file": "readme2018.txt",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2018.txt",
+      "bytes": 5117,
+      "sha256": "bfb080c0a2076221d7e48947cf471f4938a265805652f6e8347cfcd85395d2f9"
+    },
+    {
+      "file": "readme2019.txt",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2019.txt",
+      "bytes": 5119,
+      "sha256": "de728712e2d4d496ca5f23d6395408b858f5806a447b3f363f0916f3a4ceaba8"
+    },
+    {
+      "file": "readme2020.txt",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2020.txt",
+      "bytes": 5129,
+      "sha256": "c1b48b0f8aa642428b51543c35c114b21410dcb392c64df9c72655321567bff7"
+    },
+    {
+      "file": "readme2021.txt",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2021.txt",
+      "bytes": 5113,
+      "sha256": "7f20b8b53eefd8817ea353ae30f7cb88790a898dffc11d33a910d32f2b0a93af"
+    },
+    {
+      "file": "readme2022.txt",
+      "role": "documentation",
+      "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2022.txt",
+      "bytes": 5164,
+      "sha256": "5cc1269b3dd4b8aa77cfac6e5c7d22da442956cc2032739743a4067aa2b1d7cc"
+    }
+  ],
+  "per_year": {
+    "2018": {
+      "sas_file": "ed2018_sas.sas7bdat",
+      "rows": 20291,
+      "columns": 945,
+      "immedr_valid_1_5": 14203,
+      "patwt_sum": 129973941
+    },
+    "2019": {
+      "sas_file": "ed2019_sas.sas7bdat",
+      "rows": 19481,
+      "columns": 911,
+      "immedr_valid_1_5": 13595,
+      "patwt_sum": 150649792
+    },
+    "2020": {
+      "sas_file": "ed2020_sas.sas7bdat",
+      "rows": 14860,
+      "columns": 912,
+      "immedr_valid_1_5": 9624,
+      "patwt_sum": 131296604
+    },
+    "2021": {
+      "sas_file": "ed2021_sas.sas7bdat",
+      "rows": 16207,
+      "columns": 912,
+      "immedr_valid_1_5": 10495,
+      "patwt_sum": 139781459
+    },
+    "2022": {
+      "sas_file": "ed2022_sas.sas7bdat",
+      "rows": 16025,
+      "columns": 913,
+      "immedr_valid_1_5": 10207,
+      "patwt_sum": 155397747
+    }
+  },
+  "contains_patient_rows": false
+}

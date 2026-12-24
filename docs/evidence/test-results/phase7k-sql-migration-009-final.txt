@@ -1,0 +1,189 @@
+# ABEHA Phase 7K — 009 SQL suite re-run after app-layer changes (rolled back)
+# Date: 2026-11-10T14:45:33+05:30
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_server 
+-----------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ n  | status |                                         name                                          |                                               details                                                
+----+--------+---------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------
+  1 | PASS   | non-admin cannot list emergency personnel                                             | Forbidden: administrator role required
+  2 | PASS   | non-admin cannot grant                                                                | Forbidden: administrator role required
+  3 | PASS   | admin lists ONLY existing emergency_personnel accounts                                | 
+  4 | PASS   | non-emergency account cannot be granted                                               | Invalid: only existing emergency_personnel accounts are eligible
+  5 | PASS   | self-grant rejected                                                                   | Forbidden: administrators cannot grant emergency permission to themselves
+  6 | PASS   | grant reason required                                                                 | Invalid: a reason of 10-300 characters is required
+  7 | PASS   | grant needs at least one pathway                                                      | Invalid: select at least one permitted pathway
+  8 | PASS   | admin grants hospital-specific permissions with explicit pathways                     | 
+  9 | PASS   | cross-hospital change of an active permission rejected                                | Forbidden: active permission belongs to another hospital; revoke it first
+ 10 | PASS   | facility-affiliated admin cannot revoke another hospital's permission                 | Forbidden: administrator is not authorized for this hospital
+ 11 | PASS   | revoke reason required                                                                | Invalid: a reason of 10-300 characters is required
+ 12 | PASS   | permission history persisted (2 grants) and readable by admin                         | 
+ 13 | PASS   | browser session cannot write permissions directly                                     | permission denied for table emergency_actor_permissions
+ 14 | PASS   | permission history is append-only (even privileged)                                   | Append-only emergency record: emergency_permission_events cannot be modified
+ 15 | PASS   | actor without permission denied                                                       | {"reason": "actor_not_permitted_for_pathway", "status": "denied"}
+ 16 | PASS   | break-glass NOT inferred from role: contact-only actor denied break-glass             | {"reason": "actor_not_permitted_for_pathway", "status": "denied"}
+ 17 | PASS   | wrong hospital denied                                                                 | {"reason": "hospital_not_covered_by_permission", "status": "denied"}
+ 18 | PASS   | patient id tampering denied                                                           | {"reason": "patient_not_identified", "status": "denied"}
+ 19 | PASS   | correct hospital permission accepted (pending, v2 policy)                             | {"status": "pending", "request_id": "50208390-8d2a-4e0b-9110-eae05de14e46"}
+ 20 | PASS   | contact-pathway request created without OTP verification yet                          | {"status": "pending", "request_id": "9e69a000-0ccb-4e5d-889c-19575f014675"}
+ 21 | PASS   | challenge bound to request stores only a digest                                       | {"status": "created", "expires_at": "2026-11-10T09:20:19.380632+00:00"}
+ 22 | PASS   | wrong actor (session theft) → not_found, attempt not consumed                         | {"status": "not_found"}
+ 23 | PASS   | wrong session → not_found                                                             | {"status": "not_found"}
+ 24 | PASS   | wrong patient → not_found                                                             | {"status": "not_found"}
+ 25 | PASS   | wrong code → invalid_code, 4 remaining, persisted                                     | {"status": "invalid_code", "attempts_remaining": 4}
+ 26 | PASS   | correct code → verified; receipt stored as digest, 2-minute life                      | {"status": "verified", "receipt_expires_at": "2026-11-10T09:17:19.380632+00:00", "emergency_request_
+ 27 | PASS   | second/concurrent verification of a verified challenge rejected                       | {"status": "not_found"}
+ 28 | PASS   | fifth wrong code locks the challenge                                                  | {"status": "locked"}
+ 29 | PASS   | locked challenge rejects even the right code                                          | {"status": "not_found"}
+ 30 | PASS   | expired challenge rejected                                                            | {"status": "expired"}
+ 31 | PASS   | receipt not consumable by another actor                                               | 
+ 32 | PASS   | receipt not consumable for another request                                            | 
+ 33 | PASS   | no plaintext code or receipt anywhere in OTP tables                                   | 
+ 34 | PASS   | contact pathway without receipt denied (OTP alone never authorizes; request rejected) | {"reason": "contact_not_verified", "status": "denied"}
+ 35 | PASS   | feature switch off: denied and the receipt is NOT consumed                            | {"reason": "emergency_access_disabled", "status": "denied"}
+ 36 | PASS   | contact pathway with request-bound receipt granted; receipt consumed once             | {"scope": ["lab_report"], "status": "granted", "expires_at": "2026-11-10T09:45:19.380632+00:00"}
+ 37 | PASS   | receipt replay rejected                                                               | 
+ 38 | PASS   | break-glass granted with consent-bypass recorded and review required                  | {"scope": ["lab_report"], "status": "granted", "expires_at": "2026-11-10T09:45:19.380632+00:00"}
+ 39 | PASS   | valid active grant: descriptor returned to the trusted server                         | granted
+ 40 | PASS   | wrong record scope denied, no descriptor                                              | {"reason": "record_out_of_scope", "status": "denied"}
+ 41 | PASS   | unknown/wrong-patient record denied, no descriptor                                    | {"reason": "record_not_for_this_patient", "status": "denied"}
+ 42 | PASS   | another actor cannot use the grant                                                    | {"reason": "actor_is_not_grant_holder", "status": "denied"}
+ 43 | PASS   | switch off blocks access even with a grant                                            | {"reason": "emergency_access_disabled", "status": "denied"}
+ 44 | PASS   | in-scope list returns only lab reports, no descriptors                                | 
+ 45 | PASS   | delivery outcome audited                                                              | 
+ 46 | PASS   | expired grant denied                                                                  | {"reason": "grant_not_active_or_expired", "status": "denied"}
+ 47 | PASS   | revoked grant denied                                                                  | {"reason": "grant_revoked", "status": "denied"}
+ 48 | PASS   | sweep expires lapsed v2 grants                                                        | {"expired": 1}
+ 49 | PASS   | superseded v2 create is no longer executable by the server role                       | permission denied for function rpc_emergency_v2_create_request
+ 50 | PASS   | requester cannot list/review own event (not a reviewer role)                          | Forbidden: reviewer role required
+ 51 | PASS   | hospital staff of the request hospital can review                                     | 
+ 52 | PASS   | follow-up status requires follow-up details                                           | Invalid: follow-up details are required
+ 53 | PASS   | review list shows actor, hospital, records accessed, timeline and append-only reviews | {"id": "50208390-8d2a-4e0b-9110-eae05de14e46", "actor": {"id": "e9000000-0000-4000-a000-000000000001
+ 54 | PASS   | reviews are append-only                                                               | Append-only emergency record: emergency_reviews cannot be modified
+ 55 | PASS   | past emergency audit events stay immutable                                            | Emergency access audit records are append-only
+ 56 | PASS   | consents and blockchain transactions unchanged                                        | 
+ 57 | PASS   | no authenticated grant re-introduced on 004 emergency RPCs                            | 
+(57 rows)
+
+ passed | failed 
+--------+--------
+     57 |      0
+(1 row)
+
+# Exit code: 0

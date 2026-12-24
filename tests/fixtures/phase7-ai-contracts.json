@@ -1,0 +1,1183 @@
+{
+ "history_alice": {
+  "access_authorized": false,
+  "allergies": [
+   {
+    "category": "allergy",
+    "documented_on": "2026-10-21",
+    "evidence": "Allergies: Penicillin, Aspirin (mild urticaria)",
+    "flags": [],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "Penicillin, Aspirin (mild urticaria)"
+   }
+  ],
+  "conflicts_or_outdated": [
+   {
+    "description": "'mild intermittent asthma' (SRC-04, 2026-10-21) differs from the most recent statement 'Mild persistent asthma' (SRC-04, 2026-10-21); doctor to confirm which applies",
+    "kind": "condition_severity_changed",
+    "source_ids": [
+     "SRC-04",
+     "SRC-04"
+    ]
+   }
+  ],
+  "dataset": "abeha-synthetic-history-v1",
+  "disclaimer": "Historical, synthetic information extracted from documents; not confirmed current conditions or medications. A doctor must verify against the cited source before use.",
+  "display_name": "Alice Patient (Synthetic Persona)",
+  "doctor_verification_required": true,
+  "documented_conditions": [
+   {
+    "category": "condition",
+    "documented_on": "2026-08-14",
+    "evidence": "Course: NSAIDs avoided because of the recorded aspirin sensitivity and asthma. One episode of mild wheeze on day 1 settled with salbutamol inhaler.",
+    "flags": [],
+    "source_id": "SRC-01",
+    "status": "historical_unverified",
+    "text": "asthma"
+   },
+   {
+    "category": "condition",
+    "documented_on": "2026-10-21",
+    "evidence": "History: Known case of mild intermittent asthma since childhood.",
+    "flags": [
+     "outdated"
+    ],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "mild intermittent asthma"
+   },
+   {
+    "category": "condition",
+    "documented_on": "2026-10-21",
+    "evidence": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+    "flags": [],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "Mild persistent asthma"
+   }
+  ],
+  "historical_medications": [
+   {
+    "category": "medication",
+    "documented_on": "2026-08-14",
+    "evidence": "Medication: Paracetamol | 650 mg | Every 8 hours if pain | 5 days",
+    "flags": [
+     "time_limited_course"
+    ],
+    "source_id": "SRC-01",
+    "status": "historical_unverified",
+    "text": "Paracetamol, 650 mg, Every 8 hours if pain, duration as documented: 5 days"
+   },
+   {
+    "category": "medication",
+    "documented_on": "2026-08-14",
+    "evidence": "Medication: Salbutamol inhaler (100 mcg) | 2 puffs | As needed for wheeze | Continue",
+    "flags": [
+     "repeated_across_sources"
+    ],
+    "source_id": "SRC-01",
+    "status": "historical_unverified",
+    "text": "Salbutamol inhaler (100 mcg), 2 puffs, As needed for wheeze, duration as documented: Continue"
+   },
+   {
+    "category": "medication",
+    "documented_on": "2026-08-14",
+    "evidence": "Medication: Povidone-iodine dressing | Topical | Once daily | 5 days",
+    "flags": [
+     "time_limited_course"
+    ],
+    "source_id": "SRC-01",
+    "status": "historical_unverified",
+    "text": "Povidone-iodine dressing, Topical, Once daily, duration as documented: 5 days"
+   },
+   {
+    "category": "medication",
+    "documented_on": "2026-10-21",
+    "evidence": "Medication: Budesonide inhaler | 200 mcg | 1 puff twice daily | Rinse mouth after use; continue 3 months",
+    "flags": [],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "Budesonide inhaler, 200 mcg, 1 puff twice daily, duration as documented: Rinse mouth after use; continue 3 months"
+   },
+   {
+    "category": "medication",
+    "documented_on": "2026-10-21",
+    "evidence": "Medication: Salbutamol inhaler | 100 mcg | 2 puffs | Only when breathless or wheezy",
+    "flags": [
+     "repeated_across_sources"
+    ],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "Salbutamol inhaler, 100 mcg, 2 puffs, duration as documented: Only when breathless or wheezy"
+   },
+   {
+    "category": "medication",
+    "documented_on": "2026-10-21",
+    "evidence": "Medication: Montelukast | 10 mg | 1 tablet at night | 30 days",
+    "flags": [
+     "time_limited_course"
+    ],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "Montelukast, 10 mg, 1 tablet at night, duration as documented: 30 days"
+   }
+  ],
+  "historical_only": true,
+  "human_verification_status": "not_verified",
+  "laboratory_findings": [
+   {
+    "category": "laboratory",
+    "documented_on": "2026-08-13",
+    "evidence": "Lab: Total leucocyte count | 11.8 H | x10^3/uL | 4.0-11.0",
+    "flags": [
+     "abnormal"
+    ],
+    "source_id": "SRC-02",
+    "status": "historical_unverified",
+    "text": "Total leucocyte count 11.8 H x10^3/uL (reference 4.0-11.0)"
+   }
+  ],
+  "llm_used": false,
+  "method": "deterministic-structured-extraction-v1",
+  "missing_information": [
+   "Immunisation history",
+   "Surgical history",
+   "Family history",
+   "Renal function (creatinine / urea)",
+   "Medication reconciliation (which medicines are current)"
+  ],
+  "normal_laboratory_results_count": 7,
+  "patient_reference": "SYN-HX-ALICE",
+  "previous_diagnoses_and_findings": [
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-08-14",
+    "evidence": "Reason for admission: Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol.",
+    "flags": [],
+    "source_id": "SRC-01",
+    "status": "historical_unverified",
+    "text": "Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol."
+   },
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-08-13",
+    "evidence": "Interpretation: Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits.",
+    "flags": [],
+    "source_id": "SRC-02",
+    "status": "historical_unverified",
+    "text": "Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits."
+   },
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-08-13",
+    "evidence": "Impression: No acute intracranial abnormality.",
+    "flags": [],
+    "source_id": "SRC-03",
+    "status": "historical_unverified",
+    "text": "No acute intracranial abnormality."
+   },
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-08-13",
+    "evidence": "Impression: No cervical spine fracture or malalignment.",
+    "flags": [],
+    "source_id": "SRC-03",
+    "status": "historical_unverified",
+    "text": "No cervical spine fracture or malalignment."
+   },
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-08-13",
+    "evidence": "Impression: Minor right frontal scalp haematoma.",
+    "flags": [],
+    "source_id": "SRC-03",
+    "status": "historical_unverified",
+    "text": "Minor right frontal scalp haematoma."
+   },
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-10-21",
+    "evidence": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+    "flags": [],
+    "source_id": "SRC-04",
+    "status": "historical_unverified",
+    "text": "Mild persistent asthma (stepped up from intermittent)."
+   },
+   {
+    "category": "diagnosis_or_finding",
+    "documented_on": "2026-08-12",
+    "evidence": "Interpretation: Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG.",
+    "flags": [],
+    "source_id": "SRC-05",
+    "status": "historical_unverified",
+    "text": "Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG."
+   }
+  ],
+  "sources": [
+   {
+    "date": "2026-08-12",
+    "doc_id": "SYN-ECG-2026-0812",
+    "file": "05_Alice_12-Lead_ECG_Report.pdf",
+    "page": 1,
+    "source_id": "SRC-05",
+    "title": "12-Lead Electrocardiogram"
+   },
+   {
+    "date": "2026-08-13",
+    "doc_id": "SYN-LAB-2026-5521",
+    "file": "02_Alice_CBC_LFT_Lab_Report.pdf",
+    "page": 1,
+    "source_id": "SRC-02",
+    "title": "Complete Blood Count & Liver Function Panel"
+   },
+   {
+    "date": "2026-08-13",
+    "doc_id": "SYN-RAD-2026-3307",
+    "file": "03_Alice_NCCT_Head_CSpine_Report.pdf",
+    "page": 1,
+    "source_id": "SRC-03",
+    "title": "Non-Contrast CT Head & Cervical Spine"
+   },
+   {
+    "date": "2026-08-14",
+    "doc_id": "SYN-DS-2026-0814",
+    "file": "01_Alice_Discharge_Summary_Trauma_Observation.pdf",
+    "page": 1,
+    "source_id": "SRC-01",
+    "title": "Inpatient Trauma Observation & Discharge Summary"
+   },
+   {
+    "date": "2026-10-21",
+    "doc_id": "SYN-OPD-2026-1042",
+    "file": "04_Alice_Asthma_OPD_Prescription.pdf",
+    "page": 1,
+    "source_id": "SRC-04",
+    "title": "Outpatient Consultation - Respiratory Clinic"
+   }
+  ],
+  "treatment_recommendations": []
+ },
+ "history_alice_summary": {
+  "access_authorized": false,
+  "allergies": [
+   {
+    "detail": "Penicillin, Aspirin (mild urticaria)",
+    "document_date": "2026-10-21",
+    "finding": "Allergies",
+    "quote": "Allergies: Penicillin, Aspirin (mild urticaria)",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   }
+  ],
+  "conflicting_information": [
+   {
+    "description": "Asthma severity differs between statements; doctor to confirm which applies",
+    "quotes": [
+     {
+      "detail": "mild intermittent asthma",
+      "document_date": "2026-10-21",
+      "finding": "mild intermittent asthma",
+      "quote": "History: Known case of mild intermittent asthma since childhood.",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "conflicting",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Mild persistent asthma",
+      "document_date": "2026-10-21",
+      "finding": "Mild persistent asthma",
+      "quote": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     }
+    ]
+   }
+  ],
+  "dataset": "abeha-synthetic-history-v1",
+  "disclaimer": "Historical information from synthetic source documents. It requires doctor verification and is not a confirmed current diagnosis, medication list or treatment advice.",
+  "display_name": "Alice Patient (Synthetic Persona)",
+  "document_summary": [
+   {
+    "key_points": [
+     {
+      "detail": "asthma",
+      "document_date": "2026-08-14",
+      "finding": "asthma",
+      "quote": "Course: NSAIDs avoided because of the recorded aspirin sensitivity and asthma. One episode of mild wheeze on day 1 settled with salbutamol inhaler.",
+      "source_doc_id": "SYN-DS-2026-0814",
+      "source_id": "SRC-01",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Paracetamol, 650 mg, Every 8 hours if pain, duration as documented: 5 days",
+      "document_date": "2026-08-14",
+      "finding": "Paracetamol",
+      "quote": "Medication: Paracetamol | 650 mg | Every 8 hours if pain | 5 days",
+      "source_doc_id": "SYN-DS-2026-0814",
+      "source_id": "SRC-01",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Salbutamol inhaler (100 mcg), 2 puffs, As needed for wheeze, duration as documented: Continue",
+      "document_date": "2026-08-14",
+      "finding": "Salbutamol inhaler (100 mcg)",
+      "quote": "Medication: Salbutamol inhaler (100 mcg) | 2 puffs | As needed for wheeze | Continue",
+      "source_doc_id": "SYN-DS-2026-0814",
+      "source_id": "SRC-01",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Povidone-iodine dressing, Topical, Once daily, duration as documented: 5 days",
+      "document_date": "2026-08-14",
+      "finding": "Povidone-iodine dressing",
+      "quote": "Medication: Povidone-iodine dressing | Topical | Once daily | 5 days",
+      "source_doc_id": "SYN-DS-2026-0814",
+      "source_id": "SRC-01",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol.",
+      "document_date": "2026-08-14",
+      "finding": "Low-speed two-wheeler fall (rider, helmeted) with brief dizz",
+      "quote": "Reason for admission: Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol.",
+      "source_doc_id": "SYN-DS-2026-0814",
+      "source_id": "SRC-01",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     }
+    ],
+    "source_id": "SRC-01"
+   },
+   {
+    "key_points": [
+     {
+      "detail": "Total leucocyte count 11.8 H x10^3/uL (reference 4.0-11.0)",
+      "document_date": "2026-08-13",
+      "finding": "Total leucocyte count",
+      "quote": "Lab: Total leucocyte count | 11.8 H | x10^3/uL | 4.0-11.0",
+      "source_doc_id": "SYN-LAB-2026-5521",
+      "source_id": "SRC-02",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits.",
+      "document_date": "2026-08-13",
+      "finding": "Mild neutrophilic leucocytosis, consistent with a post-injur",
+      "quote": "Interpretation: Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits.",
+      "source_doc_id": "SYN-LAB-2026-5521",
+      "source_id": "SRC-02",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     }
+    ],
+    "source_id": "SRC-02"
+   },
+   {
+    "key_points": [
+     {
+      "detail": "No acute intracranial abnormality.",
+      "document_date": "2026-08-13",
+      "finding": "No acute intracranial abnormality.",
+      "quote": "Impression: No acute intracranial abnormality.",
+      "source_doc_id": "SYN-RAD-2026-3307",
+      "source_id": "SRC-03",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "No cervical spine fracture or malalignment.",
+      "document_date": "2026-08-13",
+      "finding": "No cervical spine fracture or malalignment.",
+      "quote": "Impression: No cervical spine fracture or malalignment.",
+      "source_doc_id": "SYN-RAD-2026-3307",
+      "source_id": "SRC-03",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Minor right frontal scalp haematoma.",
+      "document_date": "2026-08-13",
+      "finding": "Minor right frontal scalp haematoma.",
+      "quote": "Impression: Minor right frontal scalp haematoma.",
+      "source_doc_id": "SYN-RAD-2026-3307",
+      "source_id": "SRC-03",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     }
+    ],
+    "source_id": "SRC-03"
+   },
+   {
+    "key_points": [
+     {
+      "detail": "mild intermittent asthma",
+      "document_date": "2026-10-21",
+      "finding": "mild intermittent asthma",
+      "quote": "History: Known case of mild intermittent asthma since childhood.",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "conflicting",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Mild persistent asthma",
+      "document_date": "2026-10-21",
+      "finding": "Mild persistent asthma",
+      "quote": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Budesonide inhaler, 200 mcg, 1 puff twice daily, duration as documented: Rinse mouth after use; continue 3 months",
+      "document_date": "2026-10-21",
+      "finding": "Budesonide inhaler",
+      "quote": "Medication: Budesonide inhaler | 200 mcg | 1 puff twice daily | Rinse mouth after use; continue 3 months",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Salbutamol inhaler, 100 mcg, 2 puffs, duration as documented: Only when breathless or wheezy",
+      "document_date": "2026-10-21",
+      "finding": "Salbutamol inhaler",
+      "quote": "Medication: Salbutamol inhaler | 100 mcg | 2 puffs | Only when breathless or wheezy",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Montelukast, 10 mg, 1 tablet at night, duration as documented: 30 days",
+      "document_date": "2026-10-21",
+      "finding": "Montelukast",
+      "quote": "Medication: Montelukast | 10 mg | 1 tablet at night | 30 days",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     },
+     {
+      "detail": "Mild persistent asthma (stepped up from intermittent).",
+      "document_date": "2026-10-21",
+      "finding": "Mild persistent asthma (stepped up from intermittent).",
+      "quote": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+      "source_doc_id": "SYN-OPD-2026-1042",
+      "source_id": "SRC-04",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     }
+    ],
+    "source_id": "SRC-04"
+   },
+   {
+    "key_points": [
+     {
+      "detail": "Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG.",
+      "document_date": "2026-08-12",
+      "finding": "Normal sinus rhythm. Normal axis. No acute ST-T changes. Nor",
+      "quote": "Interpretation: Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG.",
+      "source_doc_id": "SYN-ECG-2026-0812",
+      "source_id": "SRC-05",
+      "source_page": 1,
+      "status": "historical",
+      "verification_status": "source_quote_verified"
+     }
+    ],
+    "source_id": "SRC-05"
+   }
+  ],
+  "historical_conditions": [
+   {
+    "detail": "asthma",
+    "document_date": "2026-08-14",
+    "finding": "asthma",
+    "quote": "Course: NSAIDs avoided because of the recorded aspirin sensitivity and asthma. One episode of mild wheeze on day 1 settled with salbutamol inhaler.",
+    "source_doc_id": "SYN-DS-2026-0814",
+    "source_id": "SRC-01",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "mild intermittent asthma",
+    "document_date": "2026-10-21",
+    "finding": "mild intermittent asthma",
+    "quote": "History: Known case of mild intermittent asthma since childhood.",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "conflicting",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Mild persistent asthma",
+    "document_date": "2026-10-21",
+    "finding": "Mild persistent asthma",
+    "quote": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   }
+  ],
+  "human_review_required": true,
+  "important_findings": [
+   {
+    "detail": "Total leucocyte count 11.8 H x10^3/uL (reference 4.0-11.0)",
+    "document_date": "2026-08-13",
+    "finding": "Total leucocyte count",
+    "quote": "Lab: Total leucocyte count | 11.8 H | x10^3/uL | 4.0-11.0",
+    "source_doc_id": "SYN-LAB-2026-5521",
+    "source_id": "SRC-02",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol.",
+    "document_date": "2026-08-14",
+    "finding": "Low-speed two-wheeler fall (rider, helmeted) with brief dizz",
+    "quote": "Reason for admission: Low-speed two-wheeler fall (rider, helmeted) with brief dizziness, mild headache and neck stiffness. Admitted for 24-48 hour observation as per minor head-injury protocol.",
+    "source_doc_id": "SYN-DS-2026-0814",
+    "source_id": "SRC-01",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits.",
+    "document_date": "2026-08-13",
+    "finding": "Mild neutrophilic leucocytosis, consistent with a post-injur",
+    "quote": "Interpretation: Mild neutrophilic leucocytosis, consistent with a post-injury stress response. Liver function within reference limits.",
+    "source_doc_id": "SYN-LAB-2026-5521",
+    "source_id": "SRC-02",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "No acute intracranial abnormality.",
+    "document_date": "2026-08-13",
+    "finding": "No acute intracranial abnormality.",
+    "quote": "Impression: No acute intracranial abnormality.",
+    "source_doc_id": "SYN-RAD-2026-3307",
+    "source_id": "SRC-03",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "No cervical spine fracture or malalignment.",
+    "document_date": "2026-08-13",
+    "finding": "No cervical spine fracture or malalignment.",
+    "quote": "Impression: No cervical spine fracture or malalignment.",
+    "source_doc_id": "SYN-RAD-2026-3307",
+    "source_id": "SRC-03",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Minor right frontal scalp haematoma.",
+    "document_date": "2026-08-13",
+    "finding": "Minor right frontal scalp haematoma.",
+    "quote": "Impression: Minor right frontal scalp haematoma.",
+    "source_doc_id": "SYN-RAD-2026-3307",
+    "source_id": "SRC-03",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Mild persistent asthma (stepped up from intermittent).",
+    "document_date": "2026-10-21",
+    "finding": "Mild persistent asthma (stepped up from intermittent).",
+    "quote": "Diagnosis: Mild persistent asthma (stepped up from intermittent).",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG.",
+    "document_date": "2026-08-12",
+    "finding": "Normal sinus rhythm. Normal axis. No acute ST-T changes. Nor",
+    "quote": "Interpretation: Normal sinus rhythm. Normal axis. No acute ST-T changes. Normal ECG.",
+    "source_doc_id": "SYN-ECG-2026-0812",
+    "source_id": "SRC-05",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   }
+  ],
+  "medication_history": [
+   {
+    "detail": "Paracetamol, 650 mg, Every 8 hours if pain, duration as documented: 5 days",
+    "document_date": "2026-08-14",
+    "finding": "Paracetamol",
+    "quote": "Medication: Paracetamol | 650 mg | Every 8 hours if pain | 5 days",
+    "source_doc_id": "SYN-DS-2026-0814",
+    "source_id": "SRC-01",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Salbutamol inhaler (100 mcg), 2 puffs, As needed for wheeze, duration as documented: Continue",
+    "document_date": "2026-08-14",
+    "finding": "Salbutamol inhaler (100 mcg)",
+    "quote": "Medication: Salbutamol inhaler (100 mcg) | 2 puffs | As needed for wheeze | Continue",
+    "source_doc_id": "SYN-DS-2026-0814",
+    "source_id": "SRC-01",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Povidone-iodine dressing, Topical, Once daily, duration as documented: 5 days",
+    "document_date": "2026-08-14",
+    "finding": "Povidone-iodine dressing",
+    "quote": "Medication: Povidone-iodine dressing | Topical | Once daily | 5 days",
+    "source_doc_id": "SYN-DS-2026-0814",
+    "source_id": "SRC-01",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Budesonide inhaler, 200 mcg, 1 puff twice daily, duration as documented: Rinse mouth after use; continue 3 months",
+    "document_date": "2026-10-21",
+    "finding": "Budesonide inhaler",
+    "quote": "Medication: Budesonide inhaler | 200 mcg | 1 puff twice daily | Rinse mouth after use; continue 3 months",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Salbutamol inhaler, 100 mcg, 2 puffs, duration as documented: Only when breathless or wheezy",
+    "document_date": "2026-10-21",
+    "finding": "Salbutamol inhaler",
+    "quote": "Medication: Salbutamol inhaler | 100 mcg | 2 puffs | Only when breathless or wheezy",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   },
+   {
+    "detail": "Montelukast, 10 mg, 1 tablet at night, duration as documented: 30 days",
+    "document_date": "2026-10-21",
+    "finding": "Montelukast",
+    "quote": "Medication: Montelukast | 10 mg | 1 tablet at night | 30 days",
+    "source_doc_id": "SYN-OPD-2026-1042",
+    "source_id": "SRC-04",
+    "source_page": 1,
+    "status": "historical",
+    "verification_status": "source_quote_verified"
+   }
+  ],
+  "missing_information": [
+   "Immunisation history",
+   "Surgical history",
+   "Family history",
+   "Renal function (creatinine / urea)",
+   "Medication reconciliation (which medicines are current)"
+  ],
+  "model_metadata": {
+   "engine": "rule_based_fallback",
+   "fallback_reason": "disabled",
+   "inference_mode": "none",
+   "llm_used": false,
+   "model_id": null,
+   "rejected_reasons": [],
+   "revision": null
+  },
+  "patient_reference": "SYN-HX-ALICE",
+  "source_references": [
+   {
+    "date": "2026-08-12",
+    "doc_id": "SYN-ECG-2026-0812",
+    "file": "05_Alice_12-Lead_ECG_Report.pdf",
+    "page": 1,
+    "source_id": "SRC-05",
+    "title": "12-Lead Electrocardiogram"
+   },
+   {
+    "date": "2026-08-13",
+    "doc_id": "SYN-LAB-2026-5521",
+    "file": "02_Alice_CBC_LFT_Lab_Report.pdf",
+    "page": 1,
+    "source_id": "SRC-02",
+    "title": "Complete Blood Count & Liver Function Panel"
+   },
+   {
+    "date": "2026-08-13",
+    "doc_id": "SYN-RAD-2026-3307",
+    "file": "03_Alice_NCCT_Head_CSpine_Report.pdf",
+    "page": 1,
+    "source_id": "SRC-03",
+    "title": "Non-Contrast CT Head & Cervical Spine"
+   },
+   {
+    "date": "2026-08-14",
+    "doc_id": "SYN-DS-2026-0814",
+    "file": "01_Alice_Discharge_Summary_Trauma_Observation.pdf",
+    "page": 1,
+    "source_id": "SRC-01",
+    "title": "Inpatient Trauma Observation & Discharge Summary"
+   },
+   {
+    "date": "2026-10-21",
+    "doc_id": "SYN-OPD-2026-1042",
+    "file": "04_Alice_Asthma_OPD_Prescription.pdf",
+    "page": 1,
+    "source_id": "SRC-04",
+    "title": "Outpatient Consultation - Respiratory Clinic"
+   }
+  ],
+  "treatment_recommendations": []
+ },
+ "history_model_status": {
+  "enabled": false,
+  "inference_mode": "local_transformers_cpu",
+  "local_only": true,
+  "model_id": "google/medgemma-1.5-4b-it",
+  "ready": false,
+  "reason": "MedGemma is disabled (default)",
+  "revision": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b"
+ },
+ "history_patients": [
+  {
+   "display_name": "Alice Patient (Synthetic Persona)",
+   "reference": "SYN-HX-ALICE",
+   "source_count": 5
+  }
+ ],
+ "queue": {
+  "access_authorized": false,
+  "clinician_review_required": true,
+  "dataset": "abeha-synthetic-queue-v1",
+  "entries": [
+   {
+    "arrival_time": "2026-11-10T10:05:00+05:30",
+    "chief_complaint": "Unresponsive after road traffic collision (synthetic)",
+    "queue_position": 1,
+    "reference": "SYN-ED-004",
+    "risk": {
+     "access_authorized": false,
+     "assessed_at": "2026-11-10T04:45:00Z",
+     "baseline_score": 5.0,
+     "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+     "factors": [
+      {
+       "contribution": 25.0,
+       "explanation": "Synthetic oxygen saturation 80%",
+       "feature": "oxygen_deficit"
+      },
+      {
+       "contribution": 20.0,
+       "explanation": "Synthetic consciousness indicator: unresponsive",
+       "feature": "unconscious"
+      },
+      {
+       "contribution": 10.5,
+       "explanation": "Synthetic systolic pressure 65 mmHg",
+       "feature": "pressure_deficit"
+      },
+      {
+       "contribution": 10.0,
+       "explanation": "Synthetic heart rate 160/min",
+       "feature": "pulse_deviation"
+      },
+      {
+       "contribution": 10.0,
+       "explanation": "Synthetic injury severity 3/3",
+       "feature": "injury_severity"
+      },
+      {
+       "contribution": 5.0,
+       "explanation": "Synthetic history risk indicators 3/3",
+       "feature": "history_risk_count"
+      },
+      {
+       "contribution": 5.0,
+       "explanation": "Synthetic context: trauma",
+       "feature": "context"
+      },
+      {
+       "contribution": 1.67,
+       "explanation": "Synthetic age context 75 years",
+       "feature": "age_context"
+      }
+     ],
+     "input_assessment": {
+      "access_authorized": false,
+      "clinical_validation": "none",
+      "fields_at_validation_limit": [],
+      "heart_rate_context": "not_provided",
+      "heart_rate_reference": "fixed_80_bpm_all_ages",
+      "human_clinical_assessment_required": true,
+      "model_limitations": [
+       "synthetic_formula_labels",
+       "no_clinical_validation",
+       "heart_rate_reference_fixed_80_all_ages",
+       "heart_rate_context_not_used_in_score",
+       "high_systolic_pressure_not_scored"
+      ],
+      "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+      "review_reasons": [
+       "heart_rate_context_not_provided"
+      ],
+      "saturated_features": [],
+      "status": "input_review_recommended",
+      "zero_contribution_features": []
+     },
+     "model_version": "synthetic-linear-v1-seed42",
+     "priority": "critical",
+     "risk_score": 92.17
+    }
+   },
+   {
+    "arrival_time": "2026-11-10T09:40:00+05:30",
+    "chief_complaint": "Breathlessness and fever after transfer (synthetic)",
+    "queue_position": 2,
+    "reference": "SYN-ED-002",
+    "risk": {
+     "access_authorized": false,
+     "assessed_at": "2026-11-10T04:45:00Z",
+     "baseline_score": 5.0,
+     "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+     "factors": [
+      {
+       "contribution": 8.33,
+       "explanation": "Synthetic oxygen saturation 90%",
+       "feature": "oxygen_deficit"
+      },
+      {
+       "contribution": 6.67,
+       "explanation": "Synthetic injury severity 2/3",
+       "feature": "injury_severity"
+      },
+      {
+       "contribution": 4.37,
+       "explanation": "Synthetic heart rate 115/min",
+       "feature": "pulse_deviation"
+      },
+      {
+       "contribution": 3.33,
+       "explanation": "Synthetic history risk indicators 2/3",
+       "feature": "history_risk_count"
+      },
+      {
+       "contribution": 2.5,
+       "explanation": "Synthetic context: transfer",
+       "feature": "context"
+      },
+      {
+       "contribution": 1.5,
+       "explanation": "Synthetic systolic pressure 95 mmHg",
+       "feature": "pressure_deficit"
+      }
+     ],
+     "input_assessment": {
+      "access_authorized": false,
+      "clinical_validation": "none",
+      "fields_at_validation_limit": [],
+      "heart_rate_context": "not_provided",
+      "heart_rate_reference": "fixed_80_bpm_all_ages",
+      "human_clinical_assessment_required": true,
+      "model_limitations": [
+       "synthetic_formula_labels",
+       "no_clinical_validation",
+       "heart_rate_reference_fixed_80_all_ages",
+       "heart_rate_context_not_used_in_score",
+       "high_systolic_pressure_not_scored"
+      ],
+      "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+      "review_reasons": [
+       "heart_rate_context_not_provided"
+      ],
+      "saturated_features": [],
+      "status": "input_review_recommended",
+      "zero_contribution_features": [
+       "unconscious",
+       "age_context"
+      ]
+     },
+     "model_version": "synthetic-linear-v1-seed42",
+     "priority": "moderate",
+     "risk_score": 31.71
+    }
+   },
+   {
+    "arrival_time": "2026-11-10T10:12:00+05:30",
+    "chief_complaint": "Chest discomfort and dizziness (synthetic)",
+    "queue_position": 3,
+    "reference": "SYN-ED-005",
+    "risk": {
+     "access_authorized": false,
+     "assessed_at": "2026-11-10T04:45:00Z",
+     "baseline_score": 5.0,
+     "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+     "factors": [
+      {
+       "contribution": 10.0,
+       "explanation": "Synthetic oxygen saturation 89%",
+       "feature": "oxygen_deficit"
+      },
+      {
+       "contribution": 6.0,
+       "explanation": "Synthetic heart rate 128/min",
+       "feature": "pulse_deviation"
+      },
+      {
+       "contribution": 5.0,
+       "explanation": "Synthetic history risk indicators 3/3",
+       "feature": "history_risk_count"
+      },
+      {
+       "contribution": 3.6,
+       "explanation": "Synthetic systolic pressure 88 mmHg",
+       "feature": "pressure_deficit"
+      },
+      {
+       "contribution": 0.33,
+       "explanation": "Synthetic age context 67 years",
+       "feature": "age_context"
+      }
+     ],
+     "input_assessment": {
+      "access_authorized": false,
+      "clinical_validation": "none",
+      "fields_at_validation_limit": [],
+      "heart_rate_context": "not_provided",
+      "heart_rate_reference": "fixed_80_bpm_all_ages",
+      "human_clinical_assessment_required": true,
+      "model_limitations": [
+       "synthetic_formula_labels",
+       "no_clinical_validation",
+       "heart_rate_reference_fixed_80_all_ages",
+       "heart_rate_context_not_used_in_score",
+       "high_systolic_pressure_not_scored"
+      ],
+      "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+      "review_reasons": [
+       "heart_rate_context_not_provided"
+      ],
+      "saturated_features": [],
+      "status": "input_review_recommended",
+      "zero_contribution_features": [
+       "unconscious",
+       "injury_severity",
+       "context"
+      ]
+     },
+     "model_version": "synthetic-linear-v1-seed42",
+     "priority": "moderate",
+     "risk_score": 29.93
+    }
+   },
+   {
+    "arrival_time": "2026-11-10T09:55:00+05:30",
+    "chief_complaint": "Fall with wrist pain, identifiers conflicting (synthetic)",
+    "queue_position": 4,
+    "reference": "SYN-ED-003",
+    "risk": {
+     "access_authorized": false,
+     "assessed_at": "2026-11-10T04:45:00Z",
+     "baseline_score": 5.0,
+     "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+     "factors": [
+      {
+       "contribution": 3.33,
+       "explanation": "Synthetic injury severity 1/3",
+       "feature": "injury_severity"
+      },
+      {
+       "contribution": 3.12,
+       "explanation": "Synthetic heart rate 105/min",
+       "feature": "pulse_deviation"
+      },
+      {
+       "contribution": 2.5,
+       "explanation": "Synthetic context: transfer",
+       "feature": "context"
+      },
+      {
+       "contribution": 1.67,
+       "explanation": "Synthetic oxygen saturation 94%",
+       "feature": "oxygen_deficit"
+      },
+      {
+       "contribution": 1.67,
+       "explanation": "Synthetic history risk indicators 1/3",
+       "feature": "history_risk_count"
+      }
+     ],
+     "input_assessment": {
+      "access_authorized": false,
+      "clinical_validation": "none",
+      "fields_at_validation_limit": [],
+      "heart_rate_context": "not_provided",
+      "heart_rate_reference": "fixed_80_bpm_all_ages",
+      "human_clinical_assessment_required": true,
+      "model_limitations": [
+       "synthetic_formula_labels",
+       "no_clinical_validation",
+       "heart_rate_reference_fixed_80_all_ages",
+       "heart_rate_context_not_used_in_score",
+       "high_systolic_pressure_not_scored"
+      ],
+      "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+      "review_reasons": [
+       "heart_rate_context_not_provided"
+      ],
+      "saturated_features": [],
+      "status": "input_review_recommended",
+      "zero_contribution_features": [
+       "pressure_deficit",
+       "unconscious",
+       "age_context"
+      ]
+     },
+     "model_version": "synthetic-linear-v1-seed42",
+     "priority": "low",
+     "risk_score": 17.29
+    }
+   },
+   {
+    "arrival_time": "2026-11-10T09:10:00+05:30",
+    "chief_complaint": "Inter-facility transfer, stable on arrival (synthetic)",
+    "queue_position": 5,
+    "reference": "SYN-ED-001",
+    "risk": {
+     "access_authorized": false,
+     "assessed_at": "2026-11-10T04:45:00Z",
+     "baseline_score": 5.0,
+     "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+     "factors": [],
+     "input_assessment": {
+      "access_authorized": false,
+      "clinical_validation": "none",
+      "fields_at_validation_limit": [],
+      "heart_rate_context": "not_provided",
+      "heart_rate_reference": "fixed_80_bpm_all_ages",
+      "human_clinical_assessment_required": true,
+      "model_limitations": [
+       "synthetic_formula_labels",
+       "no_clinical_validation",
+       "heart_rate_reference_fixed_80_all_ages",
+       "heart_rate_context_not_used_in_score",
+       "high_systolic_pressure_not_scored"
+      ],
+      "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+      "review_reasons": [
+       "heart_rate_context_not_provided"
+      ],
+      "saturated_features": [],
+      "status": "input_review_recommended",
+      "zero_contribution_features": [
+       "oxygen_deficit",
+       "pulse_deviation",
+       "pressure_deficit",
+       "unconscious",
+       "injury_severity",
+       "history_risk_count",
+       "context",
+       "age_context"
+      ]
+     },
+     "model_version": "synthetic-linear-v1-seed42",
+     "priority": "low",
+     "risk_score": 5.0
+    }
+   },
+   {
+    "arrival_time": "2026-11-10T10:20:00+05:30",
+    "chief_complaint": "Minor laceration, walked in (synthetic)",
+    "queue_position": 6,
+    "reference": "SYN-ED-006",
+    "risk": {
+     "access_authorized": false,
+     "assessed_at": "2026-11-10T04:45:00Z",
+     "baseline_score": 5.0,
+     "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+     "factors": [],
+     "input_assessment": {
+      "access_authorized": false,
+      "clinical_validation": "none",
+      "fields_at_validation_limit": [],
+      "heart_rate_context": "not_provided",
+      "heart_rate_reference": "fixed_80_bpm_all_ages",
+      "human_clinical_assessment_required": true,
+      "model_limitations": [
+       "synthetic_formula_labels",
+       "no_clinical_validation",
+       "heart_rate_reference_fixed_80_all_ages",
+       "heart_rate_context_not_used_in_score",
+       "high_systolic_pressure_not_scored"
+      ],
+      "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+      "review_reasons": [
+       "heart_rate_context_not_provided"
+      ],
+      "saturated_features": [],
+      "status": "input_review_recommended",
+      "zero_contribution_features": [
+       "oxygen_deficit",
+       "pulse_deviation",
+       "pressure_deficit",
+       "unconscious",
+       "injury_severity",
+       "history_risk_count",
+       "context",
+       "age_context"
+      ]
+     },
+     "model_version": "synthetic-linear-v1-seed42",
+     "priority": "low",
+     "risk_score": 5.0
+    }
+   }
+  ],
+  "label": "Experimental AI-assisted queue suggestion — synthetic model, not clinically validated.",
+  "sort_policy": "synthetic_risk_score_desc_then_arrival_then_reference"
+ }
+}

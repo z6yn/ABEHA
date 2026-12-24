@@ -1,0 +1,89 @@
+# ABEHA Phase 7K — 008 SQL suite re-run (rolled back)
+# Date: 2026-11-10T14:45:33+05:30
+       set_config        
+-------------------------
+ {"role":"service_role"}
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+                                 set_config                                 
+----------------------------------------------------------------------------
+ {"sub" : "22222222-2222-4222-a222-000000000004", "role" : "authenticated"}
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+                                 set_config                                 
+----------------------------------------------------------------------------
+ {"sub" : "22222222-2222-4222-a222-000000000005", "role" : "authenticated"}
+(1 row)
+
+ n  | status |                                          name                                           |                                                    details                                                     
+----+--------+-----------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------
+  1 | PASS   | ordinary doctor without emergency permission denied                                     | {"reason": "actor_not_authorized_emergency_personnel", "status": "denied"}
+  2 | PASS   | admin cannot impersonate emergency personnel                                            | {"reason": "actor_not_authorized_emergency_personnel", "status": "denied"}
+  3 | PASS   | emergency role without explicit permission denied                                       | {"reason": "actor_not_authorized_emergency_personnel", "status": "denied"}
+  4 | PASS   | disabled actor permission denied                                                        | {"reason": "actor_not_authorized_emergency_personnel", "status": "denied"}
+  5 | PASS   | missing emergency reason code denied                                                    | {"reason": "missing_or_invalid_reason_code", "status": "denied"}
+  6 | PASS   | missing/short justification denied                                                      | {"reason": "missing_or_insufficient_justification", "status": "denied"}
+  7 | PASS   | over-broad scope (more than 3 types) denied                                             | {"reason": "invalid_scope", "status": "denied"}
+  8 | PASS   | contact pathway without verified contact denied                                         | {"reason": "contact_not_verified", "status": "denied"}
+  9 | PASS   | unconfirmed identity denied                                                             | {"reason": "identity_not_confirmed", "status": "denied"}
+ 10 | PASS   | tampered / unknown patient id denied                                                    | {"reason": "patient_not_identified", "status": "denied"}
+ 11 | PASS   | all 10 denials persisted as request_denied audit rows                                   | 
+ 12 | PASS   | valid request is pending, not approved                                                  | {"status": "pending", "request_id": "00a0d7d5-10fc-4501-a02c-78ebd56e29ea"}
+ 13 | PASS   | feature flag off: authorization denied and request rejected                             | {"reason": "emergency_access_disabled", "status": "denied"}
+ 14 | PASS   | another actor cannot authorize someone else's request                                   | {"reason": "actor_is_not_requester", "status": "denied"}
+ 15 | PASS   | valid break-glass grant: active, <=60 min, review required, break_glass_invoked audited | {"scope": ["lab_report"], "status": "granted", "expires_at": "2026-11-10T09:45:20.123784+00:00"}
+ 16 | PASS   | replayed authorization denied (not pending)                                             | {"reason": "request_not_pending", "status": "denied"}
+ 17 | PASS   | in-scope record access granted; record metadata excludes cid/key                        | {"record": {"id": "44444444-4444-4444-a444-000000000001", "tags": ["trauma", "hematology", "cbc", "synthetic"]
+ 18 | PASS   | out-of-scope record denied                                                              | {"reason": "record_out_of_scope", "status": "denied"}
+ 19 | PASS   | grant cannot be used by another actor                                                   | {"reason": "actor_is_not_grant_holder", "status": "denied"}
+ 20 | PASS   | feature flag off blocks record access even with a grant                                 | {"reason": "emergency_access_disabled", "status": "denied"}
+ 21 | PASS   | permission withdrawn mid-grant blocks access                                            | {"reason": "actor_permission_no_longer_valid", "status": "denied"}
+ 22 | PASS   | record of a different patient denied                                                    | {"reason": "record_not_for_this_patient", "status": "denied"}
+ 23 | PASS   | unrelated doctor cannot revoke                                                          | {"reason": "not_holder_or_admin", "status": "denied"}
+ 24 | PASS   | holder revokes: closed_at, closed_by and reason recorded                                | {"status": "revoked"}
+ 25 | PASS   | access after revocation denied                                                          | {"reason": "grant_revoked", "status": "denied"}
+ 26 | PASS   | access after expiry denied (no silent extension)                                        | {"reason": "grant_not_active_or_expired", "status": "denied"}
+ 27 | PASS   | expiry sweep marks grant expired and audits grant_expired                               | {"expired": 1}
+ 28 | PASS   | contact OTP event audited as non-authorization                                          | 
+ 29 | PASS   | unsupported OTP audit event rejected                                                    | Invalid: unsupported OTP audit event
+ 30 | PASS   | audit rows are append-only (even for privileged roles)                                  | Emergency access audit records are append-only
+ 31 | PASS   | record access wrote access_logs + a PENDING outbox job; no blockchain transaction       | 
+ 32 | PASS   | audit detail never contains a 6-digit code or key material                              | 
+ 33 | PASS   | authenticated client cannot call v2 RPCs directly                                       | permission denied for function rpc_emergency_v2_create_request
+ 34 | PASS   | authenticated client can no longer call the 004 request RPC directly                    | permission denied for function rpc_request_emergency_access
+ 35 | PASS   | authenticated client cannot write emergency audit directly                              | permission denied for table emergency_access_audit
+ 36 | PASS   | doctor sees only own audit rows (RLS)                                                   | 
+ 37 | PASS   | admin reads all emergency audit rows (RLS)                                              | 
+(37 rows)
+
+ passed | failed 
+--------+--------
+     37 |      0
+(1 row)
+
+# Exit code: 0

@@ -1,0 +1,1254 @@
+{
+  "generator": "ai-service/evaluation/contract_fixtures.py",
+  "identity": {
+    "abha_dob_one_day_off": {
+      "request": {
+        "date_of_birth": "1960-09-04",
+        "simulated_abha": "SIM-ABEHA-0003"
+      },
+      "response": {
+        "access_authorized": false,
+        "algorithm_version": "weighted-indel-v1",
+        "ambiguous": true,
+        "candidates": [
+          {
+            "ambiguous": true,
+            "candidate_reference": "SYN-P003",
+            "conflicting_fields": [
+              "date_of_birth"
+            ],
+            "display_name": "Demo Meera Rao",
+            "explanation": "simulated_abha: 100% field similarity; date_of_birth: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "simulated_abha"
+            ],
+            "missing_fields": [
+              "name",
+              "mobile",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 37.5
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P001",
+            "conflicting_fields": [
+              "simulated_abha",
+              "date_of_birth"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "simulated_abha: 0% field similarity; date_of_birth: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "mobile",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P002",
+            "conflicting_fields": [
+              "simulated_abha",
+              "date_of_birth"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "simulated_abha: 0% field similarity; date_of_birth: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "mobile",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P004",
+            "conflicting_fields": [
+              "simulated_abha",
+              "date_of_birth"
+            ],
+            "display_name": "Demo Dev Menon",
+            "explanation": "simulated_abha: 0% field similarity; date_of_birth: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "mobile",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          }
+        ],
+        "confirmation_assessment": {
+          "access_authorized": false,
+          "assessed_candidate_reference": "SYN-P003",
+          "human_confirmation_required": true,
+          "identity_verified": false,
+          "note": "Strong identifier support is not identity verification. A human must confirm identity before any consequential action; no consent, record access or emergency access is granted.",
+          "policy_version": "strong-identifier-v1",
+          "review_reasons": [
+            "supplied_field_conflict",
+            "ranking_ambiguous",
+            "ranking_low_confidence"
+          ],
+          "status": "human_review_required",
+          "supporting_identifiers": []
+        },
+        "dataset": "abeha-synthetic-v1",
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "human_confirmation_required": true,
+        "low_confidence": true
+      }
+    },
+    "demo_ambiguous": {
+      "request": {
+        "name": "Demo Arjun Nair"
+      },
+      "response": {
+        "access_authorized": false,
+        "algorithm_version": "weighted-indel-v1",
+        "ambiguous": true,
+        "candidates": [
+          {
+            "ambiguous": true,
+            "candidate_reference": "SYN-P001",
+            "conflicting_fields": [],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "name: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "name"
+            ],
+            "missing_fields": [
+              "mobile",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 65.0
+          },
+          {
+            "ambiguous": true,
+            "candidate_reference": "SYN-P002",
+            "conflicting_fields": [],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "name: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "name"
+            ],
+            "missing_fields": [
+              "mobile",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 65.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P003",
+            "conflicting_fields": [],
+            "display_name": "Demo Meera Rao",
+            "explanation": "name: 55% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "mobile",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 35.86
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P004",
+            "conflicting_fields": [],
+            "display_name": "Demo Dev Menon",
+            "explanation": "name: 48% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "mobile",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 31.38
+          }
+        ],
+        "confirmation_assessment": {
+          "access_authorized": false,
+          "assessed_candidate_reference": "SYN-P001",
+          "human_confirmation_required": true,
+          "identity_verified": false,
+          "note": "Strong identifier support is not identity verification. A human must confirm identity before any consequential action; no consent, record access or emergency access is granted.",
+          "policy_version": "strong-identifier-v1",
+          "review_reasons": [
+            "no_strong_identifier_supplied",
+            "ranking_ambiguous"
+          ],
+          "status": "human_review_required",
+          "supporting_identifiers": []
+        },
+        "dataset": "abeha-synthetic-v1",
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "human_confirmation_required": true,
+        "low_confidence": false
+      }
+    },
+    "demo_conflict": {
+      "request": {
+        "mobile": "0000001003",
+        "simulated_abha": "SIM-ABEHA-0001"
+      },
+      "response": {
+        "access_authorized": false,
+        "algorithm_version": "weighted-indel-v1",
+        "ambiguous": true,
+        "candidates": [
+          {
+            "ambiguous": true,
+            "candidate_reference": "SYN-P001",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "mobile: 0% field similarity; simulated_abha: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "simulated_abha"
+            ],
+            "missing_fields": [
+              "name",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 30.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P003",
+            "conflicting_fields": [
+              "simulated_abha"
+            ],
+            "display_name": "Demo Meera Rao",
+            "explanation": "mobile: 100% field similarity; simulated_abha: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "mobile"
+            ],
+            "missing_fields": [
+              "name",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 20.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P002",
+            "conflicting_fields": [
+              "mobile",
+              "simulated_abha"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "mobile: 0% field similarity; simulated_abha: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P004",
+            "conflicting_fields": [
+              "mobile",
+              "simulated_abha"
+            ],
+            "display_name": "Demo Dev Menon",
+            "explanation": "mobile: 0% field similarity; simulated_abha: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          }
+        ],
+        "confirmation_assessment": {
+          "access_authorized": false,
+          "assessed_candidate_reference": "SYN-P001",
+          "human_confirmation_required": true,
+          "identity_verified": false,
+          "note": "Strong identifier support is not identity verification. A human must confirm identity before any consequential action; no consent, record access or emergency access is granted.",
+          "policy_version": "strong-identifier-v1",
+          "review_reasons": [
+            "strong_identifier_mismatch",
+            "supplied_field_conflict",
+            "ranking_ambiguous",
+            "ranking_low_confidence"
+          ],
+          "status": "human_review_required",
+          "supporting_identifiers": []
+        },
+        "dataset": "abeha-synthetic-v1",
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "human_confirmation_required": true,
+        "low_confidence": true
+      }
+    },
+    "demo_partial": {
+      "request": {
+        "city": "Kannur",
+        "mobile": "0000001xx3",
+        "name": "Demo Meera Ra"
+      },
+      "response": {
+        "access_authorized": false,
+        "algorithm_version": "weighted-indel-v1",
+        "ambiguous": false,
+        "candidates": [
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P003",
+            "conflicting_fields": [],
+            "display_name": "Demo Meera Rao",
+            "explanation": "name: 96% field similarity; mobile: 80% field similarity; city: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "name",
+              "mobile",
+              "city"
+            ],
+            "missing_fields": [
+              "simulated_abha",
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 75.7
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P001",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "name: 57% field similarity; mobile: 0% field similarity; city: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "city"
+            ],
+            "missing_fields": [
+              "simulated_abha",
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 14.48
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P002",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "name: 57% field similarity; mobile: 0% field similarity; city: 53% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "simulated_abha",
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 12.95
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P004",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Dev Menon",
+            "explanation": "name: 52% field similarity; mobile: 0% field similarity; city: 53% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "simulated_abha",
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 11.91
+          }
+        ],
+        "confirmation_assessment": {
+          "access_authorized": false,
+          "assessed_candidate_reference": "SYN-P003",
+          "human_confirmation_required": true,
+          "identity_verified": false,
+          "note": "Strong identifier support is not identity verification. A human must confirm identity before any consequential action; no consent, record access or emergency access is granted.",
+          "policy_version": "strong-identifier-v1",
+          "review_reasons": [
+            "no_strong_identifier_supplied"
+          ],
+          "status": "human_review_required",
+          "supporting_identifiers": []
+        },
+        "dataset": "abeha-synthetic-v1",
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "human_confirmation_required": true,
+        "low_confidence": false
+      }
+    },
+    "demo_stable": {
+      "request": {
+        "city": "Mangaluru",
+        "mobile": "0000001004",
+        "name": "Demo Dev Menon",
+        "simulated_abha": "SIM-ABEHA-0004"
+      },
+      "response": {
+        "access_authorized": false,
+        "algorithm_version": "weighted-indel-v1",
+        "ambiguous": false,
+        "candidates": [
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P004",
+            "conflicting_fields": [],
+            "display_name": "Demo Dev Menon",
+            "explanation": "name: 100% field similarity; mobile: 100% field similarity; simulated_abha: 100% field similarity; city: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "name",
+              "mobile",
+              "simulated_abha",
+              "city"
+            ],
+            "missing_fields": [
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 100.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P003",
+            "conflicting_fields": [
+              "mobile",
+              "simulated_abha"
+            ],
+            "display_name": "Demo Meera Rao",
+            "explanation": "name: 57% field similarity; mobile: 0% field similarity; simulated_abha: 0% field similarity; city: 53% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 9.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P002",
+            "conflicting_fields": [
+              "mobile",
+              "simulated_abha"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "name: 48% field similarity; mobile: 0% field similarity; simulated_abha: 0% field similarity; city: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "city"
+            ],
+            "missing_fields": [
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 8.86
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P001",
+            "conflicting_fields": [
+              "mobile",
+              "simulated_abha"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "name: 48% field similarity; mobile: 0% field similarity; simulated_abha: 0% field similarity; city: 53% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "date_of_birth",
+              "gender"
+            ],
+            "similarity_score": 7.8
+          }
+        ],
+        "confirmation_assessment": {
+          "access_authorized": false,
+          "assessed_candidate_reference": "SYN-P004",
+          "human_confirmation_required": true,
+          "identity_verified": false,
+          "note": "Strong identifier support is not identity verification. A human must confirm identity before any consequential action; no consent, record access or emergency access is granted.",
+          "policy_version": "strong-identifier-v1",
+          "review_reasons": [],
+          "status": "strongly_supported",
+          "supporting_identifiers": [
+            "simulated_abha",
+            "mobile"
+          ]
+        },
+        "dataset": "abeha-synthetic-v1",
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "human_confirmation_required": true,
+        "low_confidence": false
+      }
+    },
+    "exact_mobile_only": {
+      "request": {
+        "mobile": "0000001004"
+      },
+      "response": {
+        "access_authorized": false,
+        "algorithm_version": "weighted-indel-v1",
+        "ambiguous": false,
+        "candidates": [
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P004",
+            "conflicting_fields": [],
+            "display_name": "Demo Dev Menon",
+            "explanation": "mobile: 100% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [
+              "mobile"
+            ],
+            "missing_fields": [
+              "name",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 100.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P001",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "mobile: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P002",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Arjun Nair",
+            "explanation": "mobile: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          },
+          {
+            "ambiguous": false,
+            "candidate_reference": "SYN-P003",
+            "conflicting_fields": [
+              "mobile"
+            ],
+            "display_name": "Demo Meera Rao",
+            "explanation": "mobile: 0% field similarity. Similarity is not a probability or identity confirmation.",
+            "matched_fields": [],
+            "missing_fields": [
+              "name",
+              "simulated_abha",
+              "date_of_birth",
+              "gender",
+              "city"
+            ],
+            "similarity_score": 0.0
+          }
+        ],
+        "confirmation_assessment": {
+          "access_authorized": false,
+          "assessed_candidate_reference": "SYN-P004",
+          "human_confirmation_required": true,
+          "identity_verified": false,
+          "note": "Strong identifier support is not identity verification. A human must confirm identity before any consequential action; no consent, record access or emergency access is granted.",
+          "policy_version": "strong-identifier-v1",
+          "review_reasons": [],
+          "status": "strongly_supported",
+          "supporting_identifiers": [
+            "mobile"
+          ]
+        },
+        "dataset": "abeha-synthetic-v1",
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "human_confirmation_required": true,
+        "low_confidence": false
+      }
+    }
+  },
+  "risk": {
+    "child_age_3": {
+      "request": {
+        "age": 3,
+        "context": "other",
+        "heart_rate": 120,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 5.0,
+            "explanation": "Synthetic heart rate 120/min",
+            "feature": "pulse_deviation"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "not_provided",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_context_not_provided",
+            "heart_rate_reference_not_age_adjusted"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": [
+            "oxygen_deficit",
+            "pressure_deficit",
+            "unconscious",
+            "injury_severity",
+            "history_risk_count",
+            "context",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "low",
+        "risk_score": 10.0
+      }
+    },
+    "demo_ambiguous": {
+      "request": {
+        "age": 75,
+        "context": "trauma",
+        "heart_rate": 160,
+        "history_risk_count": 3,
+        "injury_severity": 3,
+        "oxygen_saturation": 80,
+        "systolic_bp": 65,
+        "unconscious": true
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 25.0,
+            "explanation": "Synthetic oxygen saturation 80%",
+            "feature": "oxygen_deficit"
+          },
+          {
+            "contribution": 20.0,
+            "explanation": "Synthetic consciousness indicator: unresponsive",
+            "feature": "unconscious"
+          },
+          {
+            "contribution": 10.5,
+            "explanation": "Synthetic systolic pressure 65 mmHg",
+            "feature": "pressure_deficit"
+          },
+          {
+            "contribution": 10.0,
+            "explanation": "Synthetic heart rate 160/min",
+            "feature": "pulse_deviation"
+          },
+          {
+            "contribution": 10.0,
+            "explanation": "Synthetic injury severity 3/3",
+            "feature": "injury_severity"
+          },
+          {
+            "contribution": 5.0,
+            "explanation": "Synthetic history risk indicators 3/3",
+            "feature": "history_risk_count"
+          },
+          {
+            "contribution": 5.0,
+            "explanation": "Synthetic context: trauma",
+            "feature": "context"
+          },
+          {
+            "contribution": 1.67,
+            "explanation": "Synthetic age context 75 years",
+            "feature": "age_context"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "not_provided",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_context_not_provided"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": []
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "critical",
+        "risk_score": 92.17
+      }
+    },
+    "demo_conflict": {
+      "request": {
+        "age": 50,
+        "context": "transfer",
+        "heart_rate": 105,
+        "history_risk_count": 1,
+        "injury_severity": 1,
+        "oxygen_saturation": 94,
+        "systolic_bp": 100,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 3.33,
+            "explanation": "Synthetic injury severity 1/3",
+            "feature": "injury_severity"
+          },
+          {
+            "contribution": 3.12,
+            "explanation": "Synthetic heart rate 105/min",
+            "feature": "pulse_deviation"
+          },
+          {
+            "contribution": 2.5,
+            "explanation": "Synthetic context: transfer",
+            "feature": "context"
+          },
+          {
+            "contribution": 1.67,
+            "explanation": "Synthetic oxygen saturation 94%",
+            "feature": "oxygen_deficit"
+          },
+          {
+            "contribution": 1.67,
+            "explanation": "Synthetic history risk indicators 1/3",
+            "feature": "history_risk_count"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "not_provided",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_context_not_provided"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": [
+            "pressure_deficit",
+            "unconscious",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "low",
+        "risk_score": 17.29
+      }
+    },
+    "demo_partial": {
+      "request": {
+        "age": 58,
+        "context": "transfer",
+        "heart_rate": 115,
+        "history_risk_count": 2,
+        "injury_severity": 2,
+        "oxygen_saturation": 90,
+        "systolic_bp": 95,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 8.33,
+            "explanation": "Synthetic oxygen saturation 90%",
+            "feature": "oxygen_deficit"
+          },
+          {
+            "contribution": 6.67,
+            "explanation": "Synthetic injury severity 2/3",
+            "feature": "injury_severity"
+          },
+          {
+            "contribution": 4.37,
+            "explanation": "Synthetic heart rate 115/min",
+            "feature": "pulse_deviation"
+          },
+          {
+            "contribution": 3.33,
+            "explanation": "Synthetic history risk indicators 2/3",
+            "feature": "history_risk_count"
+          },
+          {
+            "contribution": 2.5,
+            "explanation": "Synthetic context: transfer",
+            "feature": "context"
+          },
+          {
+            "contribution": 1.5,
+            "explanation": "Synthetic systolic pressure 95 mmHg",
+            "feature": "pressure_deficit"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "not_provided",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_context_not_provided"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": [
+            "unconscious",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "moderate",
+        "risk_score": 31.71
+      }
+    },
+    "demo_stable": {
+      "request": {
+        "age": 28,
+        "context": "other",
+        "heart_rate": 80,
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "not_provided",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_context_not_provided"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": [
+            "oxygen_deficit",
+            "pulse_deviation",
+            "pressure_deficit",
+            "unconscious",
+            "injury_severity",
+            "history_risk_count",
+            "context",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "low",
+        "risk_score": 5.0
+      }
+    },
+    "no_configured_flags": {
+      "request": {
+        "age": 40,
+        "context": "other",
+        "heart_rate": 80,
+        "heart_rate_context": "resting",
+        "history_risk_count": 0,
+        "injury_severity": 0,
+        "oxygen_saturation": 98,
+        "systolic_bp": 120,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "resting",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [],
+          "saturated_features": [],
+          "status": "no_input_flags",
+          "zero_contribution_features": [
+            "oxygen_deficit",
+            "pulse_deviation",
+            "pressure_deficit",
+            "unconscious",
+            "injury_severity",
+            "history_risk_count",
+            "context",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "low",
+        "risk_score": 5.0
+      }
+    },
+    "partial_after_activity": {
+      "request": {
+        "age": 58,
+        "context": "transfer",
+        "heart_rate": 115,
+        "heart_rate_context": "after_activity",
+        "history_risk_count": 2,
+        "injury_severity": 2,
+        "oxygen_saturation": 90,
+        "systolic_bp": 95,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 8.33,
+            "explanation": "Synthetic oxygen saturation 90%",
+            "feature": "oxygen_deficit"
+          },
+          {
+            "contribution": 6.67,
+            "explanation": "Synthetic injury severity 2/3",
+            "feature": "injury_severity"
+          },
+          {
+            "contribution": 4.37,
+            "explanation": "Synthetic heart rate 115/min",
+            "feature": "pulse_deviation"
+          },
+          {
+            "contribution": 3.33,
+            "explanation": "Synthetic history risk indicators 2/3",
+            "feature": "history_risk_count"
+          },
+          {
+            "contribution": 2.5,
+            "explanation": "Synthetic context: transfer",
+            "feature": "context"
+          },
+          {
+            "contribution": 1.5,
+            "explanation": "Synthetic systolic pressure 95 mmHg",
+            "feature": "pressure_deficit"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "after_activity",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_after_activity"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": [
+            "unconscious",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "moderate",
+        "risk_score": 31.71
+      }
+    },
+    "partial_resting": {
+      "request": {
+        "age": 58,
+        "context": "transfer",
+        "heart_rate": 115,
+        "heart_rate_context": "resting",
+        "history_risk_count": 2,
+        "injury_severity": 2,
+        "oxygen_saturation": 90,
+        "systolic_bp": 95,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 8.33,
+            "explanation": "Synthetic oxygen saturation 90%",
+            "feature": "oxygen_deficit"
+          },
+          {
+            "contribution": 6.67,
+            "explanation": "Synthetic injury severity 2/3",
+            "feature": "injury_severity"
+          },
+          {
+            "contribution": 4.37,
+            "explanation": "Synthetic heart rate 115/min",
+            "feature": "pulse_deviation"
+          },
+          {
+            "contribution": 3.33,
+            "explanation": "Synthetic history risk indicators 2/3",
+            "feature": "history_risk_count"
+          },
+          {
+            "contribution": 2.5,
+            "explanation": "Synthetic context: transfer",
+            "feature": "context"
+          },
+          {
+            "contribution": 1.5,
+            "explanation": "Synthetic systolic pressure 95 mmHg",
+            "feature": "pressure_deficit"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "resting",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [],
+          "saturated_features": [],
+          "status": "no_input_flags",
+          "zero_contribution_features": [
+            "unconscious",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "moderate",
+        "risk_score": 31.71
+      }
+    },
+    "partial_unknown": {
+      "request": {
+        "age": 58,
+        "context": "transfer",
+        "heart_rate": 115,
+        "heart_rate_context": "unknown",
+        "history_risk_count": 2,
+        "injury_severity": 2,
+        "oxygen_saturation": 90,
+        "systolic_bp": 95,
+        "unconscious": false
+      },
+      "response": {
+        "access_authorized": false,
+        "assessed_at": "2026-11-01T00:00:00Z",
+        "baseline_score": 5.0,
+        "disclaimer": "Academic prototype trained/tested on synthetic data only; not validated clinical decision support. No diagnosis, treatment advice, identity verification or access authorization.",
+        "factors": [
+          {
+            "contribution": 8.33,
+            "explanation": "Synthetic oxygen saturation 90%",
+            "feature": "oxygen_deficit"
+          },
+          {
+            "contribution": 6.67,
+            "explanation": "Synthetic injury severity 2/3",
+            "feature": "injury_severity"
+          },
+          {
+            "contribution": 4.37,
+            "explanation": "Synthetic heart rate 115/min",
+            "feature": "pulse_deviation"
+          },
+          {
+            "contribution": 3.33,
+            "explanation": "Synthetic history risk indicators 2/3",
+            "feature": "history_risk_count"
+          },
+          {
+            "contribution": 2.5,
+            "explanation": "Synthetic context: transfer",
+            "feature": "context"
+          },
+          {
+            "contribution": 1.5,
+            "explanation": "Synthetic systolic pressure 95 mmHg",
+            "feature": "pressure_deficit"
+          }
+        ],
+        "input_assessment": {
+          "access_authorized": false,
+          "clinical_validation": "none",
+          "fields_at_validation_limit": [],
+          "heart_rate_context": "unknown",
+          "heart_rate_reference": "fixed_80_bpm_all_ages",
+          "human_clinical_assessment_required": true,
+          "model_limitations": [
+            "synthetic_formula_labels",
+            "no_clinical_validation",
+            "heart_rate_reference_fixed_80_all_ages",
+            "heart_rate_context_not_used_in_score",
+            "high_systolic_pressure_not_scored"
+          ],
+          "note": "The score is a synthetic-model output, not a diagnosis or probability. Missing or uncertain inputs limit interpretation; human clinical assessment is always required. No consent, record access or emergency access is granted.",
+          "review_reasons": [
+            "heart_rate_context_unknown"
+          ],
+          "saturated_features": [],
+          "status": "input_review_recommended",
+          "zero_contribution_features": [
+            "unconscious",
+            "age_context"
+          ]
+        },
+        "model_version": "synthetic-linear-v1-seed42",
+        "priority": "moderate",
+        "risk_score": 31.71
+      }
+    }
+  }
+}

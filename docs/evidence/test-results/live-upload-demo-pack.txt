@@ -1,0 +1,21 @@
+# ABEHA evidence log — LIVE upload of synthetic demo data pack (owner-provided ABEHA_Demo_Data.zip; owner-requested, 2 Nov 2026)
+# Date: 2026-11-02T11:08:45+05:30
+# Command: node scratch/phase6e_upload_demo_pack.mjs <extracted pack dir> docs/evidence/screenshots
+# Files verified synthetic and watermarked before upload (README, 04, 05, 06 image, 07 DICOM header). Uploaded as synthetic patient Alice through the real form -> /api/records (AES-256-GCM, Pinata public IPFS). Files 01-03 (duplicates of seeded records) and 08-09 (Arjun Nair, no account) not uploaded.
+
+captured FT-03d-demo-pack-prescription-upload.png
+{"file":"04_Alice_Asthma_OPD_Prescription.pdf","bytes":4351,"recordId":"5b475dd5-da4f-403d-92ec-5cf8b9858a3a","downloadStatus":200,"contentType":"application/pdf","bytesMatch":true}
+{"file":"05_Alice_12-Lead_ECG_Report.pdf","bytes":220389,"recordId":"8f5c588c-4185-47e2-892d-540bf993bff9","downloadStatus":502,"contentType":"application/json","bytesMatch":false}
+{"file":"06_Alice_Chest_Xray_PA_synthetic.jpg","bytes":197174,"recordId":"d2131824-052c-4320-83eb-548a3c439c37","downloadStatus":200,"contentType":"image/jpeg","bytesMatch":true}
+{"file":"07_Alice_CT_Head_Slice_synthetic.dcm","bytes":525426,"recordId":"22c7c56c-7741-4371-ae71-523dbf6a8c0b","downloadStatus":200,"contentType":"application/octet-stream","bytesMatch":true}
+captured FT-03e-patient-records-demo-pack.png
+# Exit code: 0
+
+# Re-check of 05 owner download (first attempt 502 a few seconds after upload; gateway propagation):
+{"recordId":"8f5c588c-4185-47e2-892d-540bf993bff9","status":200,"contentType":"application/pdf","bytes":220389,"bytesMatch":true,"error":null}
+
+# Public IPFS gateway check per CID (read-only GET):
+{"file":"04_Alice_Asthma_OPD_Prescription.pdf","cid":"bafkreibamhnpolxymrmpowkjplvs4dx7gjyccekwf3moegqqaw64o5bglu","gatewayStatus":200,"bytes":6015,"identicalToOriginal":false,"looksLikePdf":false,"looksLikeJpeg":false,"looksLikeDicom":false,"containsSyntheticText":false}
+{"file":"05_Alice_12-Lead_ECG_Report.pdf","cid":"bafybeidx3qwstvpbv6ofmuth6ywbphgg4yttnsjysnrgp2lacxzvvoju5i","gatewayStatus":200,"bytes":294063,"identicalToOriginal":false,"looksLikePdf":false,"looksLikeJpeg":false,"looksLikeDicom":false,"containsSyntheticText":false}
+{"file":"06_Alice_Chest_Xray_PA_synthetic.jpg","cid":"bafybeie7inpneuuzigvdfh5wyj2lzjkqfesvq6nnayav34w4wjcdvym46i","gatewayStatus":200,"bytes":263111,"identicalToOriginal":false,"looksLikePdf":false,"looksLikeJpeg":false,"looksLikeDicom":false,"containsSyntheticText":false}
+{"file":"07_Alice_CT_Head_Slice_synthetic.dcm","cid":"bafybeigf27b5tppv2qkd464haxxpqihx3sqzw67erhgsuwhuuvbp52u2xe","gatewayStatus":200,"bytes":700779,"identicalToOriginal":false,"looksLikePdf":false,"looksLikeJpeg":false,"looksLikeDicom":false,"containsSyntheticText":false}

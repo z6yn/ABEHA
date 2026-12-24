@@ -1,0 +1,431 @@
+# ABEHA Phase 7 — Jest (safe subset)
+# Date: 2026-11-09T20:40:37+05:30
+# Command: npx jest --ci --json --outputFile=<scratchpad>/jest7.json --testPathIgnorePatterns supabase-auth-flow outbox-postgres-persistence
+# Excluded (create/delete auth users or write outbox rows in the local DB): supabase-auth-flow, outbox-postgres-persistence
+
+FAIL ../tests/integration/emergency-api.test.ts
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines additive accountability columns without altering existing applied tables destructively
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines rpc_request_emergency_access with atomic outbox insertion
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › enforces two-person authorization and facility affiliation inside rpc_authorize_emergency_access
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines rpc_close_emergency_session with row locking and outbox staging matching Solidity ABI
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines rpc_access_emergency_record with pessimistic locking and strictly strips ipfs_cid from returned JSON
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines idempotent rpc_expire_lapsed_emergency_sessions with FOR UPDATE SKIP LOCKED and ON CONFLICT DO NOTHING
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › enforces SECURITY DEFINER, search_path hygiene, and revokes from PUBLIC/anon on all 5 RPCs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+FAIL ../tests/unit/migration-006-owner-download.test.ts
+  ● Test suite failed to run
+
+    ENOENT: no such file or directory, open 'D:\ABEHA\ai-service\supabase\migrations\005_record_download_audit.sql'
+
+      at Object.readFileSync (tests/unit/D:/ABEHA/tests/unit/migration-006-owner-download.test.ts:15:19)
+
+FAIL ../tests/unit/blockchain-audit.test.ts
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › executes dry-run without performing database writes or broadcasts
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:532:22)
+
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › handles empty queues gracefully in dry-run mode
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:546:22)
+
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › identifies malformed jobs during dry-run validation
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:595:22)
+
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › allows dry-run validation with synthetic fixtures even when blockchain credentials are completely missing
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:644:24)
+
+FAIL ../tests/unit/emergency-otp.test.ts
+  ● source hygiene › has no default code and no public env exposure
+
+    ENOENT: no such file or directory, open 'D:\ABEHA\ai-service\services\emergency\demo-otp.ts'
+
+      at Object.readFileSync (tests/unit/D:/ABEHA/tests/unit/emergency-otp.test.ts:183:22)
+
+
+Summary of all failing tests
+FAIL tests/integration/emergency-api.test.ts
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines additive accountability columns without altering existing applied tables destructively
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines rpc_request_emergency_access with atomic outbox insertion
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › enforces two-person authorization and facility affiliation inside rpc_authorize_emergency_access
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines rpc_close_emergency_session with row locking and outbox staging matching Solidity ABI
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines rpc_access_emergency_record with pessimistic locking and strictly strips ipfs_cid from returned JSON
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › defines idempotent rpc_expire_lapsed_emergency_sessions with FOR UPDATE SKIP LOCKED and ON CONFLICT DO NOTHING
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+  ● Emergency Access API Endpoints & Atomic RPC Integration › Static Migration 004 Structure & Security Assertions › enforces SECURITY DEFINER, search_path hygiene, and revokes from PUBLIC/anon on all 5 RPCs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      at Object.toBe (tests/integration/D:/ABEHA/tests/integration/emergency-api.test.ts:1217:44)
+
+FAIL tests/unit/migration-006-owner-download.test.ts
+  ● Test suite failed to run
+
+    ENOENT: no such file or directory, open 'D:\ABEHA\ai-service\supabase\migrations\005_record_download_audit.sql'
+
+      at Object.readFileSync (tests/unit/D:/ABEHA/tests/unit/migration-006-owner-download.test.ts:15:19)
+
+FAIL tests/unit/blockchain-audit.test.ts
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › executes dry-run without performing database writes or broadcasts
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:532:22)
+
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › handles empty queues gracefully in dry-run mode
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:546:22)
+
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › identifies malformed jobs during dry-run validation
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:595:22)
+
+  ● Blockchain Audit Ledger Service — Unit Tests › 4. Standalone Runner & Dry-Run Safety Gates › allows dry-run validation with synthetic fixtures even when blockchain credentials are completely missing
+
+    Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+
+      at createServiceClient (services/supabase/D:/ABEHA/services/supabase/server.ts:42:11)
+      at BlockchainOutboxProcessor.getDbClient (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:131:55)
+      at BlockchainOutboxProcessor.getDbClient [as processQueue] (services/blockchain/D:/ABEHA/services/blockchain/outbox.ts:148:55)
+      at processQueue (scripts/D:/ABEHA/scripts/run_outbox_worker.ts:209:34)
+      at Object.<anonymous> (tests/unit/D:/ABEHA/tests/unit/blockchain-audit.test.ts:644:24)
+
+FAIL tests/unit/emergency-otp.test.ts
+  ● source hygiene › has no default code and no public env exposure
+
+    ENOENT: no such file or directory, open 'D:\ABEHA\ai-service\services\emergency\demo-otp.ts'
+
+      at Object.readFileSync (tests/unit/D:/ABEHA/tests/unit/emergency-otp.test.ts:183:22)
+
+
+Test Suites: 4 failed, 29 passed, 33 total
+Tests:       12 failed, 658 passed, 670 total
+Snapshots:   0 total
+Time:        9.021 s
+Ran all test suites.
+Test results written to: C:\Users\ACER\AppData\Local\Temp\claude\b5e4318968872930\35c86de2-90f4-406e-9c2c-592b7ba2c78c\scratchpad\jest7.json
+# Exit code: 1
+
+# ---- Per-suite results (from Jest JSON reporter) ----
+PASS  tests/integration/ai-contract.test.ts  61 passed, 0 failed
+PASS  tests/integration/ai-demo-api.test.ts  40 passed, 0 failed
+PASS  tests/integration/consent-api.test.ts  22 passed, 0 failed
+FAIL  tests/integration/emergency-api.test.ts  32 passed, 7 failed
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions defines additive accountability columns without altering existing applied tables destructively
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions defines rpc_request_emergency_access with atomic outbox insertion
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions enforces two-person authorization and facility affiliation inside rpc_authorize_emergency_access
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions defines rpc_close_emergency_session with row locking and outbox staging matching Solidity ABI
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions defines rpc_access_emergency_record with pessimistic locking and strictly strips ipfs_cid from returned JSON
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions defines idempotent rpc_expire_lapsed_emergency_sessions with FOR UPDATE SKIP LOCKED and ON CONFLICT DO NOTHING
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+    - Emergency Access API Endpoints & Atomic RPC Integration Static Migration 004 Structure & Security Assertions enforces SECURITY DEFINER, search_path hygiene, and revokes from PUBLIC/anon on all 5 RPCs
+      Error: expect(received).toBe(expected) // Object.is equality
+      
+      Expected: true
+      Received: false
+          at Object.toBe (D:\ABEHA\tests\integration\D:\ABEHA\tests\integration\emergency-api.test.ts:1217:44)
+          at Promise.finally.completed (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+          at _callCircusHook (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:1136:40)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _runTestsForDescribeBlockOnce (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:941:7)
+          at _runTestsForDescribeBlock (D:\ABEHA\node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+        
+PASS  tests/integration/medical-file-formats.test.ts  22 passed, 0 failed
+PASS  tests/integration/public-ipfs-storage.test.ts  27 passed, 0 failed
+PASS  tests/integration/record-download-api.test.ts  18 passed, 0 failed
+PASS  tests/unit/ai-demo-page-auth.test.tsx  17 passed, 0 failed
+PASS  tests/unit/ai-demo-ui.test.tsx  14 passed, 0 failed
+PASS  tests/unit/audit-page-auth.test.ts  10 passed, 0 failed
+PASS  tests/unit/auth-onboarding.test.ts  14 passed, 0 failed
+FAIL  tests/unit/blockchain-audit.test.ts  19 passed, 4 failed
+    - Blockchain Audit Ledger Service — Unit Tests 4. Standalone Runner & Dry-Run Safety Gates executes dry-run without performing database writes or broadcasts
+      Error: Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+          at createServiceClient (D:\ABEHA\services\supabase\D:\ABEHA\services\supabase\server.ts:42:11)
+          at BlockchainOutboxProcessor.getDbClient (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:131:55)
+          at BlockchainOutboxProcessor.getDbClient [as processQueue] (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:148:55)
+          at processQueue (D:\ABEHA\scripts\D:\ABEHA\scripts\run_outbox_worker.ts:209:34)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at Object.<anonymous> (D:\ABEHA\tests\unit\D:\ABEHA\tests\unit\blockchain-audit.test.ts:532:22)
+    - Blockchain Audit Ledger Service — Unit Tests 4. Standalone Runner & Dry-Run Safety Gates handles empty queues gracefully in dry-run mode
+      Error: Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+          at createServiceClient (D:\ABEHA\services\supabase\D:\ABEHA\services\supabase\server.ts:42:11)
+          at BlockchainOutboxProcessor.getDbClient (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:131:55)
+          at BlockchainOutboxProcessor.getDbClient [as processQueue] (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:148:55)
+          at processQueue (D:\ABEHA\scripts\D:\ABEHA\scripts\run_outbox_worker.ts:209:34)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at Object.<anonymous> (D:\ABEHA\tests\unit\D:\ABEHA\tests\unit\blockchain-audit.test.ts:546:22)
+    - Blockchain Audit Ledger Service — Unit Tests 4. Standalone Runner & Dry-Run Safety Gates identifies malformed jobs during dry-run validation
+      Error: Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+          at createServiceClient (D:\ABEHA\services\supabase\D:\ABEHA\services\supabase\server.ts:42:11)
+          at BlockchainOutboxProcessor.getDbClient (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:131:55)
+          at BlockchainOutboxProcessor.getDbClient [as processQueue] (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:148:55)
+          at processQueue (D:\ABEHA\scripts\D:\ABEHA\scripts\run_outbox_worker.ts:209:34)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at Object.<anonymous> (D:\ABEHA\tests\unit\D:\ABEHA\tests\unit\blockchain-audit.test.ts:595:22)
+    - Blockchain Audit Ledger Service — Unit Tests 4. Standalone Runner & Dry-Run Safety Gates allows dry-run validation with synthetic fixtures even when blockchain credentials are completely missing
+      Error: Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY
+          at createServiceClient (D:\ABEHA\services\supabase\D:\ABEHA\services\supabase\server.ts:42:11)
+          at BlockchainOutboxProcessor.getDbClient (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:131:55)
+          at BlockchainOutboxProcessor.getDbClient [as processQueue] (D:\ABEHA\services\blockchain\D:\ABEHA\services\blockchain\outbox.ts:148:55)
+          at processQueue (D:\ABEHA\scripts\D:\ABEHA\scripts\run_outbox_worker.ts:209:34)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at Object.<anonymous> (D:\ABEHA\tests\unit\D:\ABEHA\tests\unit\blockchain-audit.test.ts:644:24)
+PASS  tests/unit/blockchain-config.test.ts  5 passed, 0 failed
+PASS  tests/unit/blockchain-privacy.test.ts  17 passed, 0 failed
+PASS  tests/unit/consent-authorization.test.ts  5 passed, 0 failed
+PASS  tests/unit/consent-validation.test.ts  17 passed, 0 failed
+PASS  tests/unit/demo-login.test.ts  20 passed, 0 failed
+PASS  tests/unit/emergency-authorization.test.ts  46 passed, 0 failed
+PASS  tests/unit/emergency-blockchain-audit.test.ts  26 passed, 0 failed
+PASS  tests/unit/emergency-client-api.test.ts  16 passed, 0 failed
+PASS  tests/unit/emergency-dashboard-components.test.tsx  13 passed, 0 failed
+PASS  tests/unit/emergency-otp-ui.test.tsx  2 passed, 0 failed
+FAIL  tests/unit/emergency-otp.test.ts  27 passed, 1 failed
+    - source hygiene has no default code and no public env exposure
+      Error: ENOENT: no such file or directory, open 'D:\ABEHA\ai-service\services\emergency\demo-otp.ts'
+          at Object.readFileSync (node:fs:483:20)
+          at Object.readFileSync (D:\ABEHA\tests\unit\D:\ABEHA\tests\unit\emergency-otp.test.ts:183:22)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+PASS  tests/unit/encryption-envelope.test.ts  53 passed, 0 failed
+PASS  tests/unit/login-role-cards.test.tsx  5 passed, 0 failed
+FAIL  tests/unit/migration-006-owner-download.test.ts  0 passed, 0 failed
+    suite error:   ● Test suite failed to run
+    
+        ENOENT: no such file or directory, open 'D:\ABEHA\ai-service\supabase\migrations\005_record_download_audit.sql'
+    
+          at Object.readFileSync (tests/unit/D:/ABEHA/tests/unit/migration-006-owner-download.test.ts:15:19)
+    
+PASS  tests/unit/outbox-worker-failure-recovery.test.ts  8 passed, 0 failed
+PASS  tests/unit/phase7-demo-queue.test.ts  16 passed, 0 failed
+PASS  tests/unit/phase7-emergency-simulation.test.ts  17 passed, 0 failed
+PASS  tests/unit/phase7-history.test.ts  10 passed, 0 failed
+PASS  tests/unit/seed-pipeline.test.ts  13 passed, 0 failed
+PASS  tests/unit/storage-pinata.test.ts  40 passed, 0 failed
+PASS  tests/unit/storage-synthetic.test.ts  6 passed, 0 failed
+# Totals: suites 29/33 passed; tests 658/670 passed; failed 12; suites with runtime errors 1
+# NOTE: run 1 executed concurrently with the pytest run in another shell; the 7 failures are all in the beforeAll hook of tests/integration/emergency-api.test.ts that resolves supabase/migrations/004 via process.cwd() (file exists). The suite passed alone (39/39) and in sequential re-run 2.
