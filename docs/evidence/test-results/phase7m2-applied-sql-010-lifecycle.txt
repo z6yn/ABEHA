@@ -1,0 +1,138 @@
+# ABEHA Phase 7M.2 2026-12-24, local application database after applying 010; rolled back
+ as_user 
+---------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_server 
+-----------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ rpc_admin_revoke_emergency_permission 
+---------------------------------------
+ {"status": "revoked"}
+(1 row)
+
+ as_server 
+-----------
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ n  | status |                                                 name                                                 |                                               details                                                
+----+--------+------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------
+  1 | PASS   | L1 admin grants hospital-specific, pathway-specific permissions; history recorded                    | 
+  2 | PASS   | L2 authenticated ER sees own role and only its own permission row (RLS)                              | 
+  3 | PASS   | L2 ER browser session cannot call server-only v3 / OTP RPCs directly                                 | permission denied for function rpc_emergency_v3_authorize
+  4 | PASS   | L2 ER cannot manage permissions (not admin)                                                          | Forbidden: administrator role required
+  5 | PASS   | L3 exact simulated-ABHA lookup resolves exactly one synthetic patient                                | 
+  6 | PASS   | L3 near-miss identifier resolves nothing (no fuzzy identity)                                         | 
+  7 | PASS   | L4 insufficient justification denied and persisted                                                   | {"reason": "missing_or_insufficient_justification", "status": "denied"}
+  8 | PASS   | L4 break-glass-only actor cannot use the contact pathway                                             | {"reason": "actor_not_permitted_for_pathway", "status": "denied"}
+  9 | PASS   | L4 break-glass request pending with reason, justification, scope and consent bypass recorded         | {"status": "pending", "request_id": "19842776-3474-49bf-acea-9a4bd348b61f"}
+ 10 | PASS   | L4 contact request pending, not yet contact-verified                                                 | {"status": "pending", "request_id": "3c7b9ac0-c5b0-4f84-b735-9ab8463cb1a8"}
+ 11 | PASS   | L5 challenge opened for the caller's own pending contact request                                     | {"status": "created", "expires_at": "2026-12-24T04:46:32.742425+00:00"}
+ 12 | PASS   | L5 challenge cannot be bound to someone else's break-glass request                                   | {"reason": "request_not_eligible_for_contact_verification", "status": "denied"}
+ 13 | PASS   | L5 wrong code counted                                                                                | {"status": "invalid_code", "attempts_remaining": 4}
+ 14 | PASS   | L5 correct code verified, receipt bound to the request                                               | {"status": "verified", "receipt_expires_at": "2026-12-24T04:43:32.742425+00:00", "emergency_request_
+ 15 | PASS   | L5 verification alone changed nothing on the request (not authorization)                             | 
+ 16 | PASS   | L6 receipt presented from another session → contact_not_verified (request rejected)                  | {"reason": "contact_not_verified", "status": "denied"}
+ 17 | PASS   | L6 application switch off (real config) → denied, receipt untouched                                  | {"reason": "emergency_access_disabled", "status": "denied"}
+ 18 | PASS   | L6 contact pathway granted: receipt consumed atomically, contact_verified_at set                     | {"scope": ["lab_report"], "status": "granted", "expires_at": "2026-12-24T05:11:32.742425+00:00"}
+ 19 | PASS   | L6 break-glass granted without any OTP (receipt ignored), review required                            | {"scope": ["lab_report"], "status": "granted", "expires_at": "2026-12-24T05:11:32.742425+00:00"}
+ 20 | PASS   | L7 grants are read-only scoped to lab_report, expire in ≤ 60 minutes                                 | 
+ 21 | PASS   | L7 a grant cannot be authorized twice                                                                | {"reason": "request_not_pending", "status": "denied"}
+ 22 | PASS   | L8 in-scope list: lab reports only, no descriptors                                                   | 
+ 23 | PASS   | L8 in-scope record granted; descriptor only for the server; access log + outbox job staged           | granted
+ 24 | PASS   | L8 out-of-scope record denied with no descriptor                                                     | {"reason": "record_out_of_scope", "status": "denied"}
+ 25 | PASS   | L8 another ER cannot use this grant                                                                  | {"reason": "actor_is_not_grant_holder", "status": "denied"}
+ 26 | PASS   | L9 expired grant denied                                                                              | {"reason": "grant_not_active_or_expired", "status": "denied"}
+ 27 | PASS   | L9 sweep marks the lapsed grant expired and audits grant_expired                                     | {"expired": 1}
+ 28 | PASS   | L10 non-holder non-admin cannot revoke                                                               | {"reason": "not_holder_or_admin", "status": "denied"}
+ 29 | PASS   | L10 permission revocation stops an active grant immediately                                          | {"reason": "actor_permission_no_longer_valid", "status": "denied"}
+ 30 | PASS   | L10 holder revokes the grant with a reason                                                           | {"status": "revoked"}
+ 31 | PASS   | L10 revoked grant denied                                                                             | {"reason": "actor_permission_no_longer_valid", "status": "denied"}
+ 32 | PASS   | L11 Hospital B staff do not see Hospital A events                                                    | 
+ 33 | PASS   | L11 Hospital B staff cannot review a Hospital A event                                                | Forbidden: not an eligible reviewer for this request
+ 34 | PASS   | L11 requester cannot review own event                                                                | Forbidden: not an eligible reviewer for this request
+ 35 | PASS   | L11 same-hospital staff review recorded; marks reviewed; full context shown                          | {"id": "19842776-3474-49bf-acea-9a4bd348b61f", "actor": {"id": "e7100000-0000-4000-a000-000000000001
+ 36 | PASS   | L11 review history is append-only                                                                    | Append-only emergency record: emergency_reviews cannot be modified
+ 37 | PASS   | L12 break-glass audit trail contains every lifecycle event                                           | authorization_granted,record_access_denied,grant_records_listed,grant_revoked,record_accessed,break_
+ 38 | PASS   | L12 contact-pathway audit trail has challenge, verification, grant and expiry (no break-glass event) | authorization_granted,contact_otp_challenge_created,contact_otp_verified,grant_expired,record_access
+ 39 | PASS   | L12 denials are persisted (justification, pathway, session mismatch, switch off)                     | 
+ 40 | PASS   | L12 audit rows cannot be modified                                                                    | Emergency access audit records are append-only
+ 41 | PASS   | L12 audit rows cannot be deleted                                                                     | Emergency access audit records are append-only
+ 42 | PASS   | L12 consents and on-chain transactions unchanged (outbox only staged)                                | 
+ 43 | PASS   | 004 RPCs still not executable by browser sessions                                                    | 
+(43 rows)
+
+ passed | failed 
+--------+--------
+     43 |      0
+(1 row)
+
+     check      | perms | ep_accounts | reviews | access_logs | outbox 
+----------------+-------+-------------+---------+-------------+--------
+ after rollback |     1 |           1 |       1 |          21 |      2
+(1 row)
+

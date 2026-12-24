@@ -1,8 +1,7 @@
 # ABEHA — Current Implementation Status
 
 **Updated:** 2026-12-24 · **Branch:** `dev/besu-phase2-verification`
-**Completed:** through Phase 7L (final integration and security validation)
-**In review:** Phase 7M.2, migration 010 (drafted and dry-run; not approved, not applied)
+**Completed:** through Phase 7L (final integration and security validation), plus the Phase 7M.2 database foundation (migration 010)
 
 ABEHA is an academic prototype that uses synthetic data only. It is not clinically validated or certified, and it has no
 real ABDM, ABHA, SMS or government integration.
@@ -17,8 +16,8 @@ real ABDM, ABHA, SMS or government integration.
 | `npm run build` | Pass |
 | `npx hardhat test` | 21 / 21 |
 | `ai-service` pytest | 243 / 243 |
-| SQL suites on a disposable copy with 010 applied | 007: 18 · 008: 37 · 009: 57 · 010 lifecycle: 43 · integration harness: 50 · migration 010: 336. No failures. |
-| Multi-connection OTP and authorization races (same copy) | Exactly one success in every race |
+| SQL suites on the local database with 010 applied (rolled back) | 007: 18 · 008: 37 · 009: 57 · 010 lifecycle: 43 · integration harness: 50 · migration 010: 336. No failures. |
+| Multi-connection OTP and authorization races (disposable copy with 010) | Exactly one success in every race |
 
 The live Besu network, Pinata and the browser walkthrough were not re-tested on this date. Latest evidence:
 `BLOCKCHAIN_PHASE2_REVERIFICATION_2026-10-28.md` and `docs/PHASE_7L_FINAL_INTEGRATION_REPORT.md`.
@@ -37,14 +36,13 @@ The live Besu network, Pinata and the browser walkthrough were not re-tested on 
 
 ## Database
 
-- Local: migrations `001`–`009` applied.
-- `010_emergency_dual_pathway_foundation.sql`: draft. It enables nothing and no application code uses it. It needs owner
-  approval of the exact SQL (G-3) and separate approval to apply it (G-4).
-- `supabase db reset`, `db push` and `migration up` pick up every file in `supabase/migrations/`, including an unapproved
-  draft. Do not run them while 010 is awaiting approval; a reset also erases local data.
+- Local: migrations `001`–`010` applied. Hosted Supabase was not changed.
+- `010_emergency_dual_pathway_foundation.sql` was approved (G-3, G-4) and applied on 2026-12-24. It adds tables, constraints and
+  validators only: it enables nothing, and no application code uses it yet. See `docs/PHASE_7M_2_DRY_RUN_REPORT.md`.
+- 010 is now fixed history. Correct it with a new migration (`011_…`), never by editing it.
+- Do not run `supabase db reset` on the local database: it erases local data.
 
 ## Open items
 
-1. Decide on G-3 and G-4 for migration 010 (`docs/PHASE_7M_2_MIGRATION_BLUEPRINT.md`).
-2. Later 7M phases: request, consent and read paths built on 010, gated by G-TX, G-PG17, G-SC and G-AR.
-3. Requirements before any real use: section 12 of the Phase 7L report.
+1. Later 7M phases: request, consent and read paths built on 010, gated by G-TX, G-PG17, G-SC and G-AR.
+2. Requirements before any real use: section 12 of the Phase 7L report.

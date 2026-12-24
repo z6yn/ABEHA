@@ -67,7 +67,7 @@ provider or any government system. Full details: `docs/PHASE_7L_FINAL_INTEGRATIO
 - Multi-connection concurrency harness: exactly one success in every race
 
 ## Local Setup (summary)
-- Local Supabase in Docker (migrations `supabase/migrations/001–009`). Server-only secrets go in a git-ignored `.env.development.local`. Never use `NEXT_PUBLIC_` for secrets.
+- Local Supabase in Docker (migrations `supabase/migrations/001–010`). Server-only secrets go in a git-ignored `.env.development.local`. Never use `NEXT_PUBLIC_` for secrets.
 - `npm install`, then `npm run dev` (port 3000). AI service: `ai-service/.venv` with uvicorn on port 8000.
 - Demo walkthrough and accounts: `docs/ABEHA_FINAL_DEMO_RUNBOOK.md`.
 

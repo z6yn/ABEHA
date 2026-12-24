@@ -1,0 +1,2006 @@
+# ABEHA Phase 7M.2 dry run 2026-12-24, disposable copy with migration 010 applied; rolled back
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ flush 
+-------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_server 
+-----------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_server 
+-----------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ flush 
+-------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ im 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ prefs 
+-------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ as_user 
+---------
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ flush 
+-------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ flush 
+-------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+  n  | status |                                                            name                                                            |                                                         details                                                          
+-----+--------+----------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------
+   1 | PASS   | S-1 new tables empty and no dual-pathway-v1 rows (no backfill)                                                             | 
+   2 | PASS   | S-2 fixture: Patient P (alice) has lab_report, radiology and discharge_summary records                                     | 
+   3 | PASS   | B22 every emergency_requests constraint validated against existing rows                                                    | 
+   4 | PASS   | S-3 legacy policy inventory still {NULL, break-glass-v1, break-glass-v2}                                                   | 
+   5 | PASS   | F1-P1 X has no owner relation to P                                                                                         | 
+   6 | PASS   | F1-P2 control: no emergency grant -> X sees 0 of P's records                                                               | 
+   7 | PASS   | F1-P1 X appears in no consent row                                                                                          | 
+   8 | PASS   | K1 v1 with NULL pathway rejected by ck_dp1_pathway alone (other new CHECKs dropped in the probe)                           | 
+   9 | PASS   | K4 v1 with legacy pathway break_glass rejected by ck_dp1_pathway alone                                                     | 
+  10 | PASS   | K1/K4 control: with only ck_dp1_pathway kept, valid v1 standard_otp and critical_break_glass rows are accepted             | 
+  11 | PASS   | K1 v1 with NULL pathway rejected with the full constraint set                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_pathway"
+  12 | PASS   | K2/K12 standard_otp with NULL policy rejected                                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_new_pathway_policy"
+  13 | PASS   | K3/K13 critical_break_glass with break-glass-v2 rejected                                                                   | 23514 new row for relation "emergency_requests" violates check constraint "ck_new_pathway_policy"
+  14 | PASS   | K3/K13 critical_break_glass with future-x rejected                                                                         | 23514 new row for relation "emergency_requests" violates check constraint "ck_new_pathway_policy"
+  15 | PASS   | K4 legacy pathway break_glass with v1 rejected with the full constraint set                                                | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_capacity"
+  16 | PASS   | K5 valid v1 standard_otp accepted                                                                                          | 
+  17 | PASS   | K6 / ATT-2 valid v1 critical_break_glass with complete attestation accepted                                                | 
+  18 | PASS   | K7 / M-leg legacy-shaped inserts (NULL, v1, v2 contact, v2 break-glass) accepted                                           | 
+  19 | PASS   | B22 / M-leg 009 v3 RPC insert (break-glass-v2, break_glass) still succeeds                                                 | {"status": "pending", "request_id": "bd7a67a7-4cb4-4089-ae51-55adb40356dc"}
+  20 | PASS   | B22 / M-leg 009 v3 RPC insert (contact_verification) still succeeds                                                        | {"status": "pending", "request_id": "cb89b536-fac6-456b-83b4-ab6d0373442c"}
+  21 | PASS   | K8 break-glass summary false, categories NULL rejected                                                                     | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_breakglass_summary"
+  22 | PASS   | K8 break-glass summary false, 0 categories rejected                                                                        | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_breakglass_summary"
+  23 | PASS   | K8 break-glass summary false, 1 category rejected                                                                          | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_breakglass_summary"
+  24 | PASS   | K8 break-glass summary false, 3 categories rejected                                                                        | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_breakglass_summary"
+  25 | PASS   | K9 break-glass summary true with 0 and with 3 categories accepted                                                          | 
+  26 | PASS   | K10 break-glass summary true, categories NULL rejected                                                                     | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_categories"
+  27 | PASS   | K10 break-glass summary true, 4 categories rejected                                                                        | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_categories"
+  28 | PASS   | K11 standard summary false and 0 categories rejected                                                                       | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_standard_nonempty"
+  29 | PASS   | K11 emergency_summary_scope NULL impossible (NOT NULL; IS TRUE guards stay NULL-safe)                                      | 23502 null value in column "emergency_summary_scope" of relation "emergency_requests" violates not-null constraint
+  30 | PASS   | K11 standard summary false with 1 category accepted                                                                        | 
+  31 | PASS   | M-dur standard 0 rejected                                                                                                  | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_duration"
+  32 | PASS   | M-dur standard 1 and 120 accepted                                                                                          | 
+  33 | PASS   | M-dur standard 121 rejected                                                                                                | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_duration"
+  34 | PASS   | M-dur break-glass 14 rejected                                                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_duration"
+  35 | PASS   | M-dur break-glass 15 and 60 accepted                                                                                       | 
+  36 | PASS   | M-dur break-glass 61 rejected                                                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_duration"
+  37 | PASS   | B14 break-glass renewal_count 3 accepted                                                                                   | 
+  38 | PASS   | B14 break-glass renewal_count 4 rejected                                                                                   | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_renewals"
+  39 | PASS   | B14 standard renewal_count 1 rejected                                                                                      | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_renewals"
+  40 | PASS   | B14 hard_end_at <> first_granted_at + 240 min rejected                                                                     | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_hard_end"
+  41 | PASS   | B14 hard_end_at = first_granted_at + 240 min accepted                                                                      | 
+  42 | PASS   | B5 break-glass with incapacity_attested false rejected                                                                     | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_breakglass_attest"
+  43 | PASS   | B5 break-glass with incapacity_attested NULL rejected                                                                      | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_breakglass_attest"
+  44 | PASS   | A16 deadline <> first contact + 10 min rejected                                                                            | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_deadline"
+  45 | PASS   | A16 deadline = first contact + 10 min accepted                                                                             | 
+  46 | PASS   | M-cap standard capacity NULL rejected                                                                                      | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_capacity"
+  47 | PASS   | M-cap standard has_capacity / uncertain accepted                                                                           | 
+  48 | PASS   | M-cap break-glass has_capacity rejected                                                                                    | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_capacity"
+  49 | PASS   | M-auth active standard with kind patient / representative accepted                                                         | 
+  50 | PASS   | XP-6 standard_otp with clinician_authorization rejected                                                                    | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_authorized_by"
+  51 | PASS   | XP-6 critical_break_glass with kind patient rejected                                                                       | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_authorized_by"
+  52 | PASS   | M-auth active v1 row without authorization source rejected                                                                 | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_authorized_by"
+  53 | PASS   | ID-1 v1 identity_basis NULL rejected                                                                                       | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  54 | PASS   | ID-2 v1 exact_simulated_abha_match with confirmer and time accepted                                                        | 
+  55 | PASS   | ID-3 exact match with a second clinician rejected                                                                          | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  56 | PASS   | ID-4 / ATT-3 manual_two_clinician complete with reference accepted (forced check)                                          | 
+  57 | PASS   | ID-5 manual with the same clinician twice rejected                                                                         | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  58 | PASS   | ID-5 manual missing second clinician rejected                                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  59 | PASS   | ID-5 manual missing primary rejected                                                                                       | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  60 | PASS   | ID-5 manual missing time rejected                                                                                          | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  61 | PASS   | ID-6 manual_two_clinician on a legacy-policy row rejected                                                                  | 23514 new row for relation "emergency_requests" violates check constraint "ck_manual_identity_complete"
+  62 | PASS   | ID-7 / ATT-3 manual without identity_resolution_ref -> error at forced check                                               | 23514 manual_two_clinician request 15a437a2-0e41-490d-8a69-3528d915f998 has no identity_resolution_ref attestation
+  63 | PASS   | ID-8 legacy rows with NULL / exact identity and 008-style confirmation valid                                               | 
+  64 | PASS   | M-id unknown identity_basis rejected (v1 row)                                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_identity"
+  65 | PASS   | M-id unknown identity_basis rejected by the replaced column CHECK itself (legacy row)                                      | 23514 new row for relation "emergency_requests" violates check constraint "emergency_requests_identity_basis_check"
+  66 | PASS   | RC-1 v1 reason_code NULL rejected                                                                                          | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_reason_placeholder"
+  67 | PASS   | RC-2 unknown reason_code rejected                                                                                          | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_reason_placeholder"
+  68 | PASS   | RC-3 reason NULL rejected                                                                                                  | 23502 null value in column "reason" of relation "emergency_requests" violates not-null constraint
+  69 | PASS   | RC-4 placeholder / code mismatch rejected                                                                                  | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_reason_placeholder"
+  70 | PASS   | RC-5 / ATT-7 free text in reason rejected                                                                                  | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_reason_placeholder"
+  71 | PASS   | RC-6 placeholder with different case rejected                                                                              | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_reason_placeholder"
+  72 | PASS   | RC-6 placeholder with extra space rejected                                                                                 | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_reason_placeholder"
+  73 | PASS   | RC-7 / ATT-7 each of the 5 codes with its placeholder accepted                                                             | 
+  74 | PASS   | RC-8 / ATT-8 legacy rows keep free text (NULL code and valid code)                                                         | 
+  75 | PASS   | RC-9 placeholder code list equals emergency_requests_reason_code_check list                                                | 
+  76 | PASS   | ATT-1 v1 break-glass without attestation -> error at forced check                                                          | 23514 dual-pathway-v1 critical_break_glass request 490d436d-d492-4796-8a39-56429dcd84c8 has no complete attestation
+  77 | PASS   | ATT-1 the check is deferred: insert succeeds, forcing the check fails                                                      | 
+  78 | PASS   | ATT-1 break-glass attestation missing clinical_justification -> error                                                      | 23514 dual-pathway-v1 critical_break_glass request 96f12306-f9c4-4d21-99e9-910765849508 has no complete attestation
+  79 | PASS   | ATT-4 attestation for a legacy NULL-policy request rejected                                                                | 23514 attestation allowed only for a dual-pathway-v1 request
+  80 | PASS   | ATT-4 attestation for a legacy break-glass-v2 request rejected                                                             | 23514 attestation allowed only for a dual-pathway-v1 request
+  81 | PASS   | ATT-5 attestation UPDATE rejected (owner)                                                                                  | P0001 Append-only emergency record: emergency_request_attestations cannot be modified
+  82 | PASS   | ATT-5 attestation DELETE rejected (owner)                                                                                  | P0001 Append-only emergency record: emergency_request_attestations cannot be modified
+  83 | PASS   | ATT-5 attestation UPDATE rejected (service_role)                                                                           | P0001 Append-only emergency record: emergency_request_attestations cannot be modified
+  84 | PASS   | ATT-5 attestation DELETE rejected (service_role)                                                                           | P0001 Append-only emergency record: emergency_request_attestations cannot be modified
+  85 | PASS   | ATT-6 anon SELECT on attestations denied                                                                                   | 42501 permission denied for table emergency_request_attestations
+  86 | PASS   | ATT-6 authenticated (requester) SELECT on attestations denied                                                              | 42501 permission denied for table emergency_request_attestations
+  87 | PASS   | ATT-6 admin SELECT on attestations denied                                                                                  | 42501 permission denied for table emergency_request_attestations
+  88 | PASS   | ATT-6 same-hospital doctor SELECT on attestations denied                                                                   | 42501 permission denied for table emergency_request_attestations
+  89 | PASS   | ATT-6 same-hospital staff SELECT on attestations denied                                                                    | 42501 permission denied for table emergency_request_attestations
+  90 | PASS   | ATT-6 emergency_requests has no narrative or identity-evidence column                                                      | 
+  91 | PASS   | ATT-9 attestation length bounds (at limits accepted, below / above rejected)                                               | accepted=8 rejected=8
+  92 | PASS   | ATT-10 anon / authenticated have no privilege on attestations                                                              | 
+  93 | PASS   | ATT-10 anon / authenticated cannot execute any new trigger function                                                        | 
+  94 | PASS   | ATT-11 recorded_by = requester accepted                                                                                    | 
+  95 | PASS   | ATT-12 recorded_by = second clinician rejected                                                                             | 23514 attestation recorded_by must equal the request requester_id
+  96 | PASS   | ATT-12 recorded_by = other clinician rejected                                                                              | 23514 attestation recorded_by must equal the request requester_id
+  97 | PASS   | ATT-12 recorded_by = admin rejected                                                                                        | 23514 attestation recorded_by must equal the request requester_id
+  98 | PASS   | ATT-12 recorded_by NULL rejected                                                                                           | 23514 attestation recorded_by must equal the request requester_id
+  99 | PASS   | IM-1 / K14 v1 policy_version -> NULL                                                                                       | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 100 | PASS   | IM-2 v1 policy_version -> break-glass-v1                                                                                   | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 101 | PASS   | IM-3 / K14 v1 policy_version -> break-glass-v2                                                                             | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 102 | PASS   | IM-4 v1 standard_otp -> critical_break_glass                                                                               | owner: 23514 emergency_requests.pathway is immutable | service_role: 23514 emergency_requests.pathway is immutable
+ 103 | PASS   | IM-5 v1 critical_break_glass -> standard_otp                                                                               | owner: 23514 emergency_requests.pathway is immutable | service_role: 23514 emergency_requests.pathway is immutable
+ 104 | PASS   | IM-6 / K16 v1 -> legacy shape (pathway and policy NULL)                                                                    | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 105 | PASS   | IM-7 / K17 legacy NULL row -> v1 critical_break_glass                                                                      | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 106 | PASS   | IM-8 legacy break-glass-v2 -> dual-pathway-v1                                                                              | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 107 | PASS   | IM-9 legacy contact_verification -> break_glass                                                                            | owner: 23514 emergency_requests.pathway is immutable | service_role: 23514 emergency_requests.pathway is immutable
+ 108 | PASS   | IM-10 legacy break-glass-v1 -> break-glass-v2                                                                              | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 109 | PASS   | IM-10 legacy NULL -> break-glass-v1                                                                                        | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 110 | PASS   | K15 legacy row pathway -> standard_otp                                                                                     | owner: 23514 emergency_requests.pathway is immutable | service_role: 23514 emergency_requests.pathway is immutable
+ 111 | PASS   | IM-11 v1 reason_code changed with matching placeholder                                                                     | owner: 23514 emergency_requests.reason_code is immutable | service_role: 23514 emergency_requests.reason_code is immutab
+ 112 | PASS   | IM-12 v1 reason placeholder changed                                                                                        | owner: 23514 emergency_requests.reason is immutable | service_role: 23514 emergency_requests.reason is immutable
+ 113 | PASS   | IM-12 v1 reason -> free text                                                                                               | owner: 23514 emergency_requests.reason is immutable | service_role: 23514 emergency_requests.reason is immutable
+ 114 | PASS   | IM-13 v1 reason_code -> NULL                                                                                               | owner: 23514 emergency_requests.reason_code is immutable | service_role: 23514 emergency_requests.reason_code is immutab
+ 115 | PASS   | IM-C v1 incapacity_attested changed                                                                                        | owner: 23514 emergency_requests.incapacity_attested is immutable | service_role: 23514 emergency_requests.incapacity_att
+ 116 | PASS   | IM-14 same-value UPDATEs and ON CONFLICT DO UPDATE with identical values succeed                                           | 
+ 117 | PASS   | K18 v1 status / expiry / closure-only UPDATE accepted                                                                      | 
+ 118 | PASS   | K19 legacy status / closure UPDATEs (004/008/009 style) accepted                                                           | 
+ 119 | PASS   | SC-INS-1 v1 digest computed at insert and equals emergency_scope_digest(row inputs)                                        | 
+ 120 | PASS   | SC-INS-2 supplied wrong digest rejected                                                                                    | 23514 emergency_requests.scope_digest does not match the computed scope digest
+ 121 | PASS   | SC-INS-2 supplied non-hex digest rejected                                                                                  | 23514 emergency_requests.scope_digest does not match the computed scope digest
+ 122 | PASS   | SC-INS-3 missing requested_duration_minutes rejected                                                                       | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_duration"
+ 123 | PASS   | SC-INS-3 missing preference_snapshot_version rejected                                                                      | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_scope_complete"
+ 124 | PASS   | SC-INS-4 duplicate categories rejected                                                                                     | 23514 new row for relation "emergency_requests" violates check constraint "ck_dp1_categories_distinct"
+ 125 | PASS   | SC-INS-5 digest deterministic under category order; each of the 9 inputs changes it; STRICT                                | 
+ 126 | PASS   | DEC-1 approved decision with matching digest accepted                                                                      | 
+ 127 | PASS   | DEC-7 declined decision stores the digest of what was declined                                                             | 
+ 128 | PASS   | DEC-2 decision with mismatched digest rejected                                                                             | 23514 decision: scope_digest_mismatch
+ 129 | PASS   | DEC-3 decision with NULL digest rejected                                                                                   | 23514 decision: scope_digest_mismatch
+ 130 | PASS   | DEC-4 second approved decision rejected                                                                                    | 23505 duplicate key value violates unique constraint "ux_emergency_request_decisions_one_approval"
+ 131 | PASS   | DEC-5 decision UPDATE rejected                                                                                             | P0001 Append-only emergency record: emergency_request_decisions cannot be modified
+ 132 | PASS   | DEC-5 decision DELETE rejected                                                                                             | P0001 Append-only emergency record: emergency_request_decisions cannot be modified
+ 133 | PASS   | DEC-6 / XP-2 decision on a critical_break_glass request rejected                                                           | 23514 decision: allowed only for a dual-pathway-v1 standard_otp request
+ 134 | PASS   | DEC-6 decided_by_kind clinician_break_glass rejected                                                                       | 23514 new row for relation "emergency_request_decisions" violates check constraint "emergency_request_decisions_decided_
+ 135 | PASS   | DEC-8 decision with a different preference snapshot rejected                                                               | 23514 decision: preference snapshot mismatch
+ 136 | PASS   | §2.6d-2g direct service_role decision insert fails (helper not executable)                                                 | 42501 permission denied for function emergency_current_preference_version
+ 137 | PASS   | §2.6d-2g service_role cannot execute the validator                                                                         | 42501 permission denied for function emergency_scope_is_valid
+ 138 | PASS   | BGA-1 valid clinician authorization accepted                                                                               | 
+ 139 | PASS   | VAL-1 / PV-8 intact Pathway A request with approved decision is valid (snapshot 0, no preferences)                         | 
+ 140 | PASS   | VAL-1 intact Pathway B request with clinician authorization is valid                                                       | 
+ 141 | PASS   | VAL-2 Pathway A without an approved decision is invalid                                                                    | 
+ 142 | PASS   | VAL-2 Pathway B without a clinician authorization is invalid                                                               | 
+ 143 | PASS   | VAL-3 tampered request row (scope change, digest not updated) is invalid                                                   | 
+ 144 | PASS   | VAL-4 tampered request row with a recomputed digest is invalid (decision mismatch)                                         | 
+ 145 | PASS   | VAL-5 tampered decision digest is invalid                                                                                  | 
+ 146 | PASS   | VAL-6 legacy rows (NULL, v1, v2) are never valid                                                                           | 
+ 147 | PASS   | VAL-7 anon / authenticated cannot execute validator, digest, distinct or preference-version functions                      | 
+ 148 | PASS   | §2.6d-2g service_role executes digest and distinct only; logic functions SECURITY INVOKER                                  | 
+ 149 | PASS   | XP-1 clinician authorization for a standard_otp request rejected                                                           | 23514 breakglass authorization: allowed only for a dual-pathway-v1 critical_break_glass request
+ 150 | PASS   | XP-3 control: fresh Pathway A request with a real approved consent decision is valid                                       | 
+ 151 | PASS   | XP-3 fresh Pathway A request whose only record is a planted matching clinician authorization is invalid                    | 
+ 152 | PASS   | XP-4 control: fresh Pathway B request with a real clinician authorization is valid                                         | 
+ 153 | PASS   | XP-4 fresh Pathway B request whose only record is a planted matching approved decision is invalid                          | 
+ 154 | PASS   | XP-5 request with records of both kinds is invalid (Pathway B with planted decision)                                       | 
+ 155 | PASS   | XP-5 request with records of both kinds is invalid (Pathway A with planted authorization)                                  | 
+ 156 | PASS   | SC-1 patient_id changed                                                                                                    | owner: 23514 emergency_requests.patient_id is immutable | service_role: 23514 emergency_requests.patient_id is immutable
+ 157 | PASS   | SC-2 requester_id changed                                                                                                  | owner: 23514 emergency_requests.requester_id is immutable | service_role: 23514 emergency_requests.requester_id is immut
+ 158 | PASS   | SC-3 hospital_id -> Hospital B                                                                                             | owner: 23514 emergency_requests.hospital_id is immutable | service_role: 23514 emergency_requests.hospital_id is immutab
+ 159 | PASS   | SC-4 category added                                                                                                        | owner: 23514 emergency_requests.allowed_record_types is immutable | service_role: 23514 emergency_requests.allowed_recor
+ 160 | PASS   | SC-5 category removed                                                                                                      | owner: 23514 emergency_requests.allowed_record_types is immutable | service_role: 23514 emergency_requests.allowed_recor
+ 161 | PASS   | SC-5 same set reordered                                                                                                    | owner: 23514 emergency_requests.allowed_record_types is immutable | service_role: 23514 emergency_requests.allowed_recor
+ 162 | PASS   | SC-6 summary true -> false                                                                                                 | owner: 23514 emergency_requests.emergency_summary_scope is immutable | service_role: 23514 emergency_requests.emergency_
+ 163 | PASS   | SC-6 summary false -> true                                                                                                 | owner: 23514 emergency_requests.emergency_summary_scope is immutable | service_role: 23514 emergency_requests.emergency_
+ 164 | PASS   | SC-7 requested_duration_minutes changed                                                                                    | owner: 23514 emergency_requests.requested_duration_minutes is immutable | service_role: 23514 emergency_requests.request
+ 165 | PASS   | SC-8 preference_snapshot_version changed                                                                                   | owner: 23514 emergency_requests.preference_snapshot_version is immutable | service_role: 23514 emergency_requests.prefer
+ 166 | PASS   | SC-9 scope_digest alone changed                                                                                            | owner: 23514 emergency_requests.scope_digest is immutable | service_role: 23514 emergency_requests.scope_digest is immut
+ 167 | PASS   | SC-10 scope_digest -> NULL                                                                                                 | owner: 23514 emergency_requests.scope_digest is immutable | service_role: 23514 emergency_requests.scope_digest is immut
+ 168 | PASS   | SC-11 several scope fields together                                                                                        | owner: 23514 emergency_requests.allowed_record_types is immutable | service_role: 23514 emergency_requests.allowed_recor
+ 169 | PASS   | SC-12 scope change with correctly recomputed digest                                                                        | owner: 23514 emergency_requests.allowed_record_types is immutable | service_role: 23514 emergency_requests.allowed_recor
+ 170 | PASS   | SC-13 pathway change with recomputed digest                                                                                | owner: 23514 emergency_requests.pathway is immutable | service_role: 23514 emergency_requests.pathway is immutable
+ 171 | PASS   | SC-14 policy change with recomputed digest                                                                                 | owner: 23514 emergency_requests.policy_version is immutable | service_role: 23514 emergency_requests.policy_version is i
+ 172 | PASS   | SC-15 same-value UPDATE of every scope field and the digest succeeds                                                       | 
+ 173 | PASS   | SC-16 legacy row allowed_record_types changed                                                                              | owner: 23514 emergency_requests.allowed_record_types is immutable | service_role: 23514 emergency_requests.allowed_recor
+ 174 | PASS   | SC-16 legacy row patient_id changed                                                                                        | owner: 23514 emergency_requests.patient_id is immutable | service_role: 23514 emergency_requests.patient_id is immutable
+ 175 | PASS   | IDF-1 v1 identity_basis changed                                                                                            | owner: 23514 emergency_requests.identity_basis is immutable | service_role: 23514 emergency_requests.identity_basis is i
+ 176 | PASS   | IDF-2 v1 identity_confirmed_by changed                                                                                     | owner: 23514 emergency_requests.identity_confirmed_by is immutable | service_role: 23514 emergency_requests.identity_con
+ 177 | PASS   | IDF-3 v1 identity_confirmed_at changed                                                                                     | owner: 23514 emergency_requests.identity_confirmed_at is immutable | service_role: 23514 emergency_requests.identity_con
+ 178 | PASS   | IDF-4 v1 manual second clinician changed                                                                                   | owner: 23514 emergency_requests.identity_second_clinician is immutable | service_role: 23514 emergency_requests.identity
+ 179 | PASS   | IDF-4 v1 manual second clinician cleared                                                                                   | owner: 23514 emergency_requests.identity_second_clinician is immutable | service_role: 23514 emergency_requests.identity
+ 180 | PASS   | IDF-5 legacy v2 row with confirmed identity: identity field changed                                                        | owner: 23514 emergency_requests.identity_confirmed_by is immutable | service_role: 23514 emergency_requests.identity_con
+ 181 | PASS   | IDF-5 legacy v1 row with confirmed identity: identity_basis cleared                                                        | owner: 23514 emergency_requests.identity_basis is immutable | service_role: 23514 emergency_requests.identity_basis is i
+ 182 | PASS   | IDF-6 legacy row never confirmed: identity-field UPDATE allowed                                                            | 
+ 183 | PASS   | IDF-7 (DB part) revoke for identity_reverification, then a new related request with fresh identity                         | 
+ 184 | PASS   | IDF-8 identity change with a recomputed (unchanged) digest                                                                 | owner: 23514 emergency_requests.identity_confirmed_by is immutable | service_role: 23514 emergency_requests.identity_con
+ 185 | PASS   | BGA-2 clinician = second clinician rejected                                                                                | 23514 breakglass authorization: clinician must be the requester
+ 186 | PASS   | BGA-2 clinician = admin rejected                                                                                           | 23514 breakglass authorization: clinician must be the requester
+ 187 | PASS   | BGA-3 hospital mismatch rejected                                                                                           | 23514 breakglass authorization: hospital mismatch
+ 188 | PASS   | BGA-3 permission inactive -> authorization rejected                                                                        | 
+ 189 | PASS   | BGA-3 permission suspended -> authorization rejected                                                                       | 
+ 190 | PASS   | BGA-3 permission revoked -> authorization rejected                                                                         | 
+ 191 | PASS   | BGA-3 permission expired -> authorization rejected                                                                         | 
+ 192 | PASS   | BGA-3 / CRV-8 permission lacks allow_break_glass -> authorization rejected                                                 | 
+ 193 | PASS   | BGA-3 permission at another hospital -> authorization rejected                                                             | 
+ 194 | PASS   | CRV-4 valid_from in the future -> authorization rejected                                                                   | 
+ 195 | PASS   | BGA positive control: same insert with the live permission succeeds                                                        | 
+ 196 | PASS   | BGA-4 digest mismatch rejected                                                                                             | 23514 breakglass authorization: scope_digest_mismatch
+ 197 | PASS   | BGA-4 digest NULL rejected                                                                                                 | 23514 breakglass authorization: scope_digest_mismatch
+ 198 | PASS   | BGA-5 snapshot mismatch rejected                                                                                           | 23514 breakglass authorization: preference snapshot mismatch
+ 199 | PASS   | BGA-5 preferences changed since request creation -> authorization rejected                                                 | 
+ 200 | PASS   | BGA-6 second authorization for the same request rejected                                                                   | 23505 duplicate key value violates unique constraint "emergency_breakglass_authorizations_request_id_key"
+ 201 | PASS   | BGA-7 authorization UPDATE rejected                                                                                        | P0001 Append-only emergency record: emergency_breakglass_authorizations cannot be modified
+ 202 | PASS   | BGA-7 authorization DELETE rejected                                                                                        | P0001 Append-only emergency record: emergency_breakglass_authorizations cannot be modified
+ 203 | PASS   | BGA attestation_present false rejected                                                                                     | 23514 new row for relation "emergency_breakglass_authorizations" violates check constraint "emergency_breakglass_authori
+ 204 | PASS   | BGA-8 anon SELECT denied                                                                                                   | 42501 permission denied for table emergency_breakglass_authorizations
+ 205 | PASS   | BGA-8 admin SELECT denied                                                                                                  | 42501 permission denied for table emergency_breakglass_authorizations
+ 206 | PASS   | BGA-8 admin INSERT denied                                                                                                  | 42501 permission denied for table emergency_breakglass_authorizations
+ 207 | PASS   | BGA-8 authenticated clinician SELECT denied                                                                                | 42501 permission denied for table emergency_breakglass_authorizations
+ 208 | PASS   | Renewal bound to digest and snapshot accepted (probe)                                                                      | 
+ 209 | PASS   | Renewal on a standard_otp request rejected                                                                                 | 23514 renewal: allowed only for a dual-pathway-v1 critical_break_glass request
+ 210 | PASS   | Renewal by another actor rejected                                                                                          | 23514 renewal: actor must be the requester
+ 211 | PASS   | Renewal with mismatched digest rejected                                                                                    | 23514 renewal: scope_digest_mismatch
+ 212 | PASS   | Renewal without a clinician authorization rejected                                                                         | 23514 renewal: missing_clinician_authorization
+ 213 | PASS   | Renewal renewal_no 4 rejected                                                                                              | 23514 new row for relation "emergency_grant_renewals" violates check constraint "emergency_grant_renewals_renewal_no_che
+ 214 | PASS   | Renewal minutes 61 rejected                                                                                                | 23514 new row for relation "emergency_grant_renewals" violates check constraint "emergency_grant_renewals_granted_minute
+ 215 | PASS   | PV-4 renewal after a preference change rejected                                                                            | 
+ 216 | PASS   | CRV-6 renewal after credential revocation rejected                                                                         | 
+ 217 | PASS   | CRV-8 renewal without allow_break_glass rejected                                                                           | 
+ 218 | PASS   | PV-1 consent decision after a preference change rejected; validator false                                                  | 
+ 219 | PASS   | PV-1 a new request with snapshot N+1 and a new approval is valid                                                           | 
+ 220 | PASS   | PV-2 approved at N, preferences -> N+1: validator false (not activatable)                                                  | 
+ 221 | PASS   | PV-3 Pathway B grant at N, preferences -> N+1: validator false and request row unchanged                                   | 
+ 222 | PASS   | PV-6 current row points at a missing version: unverifiable (NULL) and validator false                                      | 
+ 223 | PASS   | PV-7 version rows without a current row: unverifiable (NULL) and validator false                                           | 
+ 224 | PASS   | PV-8 verified none: no preference rows -> version 0                                                                        | 
+ 225 | PASS   | PV-9 no preference rows, request snapshot 1 (planted decision): validator false                                            | 
+ 226 | PASS   | PV-10 no silent update of the old request snapshot                                                                         | owner: 23514 emergency_requests.preference_snapshot_version is immutable | service_role: 23514 emergency_requests.prefer
+ 227 | PASS   | PV-13 (static) lock order in source: patients FOR SHARE, then preferences FOR SHARE, then request, then permission         | 
+ 228 | PASS   | C1 (static) all three bind triggers lock the request FOR UPDATE, after the preference locks and before the permission lock | 
+ 229 | PASS   | C1 (static) the validator (a reader) still locks the request FOR SHARE                                                     | 
+ 230 | PASS   | C1 single-transaction regression: decision insert, then activation UPDATE of the same request, then validator              | 
+ 231 | PASS   | C1 single-transaction regression: authorization insert, activation, renewal insert and renewal UPDATE                      | 
+ 232 | PASS   | C2 (static) the early RETURN precedes the first attestation-table query                                                    | 
+ 233 | PASS   | C2 legacy row: deferred check fired as authenticated (no attestation privilege) passes                                     | 
+ 234 | PASS   | C2 non-applicable v1 row (standard_otp, exact identity): deferred check fired as authenticated passes                      | 
+ 235 | PASS   | C2 applicable v1 break-glass row without attestation still fails closed (owner)                                            | 
+ 236 | PASS   | C2 applicable v1 break-glass row with an incomplete attestation still fails closed (owner)                                 | 
+ 237 | PASS   | C2 applicable v1 manual-identity row without reference still fails closed (owner)                                          | 
+ 238 | PASS   | C2 applicable v1 manual-identity row with reference passes (owner)                                                         | 
+ 239 | PASS   | C2 applicable v1 break-glass row fired as authenticated fails closed (never passes without the check)                      | 
+ 240 | PASS   | CRV-1 / CRV-12 permission revoked after authorization: invalid; authorization record unchanged                             | 
+ 241 | PASS   | CRV-1 revoked via the 009 shape (active false, revoked_at, status still active): invalid                                   | 
+ 242 | PASS   | CRV-2 permission suspended: invalid                                                                                        | 
+ 243 | PASS   | CRV-3 valid_until passed: invalid                                                                                          | 
+ 244 | PASS   | CRV-4 valid_from in the future: invalid                                                                                    | 
+ 245 | PASS   | CRV-5 permission moved to another hospital: invalid                                                                        | 
+ 246 | PASS   | CRV-8 allow_break_glass removed: Pathway B invalid                                                                         | 
+ 247 | PASS   | CRV-9 allow_standard removed: Pathway A invalid                                                                            | 
+ 248 | PASS   | CRV-9 allow_standard removed: consent decision insert rejected                                                             | 
+ 249 | PASS   | CRV-9 Pathway A requester revoked: invalid                                                                                 | 
+ 250 | PASS   | CRV-10 requester role changed away from doctor: invalid                                                                    | 
+ 251 | PASS   | CRV-11 permission row missing: invalid (fail closed)                                                                       | 
+ 252 | PASS   | CRV-11 permission status NULL impossible (NOT NULL)                                                                        | 23502 null value in column "status" of relation "emergency_actor_permissions" violates not-null constraint
+ 253 | PASS   | CRV-13 credential re-granted after the authorization (granted_at later): invalid                                           | 
+ 254 | PASS   | CRV-13 Pathway A: granted_at after request creation: invalid                                                               | 
+ 255 | PASS   | CRV positive control: Pathway A and B valid with the live credential                                                       | 
+ 256 | PASS   | LC-11 / LC-15 seed upsert replica re-sending identical values succeeds                                                     | 
+ 257 | PASS   | LC-12 direct test-style UPDATEs (expires_at, status) on NULL / v2 / v1 rows succeed                                        | 
+ 258 | PASS   | LC-16 legacy authorize / review replicas on identity-confirmed rows succeed                                                | 
+ 259 | PASS   | LC-13 v1 operational updates (activate, expire, reject, routing, renewal count) succeed                                    | 
+ 260 | PASS   | LC-17 v1 lifecycle with frozen scope (A: decision, valid, activate, expire; B: authorize, valid, activate, renew, expire)  | 
+ 261 | PASS   | M-rep2 second active representative with the same priority rejected                                                        | 23505 duplicate key value violates unique constraint "ux_patient_representatives_active_priority"
+ 262 | PASS   | M-rep category outside list rejected                                                                                       | 23514 new row for relation "patient_representatives" violates check constraint "patient_representatives_category_check"
+ 263 | PASS   | M-rep lookup digest must be hex                                                                                            | 23514 new row for relation "patient_representatives" violates check constraint "patient_representatives_contact_lookup_d
+ 264 | PASS   | M-rep new nomination defaults to pending_contact_verification / verification_required                                      | 
+ 265 | PASS   | M-fac / M-cap1 capability unique per (user, hospital, capability) while active                                             | 23505 duplicate key value violates unique constraint "ux_hospital_capabilities_active"
+ 266 | PASS   | M-cap1 approved_by_process_ref required                                                                                    | 23502 null value in column "approved_by_process_ref" of relation "hospital_capabilities" violates not-null constraint
+ 267 | PASS   | M-cap2 capability event executor = approver rejected (two-person record)                                                   | 23514 new row for relation "hospital_capability_events" violates check constraint "ck_capability_event_two_person"
+ 268 | PASS   | B24c one review assignment per request                                                                                     | 23505 duplicate key value violates unique constraint "emergency_review_assignments_request_id_key"
+ 269 | PASS   | M-rev assigned status requires a reviewer                                                                                  | 23514 new row for relation "emergency_review_assignments" violates check constraint "ck_review_assignment_reviewer"
+ 270 | PASS   | M-fac review assignment requires hospital_id                                                                               | 23502 null value in column "hospital_id" of relation "emergency_review_assignments" violates not-null constraint
+ 271 | PASS   | Escalation kind outside list rejected                                                                                      | 23514 new row for relation "emergency_review_escalations" violates check constraint "emergency_review_escalations_kind_c
+ 272 | PASS   | B13(e) notice_key unique                                                                                                   | 23505 duplicate key value violates unique constraint "emergency_representative_notices_notice_key_key"
+ 273 | PASS   | B13(e) notices table has no contact or content column                                                                      | 
+ 274 | PASS   | Investigation flag kind outside list rejected                                                                              | 23514 new row for relation "emergency_investigation_flags" violates check constraint "emergency_investigation_flags_kind
+ 275 | PASS   | M-idem same idempotency key for different requesters accepted                                                              | 
+ 276 | PASS   | M-idem duplicate idempotency key for the same requester rejected                                                           | 23505 duplicate key value violates unique constraint "ux_emergency_requests_idem"
+ 277 | PASS   | M-otp1 representative_request challenge without representative rejected                                                    | 23514 new row for relation "emergency_otp_challenges" violates check constraint "ck_otp_representative"
+ 278 | PASS   | M-otp1 unknown challenge purpose rejected                                                                                  | 23514 new row for relation "emergency_otp_challenges" violates check constraint "ck_otp_purpose"
+ 279 | PASS   | M-otp1 resend_seq 3 rejected                                                                                               | 23514 new row for relation "emergency_otp_challenges" violates check constraint "ck_otp_resend_seq"
+ 280 | PASS   | A17 / A23 one active representative decision session per request                                                           | 23505 duplicate key value violates unique constraint "ux_emergency_otp_receipts_rep_decision_active"
+ 281 | PASS   | Receipt status outside list rejected                                                                                       | 23514 new row for relation "emergency_otp_receipts" violates check constraint "ck_receipt_status"
+ 282 | PASS   | Receipt consumed_purpose accepts representative_decision                                                                   | 
+ 283 | PASS   | Existing OTP rows keep the default purpose (no backfill needed)                                                            | 
+ 284 | PASS   | M-perm status outside list rejected                                                                                        | 23514 new row for relation "emergency_actor_permissions" violates check constraint "ck_perm_status"
+ 285 | PASS   | M-perm valid_until <= valid_from rejected                                                                                  | 23514 new row for relation "emergency_actor_permissions" violates check constraint "ck_perm_validity"
+ 286 | PASS   | M-perm permission event action outside list rejected                                                                       | 23514 new row for relation "emergency_permission_events" violates check constraint "emergency_permission_events_action_c
+ 287 | PASS   | M-rev review outcome outside list rejected                                                                                 | 23514 new row for relation "emergency_reviews" violates check constraint "ck_review_outcome"
+ 288 | PASS   | B28 excluded summary item outside list rejected                                                                            | 23514 new row for relation "patient_emergency_preference_versions" violates check constraint "patient_emergency_preferen
+ 289 | PASS   | Preference current_version must reference an existing version row                                                          | 23503 insert or update on table "patient_emergency_preferences" violates foreign key constraint "fk_patient_emergency_pr
+ 290 | PASS   | Duplicate (patient, version) rejected                                                                                      | 23505 duplicate key value violates unique constraint "ux_patient_emergency_preference_versions"
+ 291 | PASS   | B27 record_extracted without source_record_id rejected                                                                     | 23514 new row for relation "patient_emergency_summary_items" violates check constraint "ck_summary_item_source"
+ 292 | PASS   | B27 clinician_verified without verifier rejected                                                                           | 23514 new row for relation "patient_emergency_summary_items" violates check constraint "ck_summary_item_verified"
+ 293 | PASS   | B27 missing source_date rejected                                                                                           | 23502 null value in column "source_date" of relation "patient_emergency_summary_items" violates not-null constraint
+ 294 | PASS   | B27 item_kind outside list rejected                                                                                        | 23514 new row for relation "patient_emergency_summary_items" violates check constraint "patient_emergency_summary_items_
+ 295 | PASS   | B29 supersession: current view shows the new version and hides the old one                                                 | 
+ 296 | PASS   | AO-* UPDATE and DELETE rejected on every append-only table (rows present)                                                  | 
+ 297 | PASS   | AO-* every append-only table has a row (so the row-level guard actually fired)                                             | 
+ 298 | PASS   | M-audit / AE-1 all 16 legacy and all 26 new event types accepted (42)                                                      | 
+ 299 | PASS   | AE-2 event_type CHECK lists exactly 42 names                                                                               | 
+ 300 | PASS   | AE-3 unknown event type rejected                                                                                           | 23514 new row for relation "emergency_access_audit" violates check constraint "emergency_access_audit_event_type_check"
+ 301 | PASS   | AE-6 outcome CHECK unchanged: authorized_prepared is not an outcome                                                        | 23514 new row for relation "emergency_access_audit" violates check constraint "emergency_access_audit_outcome_check"
+ 302 | PASS   | AE-6 outcome CHECK still admits exactly success, denied, info                                                              | 
+ 303 | PASS   | M-audit pathway outside list rejected                                                                                      | 23514 new row for relation "emergency_access_audit" violates check constraint "ck_audit_pathway"
+ 304 | PASS   | TERM-1 Pathway B event names present; no consent-named clinician event                                                     | 
+ 305 | PASS   | TERM-3 no decision row exists for any critical_break_glass request                                                         | 
+ 306 | PASS   | M-priv anon / authenticated have no privilege on any new table or view                                                     | 
+ 307 | PASS   | M-priv every new table has RLS enabled and no policy; service_role has ALL                                                 | 
+ 308 | PASS   | M-priv no PUBLIC grant on any new function                                                                                 | 
+ 309 | PASS   | M-priv 004 RPCs still not authenticated-executable                                                                         | 
+ 310 | PASS   | M-priv no abeha_v1_* role holds a privilege on any new logic function (7M.6 grants not in 010)                             | 
+ 311 | PASS   | M-admin admin SELECT hospital_capabilities denied                                                                          | 42501 permission denied for table hospital_capabilities
+ 312 | PASS   | M-admin admin cannot create a capability                                                                                   | 42501 permission denied for table hospital_capabilities
+ 313 | PASS   | M-admin admin SELECT patient_representatives denied                                                                        | 42501 permission denied for table patient_representatives
+ 314 | PASS   | M-admin admin SELECT summary items denied                                                                                  | 42501 permission denied for table patient_emergency_summary_items
+ 315 | PASS   | M-admin admin SELECT summary current view denied                                                                           | 42501 permission denied for view patient_emergency_summary_current
+ 316 | PASS   | M-admin admin SELECT notices denied                                                                                        | 42501 permission denied for table emergency_representative_notices
+ 317 | PASS   | M-admin admin SELECT review assignments denied                                                                             | 42501 permission denied for table emergency_review_assignments
+ 318 | PASS   | M-admin admin SELECT decisions denied                                                                                      | 42501 permission denied for table emergency_request_decisions
+ 319 | PASS   | M-pat patient SELECT own / other representatives denied in 010                                                             | 42501 permission denied for table patient_representatives
+ 320 | PASS   | M-pat patient SELECT preferences denied in 010                                                                             | 42501 permission denied for table patient_emergency_preferences
+ 321 | PASS   | M-pat patient SELECT preference versions denied in 010                                                                     | 42501 permission denied for table patient_emergency_preference_versions
+ 322 | PASS   | M-pat patient SELECT summary items denied in 010                                                                           | 42501 permission denied for table patient_emergency_summary_items
+ 323 | PASS   | F1-N1 active v1 break-glass, scope NULL (CHECKs dropped in the rolled-back probe): 0 rows                                  | 
+ 324 | PASS   | F1-N2 active v1 break-glass, scope {} (summary only): 0 rows                                                               | 
+ 325 | PASS   | F1-N3 active v1 break-glass, scope {lab_report}: 0 lab reports                                                             | 
+ 326 | PASS   | F1-N4 active v1 break-glass, all three types: 0 rows, no CID or key reference                                              | 
+ 327 | PASS   | F1-N5 active v1 standard_otp (summary true, 3 categories): 0 rows                                                          | 
+ 328 | PASS   | F1-N6 active row with an unknown policy (future-policy-x, pathway NULL): 0 rows (fail closed)                              | 
+ 329 | PASS   | F1-S1 sensitivity: same X/P with an active legacy break-glass-v2 grant {lab_report} sees lab reports                       | 
+ 330 | PASS   | L-ORACLE live function identical to the verbatim 003 oracle for every legacy combination                                   | evaluations=2880 mismatches=0 oracle_true=60
+ 331 | PASS   | L-ORACLE-v1 live function false for every dual-pathway-v1 combination (oracle may be true)                                 | evaluations=720 live_true=0 oracle_true=720
+ 332 | PASS   | F1-A1 signature, language, security, volatility, search_path and owner as verified live                                    | 
+ 333 | PASS   | F1-A1 proacl equals the verified live snapshot (Update 20); no PUBLIC entry                                                | {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres,anon=X/postgres}
+ 334 | PASS   | F1-A2 EXECUTE for anon, authenticated, service_role and postgres as verified live                                          | 
+ 335 | PASS   | F1 allowlist predicate present and placed before the scope test                                                            | 
+ 336 | PASS   | F1 medical_records_select policy still references has_active_emergency_access                                              | 
+(336 rows)
+
+ passed | failed 
+--------+--------
+    336 |      0
+(1 row)
+

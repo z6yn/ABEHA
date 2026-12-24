@@ -1,0 +1,41 @@
+### 1. One challenge, correct code, 10 simultaneous verifiers (distinct receipt digests)
+== verify_same_challenge (10 concurrent connections)
+      9 not_found
+      1 verified
+   distinct backend pids: 10
+   receipts minted for C1: 1
+### 2. One challenge, 10 simultaneous WRONG codes (attempt limit 5)
+== wrong_codes (10 concurrent connections)
+      4 invalid_code
+      1 locked
+      5 not_found
+   distinct backend pids: 10
+   C3 final: locked attempts=5
+### 3. One verification receipt, 10 simultaneous consumers
+== consume_receipt (10 concurrent connections)
+      9 false
+      1 true
+   distinct backend pids: 10
+### 4. One pending break-glass request, 8 simultaneous authorizations
+== authorize_breakglass (8 concurrent connections)
+      7 denied
+      1 granted
+   distinct backend pids: 8
+   authorization_granted audit rows for BG: 1
+### 5. One contact request + one request-bound receipt, 8 simultaneous authorizations
+== authorize_contact (8 concurrent connections)
+      7 denied
+      1 granted
+   distinct backend pids: 8
+   R4 consumed: authorize_contact_pathway
+### 6. Interleaving proof: A consumes R5 inside an open transaction; B tries meanwhile
+A:true
+B:false
+   B blocked on A's row lock for ~2 s, then saw the committed consumption
+### 7. Bindings, expiry, replay (separate connections, sequential)
+   wrong session  : not_found
+   wrong patient  : f
+   expired receipt: f
+   replay R2      : f
+   replay R4      : f
+   plaintext check: non-hex digests = 0 / 0

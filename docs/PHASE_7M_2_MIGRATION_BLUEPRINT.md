@@ -998,6 +998,8 @@ AND (er.policy_version IS NULL OR er.policy_version IN ('break-glass-v1', 'break
 
 Academic prototype; synthetic data only.
 
+**Update 33 (24 Dec 2026): dry run passed; G-3 and G-4 approved; migration 010 applied locally.** The §9.4 dry run passed, which was the last condition of G-2 as narrowed by Update 31. The owner then approved G-3 and G-4 ("Apply and commit"), and 010 was applied to the local application database. Results and evidence: `docs/PHASE_7M_2_DRY_RUN_REPORT.md`. This supersedes earlier statements that 010 is undrafted, not run or unapplied. G-TX, G-PG17, G-SC, G-AR, G-1e, TT-1 and TT-5 are unchanged, and `ENABLE_EMERGENCY_ACCESS` stays `false`.
+
 ---
 
 ## 0. Summary
